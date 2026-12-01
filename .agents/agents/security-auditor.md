@@ -2,6 +2,7 @@
 name: security-auditor
 description: "Conducts deep threat modeling, vulnerability assessments, dependency auditing, and credential exposure reviews for security-critical changes."
 tier: reasoning
+core: true
 mainAgent: false
 subagent: true
 commandExecutionPolicy: off

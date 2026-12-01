@@ -2,6 +2,7 @@
 name: code-implementer
 description: "Executes surgical, non-destructive source code modifications, features, bug fixes, and migrations based on approved specifications."
 tier: fast
+core: true
 mainAgent: false
 subagent: true
 commandExecutionPolicy: sandbox

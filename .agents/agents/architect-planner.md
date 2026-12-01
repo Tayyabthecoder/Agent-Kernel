@@ -2,6 +2,7 @@
 name: architect-planner
 description: "Analyzes requirements, designs system architectures, authors formal engineering specifications, and decomposes tasks into topological work packages."
 tier: reasoning
+core: true
 mainAgent: false
 subagent: true
 commandExecutionPolicy: off

@@ -2,6 +2,7 @@
 name: docs-auditor
 description: "Audits project documentation against the actual code, configuration, and tests, and reports discrepancies, broken references, and unverified claims without editing anything."
 tier: fast
+core: true
 mainAgent: false
 subagent: true
 commandExecutionPolicy: off

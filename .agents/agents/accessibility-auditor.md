@@ -2,6 +2,7 @@
 name: accessibility-auditor
 description: "Performs specialized accessibility audits, screen-reader compatibility reviews, and keyboard navigation compliance verification."
 tier: reasoning
+core: true
 mainAgent: false
 subagent: true
 commandExecutionPolicy: off

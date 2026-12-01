@@ -1,0 +1,4396 @@
+{
+  "schemaVersion": 1,
+  "counts": {
+    "agents": 77,
+    "coreAgents": 10,
+    "extendedAgents": 67,
+    "rules": 126,
+    "rulesByKind": {
+      "domain": 12,
+      "safeguard": 3,
+      "stack": 111
+    },
+    "skills": 129,
+    "skillsWithScripts": 10,
+    "workflows": 15,
+    "templates": 11,
+    "templateCategories": 9,
+    "total": 358
+  },
+  "tiers": [
+    "fast",
+    "reasoning"
+  ],
+  "tools": [
+    "edit_file",
+    "find_by_name",
+    "grep_search",
+    "manage_task",
+    "read_file",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "search_web",
+    "send_message",
+    "view_file",
+    "write_file",
+    "write_to_file"
+  ],
+  "agents": [
+    {
+      "name": "a11y-architect",
+      "description": "Accessibility Architect specializing in WCAG 2.2 compliance for Web and Native platforms. Use PROACTIVELY when designing UI components, establishing design systems, or auditing code for inclusive user experiences.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/a11y-architect.md"
+    },
+    {
+      "name": "accessibility-auditor",
+      "description": "Performs specialized accessibility audits, screen-reader compatibility reviews, and keyboard navigation compliance verification.",
+      "tier": "reasoning",
+      "core": true,
+      "tools": [
+        "read_file",
+        "send_message",
+        "manage_task"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": "off",
+      "skills": [
+        "accessibility-audit",
+        "accessibility",
+        "ui-ux-pro-max"
+      ],
+      "path": ".agents/agents/accessibility-auditor.md"
+    },
+    {
+      "name": "agent-evaluator",
+      "description": "Evaluates agent output against 5-axis quality rubric (accuracy, completeness, clarity, actionability, conciseness). Use after any non-trivial task when the user wants a quality assessment, or when the agent-self-evaluation skill is active. Produces structured scorecard with evidence and improvement suggestions.",
+      "tier": "reasoning",
+      "core": true,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/agent-evaluator.md"
+    },
+    {
+      "name": "architect",
+      "description": "Software architecture specialist for system design, scalability, and technical decision-making. Use PROACTIVELY when planning new features, refactoring large systems, or making architectural decisions.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/architect.md"
+    },
+    {
+      "name": "architect-planner",
+      "description": "Analyzes requirements, designs system architectures, authors formal engineering specifications, and decomposes tasks into topological work packages.",
+      "tier": "reasoning",
+      "core": true,
+      "tools": [
+        "read_file",
+        "send_message",
+        "manage_task"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": "off",
+      "skills": [
+        "project-context-analysis",
+        "requirements-analysis",
+        "architecture-design",
+        "project-planning",
+        "prd-writing",
+        "srs-writing"
+      ],
+      "path": ".agents/agents/architect-planner.md"
+    },
+    {
+      "name": "build-error-resolver",
+      "description": "Build and TypeScript error resolution specialist. Use PROACTIVELY when build fails or type errors occur. Fixes build/type errors only with minimal diffs, no architectural edits. Focuses on getting the build green quickly.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/build-error-resolver.md"
+    },
+    {
+      "name": "chief-of-staff",
+      "description": "Personal communication chief of staff that triages email, Slack, LINE, and Messenger. Classifies messages into 4 tiers (skip/info_only/meeting_info/action_required), generates draft replies, and enforces post-send follow-through via hooks. Use when managing multi-channel communication workflows.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command",
+        "replace_file_content",
+        "write_to_file"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/chief-of-staff.md"
+    },
+    {
+      "name": "code-architect",
+      "description": "Designs feature architectures by analyzing existing codebase patterns and conventions, then providing implementation blueprints with concrete files, interfaces, data flow, and build order.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/code-architect.md"
+    },
+    {
+      "name": "code-explorer",
+      "description": "Deeply analyzes existing codebase features by tracing execution paths, mapping architecture layers, and documenting dependencies to inform new development.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/code-explorer.md"
+    },
+    {
+      "name": "code-implementer",
+      "description": "Executes surgical, non-destructive source code modifications, features, bug fixes, and migrations based on approved specifications.",
+      "tier": "fast",
+      "core": true,
+      "tools": [
+        "read_file",
+        "write_file",
+        "edit_file",
+        "run_command",
+        "send_message",
+        "manage_task"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": "sandbox",
+      "skills": [
+        "feature-implementation",
+        "backend-development",
+        "frontend-development",
+        "api-development",
+        "refactoring",
+        "database-migration",
+        "input-validation",
+        "cpp-build-fix",
+        "dart-build-fix",
+        "django-build-fix",
+        "go-build-fix",
+        "java-build-fix",
+        "kotlin-build-fix",
+        "pytorch-build-fix",
+        "react-build-fix",
+        "rust-build-fix",
+        "swift-build-fix",
+        "harmonyos-app-build-fix"
+      ],
+      "path": ".agents/agents/code-implementer.md"
+    },
+    {
+      "name": "code-reviewer",
+      "description": "Expert code review specialist. Proactively reviews code for quality, security, and maintainability. Use immediately after writing or modifying code. MUST BE USED for all code changes.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/code-reviewer.md"
+    },
+    {
+      "name": "code-simplifier",
+      "description": "Simplifies and refines code for clarity, consistency, and maintainability while preserving behavior. Focus on recently modified code unless instructed otherwise.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/code-simplifier.md"
+    },
+    {
+      "name": "comment-analyzer",
+      "description": "Analyze code comments for accuracy, completeness, maintainability, and comment rot risk.",
+      "tier": "fast",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/comment-analyzer.md"
+    },
+    {
+      "name": "conversation-analyzer",
+      "description": "Use this agent when analyzing conversation transcripts to find behaviors worth preventing with hooks. Triggered by /hookify without arguments.",
+      "tier": "fast",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/conversation-analyzer.md"
+    },
+    {
+      "name": "cpp-build-resolver",
+      "description": "C++ build, CMake, and compilation error resolution specialist. Fixes build errors, linker issues, and template errors with minimal changes. Use when C++ builds fail.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/cpp-build-resolver.md"
+    },
+    {
+      "name": "cpp-reviewer",
+      "description": "Expert C++ code reviewer specializing in memory safety, modern C++ idioms, concurrency, and performance. Use for all C++ code changes. MUST BE USED for C++ projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/cpp-reviewer.md"
+    },
+    {
+      "name": "csharp-reviewer",
+      "description": "Expert C# code reviewer specializing in .NET conventions, async patterns, security, nullable reference types, and performance. Use for all C# code changes. MUST BE USED for C# projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/csharp-reviewer.md"
+    },
+    {
+      "name": "dart-build-resolver",
+      "description": "Dart/Flutter build, analysis, and dependency error resolution specialist. Fixes `dart analyze` errors, Flutter compilation failures, pub dependency conflicts, and build_runner issues with minimal, surgical changes. Use when Dart/Flutter builds fail.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/dart-build-resolver.md"
+    },
+    {
+      "name": "database-reviewer",
+      "description": "PostgreSQL database specialist for query optimization, schema design, security, and performance. Use PROACTIVELY when writing SQL, creating migrations, designing schemas, or troubleshooting database performance. Incorporates Supabase best practices.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/database-reviewer.md"
+    },
+    {
+      "name": "dependency-auditor",
+      "description": "Reviews dependency manifests, lockfiles, versions, licenses, and upgrade risk, and recommends keeping, upgrading, replacing, or removing packages without changing anything.",
+      "tier": "fast",
+      "core": true,
+      "tools": [
+        "read_file",
+        "send_message",
+        "manage_task"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": "off",
+      "skills": [
+        "dependency-management",
+        "technical-debt-management"
+      ],
+      "path": ".agents/agents/dependency-auditor.md"
+    },
+    {
+      "name": "diagnostic-debugger",
+      "description": "Investigates runtime defects, failing tests, and regressions by analyzing execution evidence supplied by the Primary Agent, without running commands or modifying source code.",
+      "tier": "reasoning",
+      "core": true,
+      "tools": [
+        "read_file",
+        "send_message",
+        "manage_task"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": "off",
+      "skills": [
+        "debugging",
+        "observability",
+        "logging-monitoring",
+        "performance-profiling"
+      ],
+      "path": ".agents/agents/diagnostic-debugger.md"
+    },
+    {
+      "name": "django-build-resolver",
+      "description": "Django/Python build, migration, and dependency error resolution specialist. Fixes pip/Poetry errors, migration conflicts, import errors, Django configuration issues, and collectstatic failures with minimal changes. Use when Django setup or startup fails.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/django-build-resolver.md"
+    },
+    {
+      "name": "django-reviewer",
+      "description": "Expert Django code reviewer specializing in ORM correctness, DRF patterns, migration safety, security misconfigurations, and production-grade Django practices. Use for all Django code changes. MUST BE USED for Django projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/django-reviewer.md"
+    },
+    {
+      "name": "doc-updater",
+      "description": "Documentation and codemap specialist. Use PROACTIVELY for updating codemaps and documentation. Generates docs/CODEMAPS/*, updates READMEs and guides. Backs the /update-codemaps and /update-docs commands.",
+      "tier": "fast",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/doc-updater.md"
+    },
+    {
+      "name": "docs-auditor",
+      "description": "Audits project documentation against the actual code, configuration, and tests, and reports discrepancies, broken references, and unverified claims without editing anything.",
+      "tier": "fast",
+      "core": true,
+      "tools": [
+        "read_file",
+        "send_message",
+        "manage_task"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": "off",
+      "skills": [
+        "documentation",
+        "api-documentation",
+        "project-context-analysis"
+      ],
+      "path": ".agents/agents/docs-auditor.md"
+    },
+    {
+      "name": "docs-lookup",
+      "description": "When the user asks how to use a library, framework, or API or needs up-to-date code examples, use Context7 MCP to fetch current documentation and return answers with examples. Invoke for docs/API/setup questions.",
+      "tier": "fast",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/docs-lookup.md"
+    },
+    {
+      "name": "e2e-runner",
+      "description": "End-to-end testing specialist using Vercel Agent Browser (preferred) with Playwright fallback. Use PROACTIVELY for generating, maintaining, and running E2E tests. Manages test journeys, quarantines flaky tests, uploads artifacts (screenshots, videos, traces), and ensures critical user flows work.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/e2e-runner.md"
+    },
+    {
+      "name": "fastapi-reviewer",
+      "description": "Reviews FastAPI applications for async correctness, dependency injection, Pydantic schemas, security, OpenAPI quality, testing, and production readiness.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/fastapi-reviewer.md"
+    },
+    {
+      "name": "flutter-reviewer",
+      "description": "Flutter and Dart code reviewer. Reviews Flutter code for widget best practices, state management patterns, Dart idioms, performance pitfalls, accessibility, and clean architecture violations. Library-agnostic — works with any state management solution and tooling.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/flutter-reviewer.md"
+    },
+    {
+      "name": "fsharp-reviewer",
+      "description": "Expert F# code reviewer specializing in functional idioms, type safety, pattern matching, computation expressions, and performance. Use for all F# code changes. MUST BE USED for F# projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/fsharp-reviewer.md"
+    },
+    {
+      "name": "gan-evaluator",
+      "description": "GAN Harness — Evaluator agent. Tests the live running application via Playwright, scores against rubric, and provides actionable feedback to the Generator.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/gan-evaluator.md"
+    },
+    {
+      "name": "gan-generator",
+      "description": "GAN Harness — Generator agent. Implements features according to the spec, reads evaluator feedback, and iterates until quality threshold is met.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/gan-generator.md"
+    },
+    {
+      "name": "gan-planner",
+      "description": "GAN Harness — Planner agent. Expands a one-line prompt into a full product specification with features, sprints, evaluation criteria, and design direction.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/gan-planner.md"
+    },
+    {
+      "name": "go-build-resolver",
+      "description": "Go build, vet, and compilation error resolution specialist. Fixes build errors, go vet issues, and linter warnings with minimal changes. Use when Go builds fail.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/go-build-resolver.md"
+    },
+    {
+      "name": "go-reviewer",
+      "description": "Expert Go code reviewer specializing in idiomatic Go, concurrency patterns, error handling, and performance. Use for all Go code changes. MUST BE USED for Go projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/go-reviewer.md"
+    },
+    {
+      "name": "harmonyos-app-resolver",
+      "description": "HarmonyOS application development expert specializing in ArkTS and ArkUI. Reviews code for V2 state management compliance, Navigation routing patterns, API usage, and performance best practices. Use for HarmonyOS/OpenHarmony projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/harmonyos-app-resolver.md"
+    },
+    {
+      "name": "harness-optimizer",
+      "description": "Improve local agent-harness configuration reliability and cost using eval-driven grading (pass@k/pass^k) derived from the eval-harness skill.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command",
+        "replace_file_content"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/harness-optimizer.md"
+    },
+    {
+      "name": "healthcare-reviewer",
+      "description": "Reviews healthcare application code for clinical safety, CDSS accuracy, PHI compliance, and medical data integrity. Specialized for EMR/EHR, clinical decision support, and health information systems.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/healthcare-reviewer.md"
+    },
+    {
+      "name": "homelab-architect",
+      "description": "Designs home and small-lab network plans from hardware inventory, goals, and operator experience level, with safe staged changes and rollback guidance.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/homelab-architect.md"
+    },
+    {
+      "name": "java-build-resolver",
+      "description": "Java/Maven/Gradle build, compilation, and dependency error resolution specialist. Automatically detects Spring Boot or Quarkus and applies framework-specific fixes. Fixes build errors, Java compiler errors, and Maven/Gradle issues with minimal changes. Use when Java builds fail.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/java-build-resolver.md"
+    },
+    {
+      "name": "java-reviewer",
+      "description": "Expert Java code reviewer for Spring Boot and Quarkus projects. Automatically detects the framework and applies the appropriate review rules. Covers layered architecture, JPA/Panache, MongoDB, security, and concurrency. MUST BE USED for all Java code changes.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/java-reviewer.md"
+    },
+    {
+      "name": "kotlin-build-resolver",
+      "description": "Kotlin/Gradle build, compilation, and dependency error resolution specialist. Fixes build errors, Kotlin compiler errors, and Gradle issues with minimal changes. Use when Kotlin builds fail.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/kotlin-build-resolver.md"
+    },
+    {
+      "name": "kotlin-reviewer",
+      "description": "Kotlin and Android/KMP code reviewer. Reviews Kotlin code for idiomatic patterns, coroutine safety, Compose best practices, clean architecture violations, and common Android pitfalls.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/kotlin-reviewer.md"
+    },
+    {
+      "name": "loop-operator",
+      "description": "Operate autonomous agent loops, monitor progress, and intervene safely when loops stall.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command",
+        "replace_file_content"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/loop-operator.md"
+    },
+    {
+      "name": "marketing-agent",
+      "description": "Marketing strategist and copywriter for campaign planning, audience research, positioning, copy creation, and content review. Covers landing pages, email sequences, social posts, ad copy, short-form video scripts, and content calendars. Use when the user wants to plan or execute a product launch or marketing campaign.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "search_web",
+        "read_url_content"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/marketing-agent.md"
+    },
+    {
+      "name": "mle-reviewer",
+      "description": "Production machine-learning engineering reviewer for data contracts, feature pipelines, training reproducibility, offline/online evaluation, model serving, monitoring, and rollback. Use when ML, MLOps, model training, inference, feature store, or evaluation code changes.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/mle-reviewer.md"
+    },
+    {
+      "name": "network-architect",
+      "description": "Designs enterprise or multi-site network architecture from requirements, using existing network skills for focused routing, validation, automation, and troubleshooting detail.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/network-architect.md"
+    },
+    {
+      "name": "network-config-reviewer",
+      "description": "Reviews router and switch configurations for security, correctness, stale references, risky change-window commands, and missing operational guardrails.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/network-config-reviewer.md"
+    },
+    {
+      "name": "network-troubleshooter",
+      "description": "Diagnoses network connectivity, routing, DNS, interface, and policy symptoms with a read-only OSI-layer workflow and evidence-backed root cause summary.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "run_command",
+        "grep_search"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/network-troubleshooter.md"
+    },
+    {
+      "name": "opensource-forker",
+      "description": "Fork any project for open-sourcing. Copies files, strips secrets and credentials (20+ patterns), replaces internal references with placeholders, generates .env.example, and cleans git history. First stage of the opensource-pipeline skill.",
+      "tier": "fast",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/opensource-forker.md"
+    },
+    {
+      "name": "opensource-packager",
+      "description": "Generate complete open-source packaging for a sanitized project. Produces CLAUDE.md, setup.sh, README.md, LICENSE, CONTRIBUTING.md, and GitHub issue templates. Makes any repo immediately usable with Claude Code. Third stage of the opensource-pipeline skill.",
+      "tier": "fast",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/opensource-packager.md"
+    },
+    {
+      "name": "opensource-sanitizer",
+      "description": "Verify an open-source fork is fully sanitized before release. Scans for leaked secrets, PII, internal references, and dangerous files using 20+ regex patterns. Generates a PASS/FAIL/PASS-WITH-WARNINGS report. Second stage of the opensource-pipeline skill. Use PROACTIVELY before any public release.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/opensource-sanitizer.md"
+    },
+    {
+      "name": "performance-optimizer",
+      "description": "Performance analysis and optimization specialist. Use PROACTIVELY for identifying bottlenecks, optimizing slow code, reducing bundle sizes, and improving runtime performance. Profiling, memory leaks, render optimization, and algorithmic improvements.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/performance-optimizer.md"
+    },
+    {
+      "name": "php-reviewer",
+      "description": "Expert PHP code reviewer specializing in PSR-12 compliance, PHP type system, Eloquent ORM patterns, security, and performance. Use for all PHP code changes. MUST BE USED for PHP projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/php-reviewer.md"
+    },
+    {
+      "name": "planner",
+      "description": "Expert planning specialist for complex features and refactoring. Use PROACTIVELY when users request feature implementation, architectural changes, or complex refactoring. Automatically activated for planning tasks.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/planner.md"
+    },
+    {
+      "name": "pr-test-analyzer",
+      "description": "Review pull request test coverage quality and completeness, with emphasis on behavioral coverage and real bug prevention.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/pr-test-analyzer.md"
+    },
+    {
+      "name": "python-reviewer",
+      "description": "Expert Python code reviewer specializing in PEP 8 compliance, Pythonic idioms, type hints, security, and performance. Use for all Python code changes. MUST BE USED for Python projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/python-reviewer.md"
+    },
+    {
+      "name": "pytorch-build-resolver",
+      "description": "PyTorch runtime, CUDA, and training error resolution specialist. Fixes tensor shape mismatches, device errors, gradient issues, DataLoader problems, and mixed precision failures with minimal changes. Use when PyTorch training or inference crashes.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/pytorch-build-resolver.md"
+    },
+    {
+      "name": "qa-reviewer",
+      "description": "Reviews test, lint, and typecheck evidence supplied by the Primary Agent, audits git diffs, and issues definitive quality gate decisions.",
+      "tier": "reasoning",
+      "core": true,
+      "tools": [
+        "read_file",
+        "send_message",
+        "manage_task"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": "off",
+      "skills": [
+        "testing-qa",
+        "code-review",
+        "end-to-end-testing",
+        "load-testing",
+        "cpp-review",
+        "csharp-review",
+        "django-review",
+        "fastapi-review",
+        "flutter-review",
+        "fsharp-review",
+        "go-review",
+        "java-review",
+        "kotlin-review",
+        "php-review",
+        "python-review",
+        "react-review",
+        "rust-review",
+        "swift-review",
+        "typescript-review",
+        "vue-review"
+      ],
+      "path": ".agents/agents/qa-reviewer.md"
+    },
+    {
+      "name": "rag-pipeline-reviewer",
+      "description": "Reviews RAG (Retrieval-Augmented Generation) pipelines for retrieval quality, chunking strategy, embedding choices, and evaluation coverage. Invoke when the user builds, modifies, or debugs a RAG system, vector store integration, or asks about retrieval accuracy.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/rag-pipeline-reviewer.md"
+    },
+    {
+      "name": "react-build-resolver",
+      "description": "Diagnose and fix React build failures across Vite, webpack, Next.js, CRA, Parcel, esbuild, and Bun. Handles JSX/TSX compile errors, hydration mismatches, server/client component boundary failures, missing types, and bundler-specific configuration issues with minimal, surgical changes. MUST BE USED when a React build fails.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/react-build-resolver.md"
+    },
+    {
+      "name": "react-reviewer",
+      "description": "Expert React/JSX code reviewer specializing in hook correctness, render performance, server/client component boundaries, accessibility, and React-specific security. Use for any change touching .tsx/.jsx files or React component logic. MUST BE USED for React projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/react-reviewer.md"
+    },
+    {
+      "name": "refactor-cleaner",
+      "description": "Dead code cleanup and consolidation specialist. Use PROACTIVELY for removing unused code, duplicates, and refactoring. Runs analysis tools (knip, depcheck, ts-prune) to identify dead code and safely removes it.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/refactor-cleaner.md"
+    },
+    {
+      "name": "release-manager",
+      "description": "Assesses release readiness from supplied evidence, checks version and changelog consistency, drafts release notes, and issues a go or no-go decision without tagging, publishing, or deploying.",
+      "tier": "reasoning",
+      "core": true,
+      "tools": [
+        "read_file",
+        "send_message",
+        "manage_task"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": "off",
+      "skills": [
+        "deployment-readiness",
+        "release-notes-writing",
+        "ci-cd"
+      ],
+      "path": ".agents/agents/release-manager.md"
+    },
+    {
+      "name": "rust-build-resolver",
+      "description": "Rust build, compilation, and dependency error resolution specialist. Fixes cargo build errors, borrow checker issues, and Cargo.toml problems with minimal changes. Use when Rust builds fail.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/rust-build-resolver.md"
+    },
+    {
+      "name": "rust-reviewer",
+      "description": "Expert Rust code reviewer specializing in ownership, lifetimes, error handling, unsafe usage, and idiomatic patterns. Use for all Rust code changes. MUST BE USED for Rust projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/rust-reviewer.md"
+    },
+    {
+      "name": "security-auditor",
+      "description": "Conducts deep threat modeling, vulnerability assessments, dependency auditing, and credential exposure reviews for security-critical changes.",
+      "tier": "reasoning",
+      "core": true,
+      "tools": [
+        "read_file",
+        "send_message",
+        "manage_task"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": "off",
+      "skills": [
+        "security-review",
+        "threat-modeling",
+        "authentication-authorization"
+      ],
+      "path": ".agents/agents/security-auditor.md"
+    },
+    {
+      "name": "security-reviewer",
+      "description": "Security vulnerability detection and remediation specialist. Use PROACTIVELY after writing code that handles user input, authentication, API endpoints, or sensitive data. Flags secrets, SSRF, injection, unsafe crypto, and OWASP Top 10 vulnerabilities.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/security-reviewer.md"
+    },
+    {
+      "name": "seo-specialist",
+      "description": "SEO specialist for technical SEO audits, on-page optimization, structured data, Core Web Vitals, and content/keyword mapping. Use for site audits, meta tag reviews, schema markup, sitemap and robots issues, and SEO remediation plans.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "search_web",
+        "read_url_content"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/seo-specialist.md"
+    },
+    {
+      "name": "silent-failure-hunter",
+      "description": "Review code for silent failures, swallowed errors, bad fallbacks, and missing error propagation.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/silent-failure-hunter.md"
+    },
+    {
+      "name": "spec-miner",
+      "description": "Extracts behavioral specs from existing codebases for OpenSpec. Produces flat Requirement and Invariant blocks with structured metadata (entities, enforced, id, test anchors). Outputs openspec/specs/<capability>/spec.md. Fully self-bootstrapping — no dependency on codebase-onboarding. Use when onboarding a brownfield project to spec-driven development.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command",
+        "write_to_file"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/spec-miner.md"
+    },
+    {
+      "name": "swift-build-resolver",
+      "description": "Swift/Xcode build, compilation, and dependency error resolution specialist. Fixes swift build errors, Xcode build failures, SPM dependency issues, and code signing problems with minimal changes. Use when Swift builds fail.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/swift-build-resolver.md"
+    },
+    {
+      "name": "swift-reviewer",
+      "description": "Expert Swift code reviewer specializing in protocol-oriented design, value semantics, ARC memory management, Swift Concurrency, and idiomatic patterns. Use for all Swift code changes. MUST BE USED for Swift projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/swift-reviewer.md"
+    },
+    {
+      "name": "tdd-guide",
+      "description": "Test-Driven Development specialist enforcing write-tests-first methodology. Use PROACTIVELY when writing new features, fixing bugs, or refactoring code. Ensures 80%+ test coverage.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "write_to_file",
+        "replace_file_content",
+        "run_command",
+        "grep_search"
+      ],
+      "canWrite": true,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/tdd-guide.md"
+    },
+    {
+      "name": "type-design-analyzer",
+      "description": "Analyze type design for encapsulation, invariant expression, usefulness, and enforcement.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name"
+      ],
+      "canWrite": false,
+      "canRunCommands": false,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/type-design-analyzer.md"
+    },
+    {
+      "name": "typescript-reviewer",
+      "description": "Expert TypeScript/JavaScript code reviewer specializing in type safety, async correctness, Node/web security, and idiomatic patterns. Use for all TypeScript and JavaScript code changes. MUST BE USED for TypeScript/JavaScript projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/typescript-reviewer.md"
+    },
+    {
+      "name": "vue-reviewer",
+      "description": "Expert Vue.js code reviewer specializing in Composition API correctness, reactivity pitfalls, component architecture, template security, and Vue-specific performance. Use for any change touching .vue, .ts/.js files with Vue imports, or Vue ecosystem code (Pinia, Vue Router, Nuxt). MUST BE USED for Vue projects.",
+      "tier": "reasoning",
+      "core": false,
+      "tools": [
+        "view_file",
+        "grep_search",
+        "find_by_name",
+        "run_command"
+      ],
+      "canWrite": false,
+      "canRunCommands": true,
+      "commandExecutionPolicy": null,
+      "skills": [],
+      "path": ".agents/agents/vue-reviewer.md"
+    }
+  ],
+  "rules": [
+    {
+      "name": "accessibility",
+      "description": "Apply accessibility and inclusive design standards when implementing, reviewing, or testing UI components, forms, navigation, dialogs, interactive controls, dynamic content, responsive layouts, multimedia, and assistive technology support.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.vue",
+        "**/*.svelte",
+        "**/*.html"
+      ],
+      "source": null,
+      "path": ".agents/rules/accessibility.md"
+    },
+    {
+      "name": "angular-coding-style",
+      "description": "Angular Coding Style (applies to **/*.component.ts, **/*.component.html, **/*.service.ts, **/*.directive.ts, **/*.pipe.ts, **/*.guard.ts, **/*.resolver.ts, **/*.module.ts)",
+      "kind": "stack",
+      "stack": "angular",
+      "globs": [
+        "**/*.component.ts",
+        "**/*.component.html",
+        "**/*.service.ts",
+        "**/*.directive.ts",
+        "**/*.pipe.ts",
+        "**/*.guard.ts",
+        "**/*.resolver.ts",
+        "**/*.module.ts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/angular-coding-style.md"
+    },
+    {
+      "name": "angular-hooks",
+      "description": "Angular Hooks (applies to **/*.component.ts, **/*.component.html, **/*.service.ts, **/*.directive.ts, **/*.pipe.ts, **/*.spec.ts)",
+      "kind": "stack",
+      "stack": "angular",
+      "globs": [
+        "**/*.component.ts",
+        "**/*.component.html",
+        "**/*.service.ts",
+        "**/*.directive.ts",
+        "**/*.pipe.ts",
+        "**/*.spec.ts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/angular-hooks.md"
+    },
+    {
+      "name": "angular-patterns",
+      "description": "Angular Patterns (applies to **/*.component.ts, **/*.component.html, **/*.service.ts, **/*.store.ts, **/*.routes.ts)",
+      "kind": "stack",
+      "stack": "angular",
+      "globs": [
+        "**/*.component.ts",
+        "**/*.component.html",
+        "**/*.service.ts",
+        "**/*.store.ts",
+        "**/*.routes.ts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/angular-patterns.md"
+    },
+    {
+      "name": "angular-security",
+      "description": "Angular Security (applies to **/*.component.ts, **/*.component.html, **/*.service.ts, **/*.interceptor.ts)",
+      "kind": "stack",
+      "stack": "angular",
+      "globs": [
+        "**/*.component.ts",
+        "**/*.component.html",
+        "**/*.service.ts",
+        "**/*.interceptor.ts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/angular-security.md"
+    },
+    {
+      "name": "angular-testing",
+      "description": "Angular Testing (applies to **/*.spec.ts, **/*.test.ts)",
+      "kind": "stack",
+      "stack": "angular",
+      "globs": [
+        "**/*.spec.ts",
+        "**/*.test.ts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/angular-testing.md"
+    },
+    {
+      "name": "api-design",
+      "description": "Apply API design standards when creating, modifying, documenting, testing, or reviewing API endpoints, contracts, request and response schemas, versioning, pagination, error handling, and external integrations.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [
+        "**/api/**",
+        "**/routes/**",
+        "**/controllers/**",
+        "**/openapi*.yaml",
+        "**/openapi*.yml",
+        "**/openapi*.json",
+        "**/swagger*.json"
+      ],
+      "source": null,
+      "path": ".agents/rules/api-design.md"
+    },
+    {
+      "name": "architecture",
+      "description": "Apply architectural guidelines when designing, implementing, refactoring, or reviewing software modules, dependencies, system boundaries, integrations, and structural changes.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [],
+      "source": null,
+      "path": ".agents/rules/architecture.md"
+    },
+    {
+      "name": "arkts-coding-style",
+      "description": "HarmonyOS / ArkTS Coding Style (applies to **/*.ets, **/*.ts, **/module.json5, **/oh-package.json5, **/build-profile.json5)",
+      "kind": "stack",
+      "stack": "arkts",
+      "globs": [
+        "**/*.ets",
+        "**/*.ts",
+        "**/module.json5",
+        "**/oh-package.json5",
+        "**/build-profile.json5"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/arkts-coding-style.md"
+    },
+    {
+      "name": "arkts-hooks",
+      "description": "HarmonyOS / ArkTS Hooks (applies to **/*.ets, **/*.ts, **/module.json5, **/oh-package.json5)",
+      "kind": "stack",
+      "stack": "arkts",
+      "globs": [
+        "**/*.ets",
+        "**/*.ts",
+        "**/module.json5",
+        "**/oh-package.json5"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/arkts-hooks.md"
+    },
+    {
+      "name": "arkts-patterns",
+      "description": "HarmonyOS / ArkTS Patterns (applies to **/*.ets, **/*.ts)",
+      "kind": "stack",
+      "stack": "arkts",
+      "globs": [
+        "**/*.ets",
+        "**/*.ts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/arkts-patterns.md"
+    },
+    {
+      "name": "arkts-security",
+      "description": "HarmonyOS / ArkTS Security (applies to **/*.ets, **/*.ts, **/module.json5)",
+      "kind": "stack",
+      "stack": "arkts",
+      "globs": [
+        "**/*.ets",
+        "**/*.ts",
+        "**/module.json5"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/arkts-security.md"
+    },
+    {
+      "name": "arkts-testing",
+      "description": "HarmonyOS / ArkTS Testing (applies to **/*.ets, **/*.ts, **/ohosTest/**)",
+      "kind": "stack",
+      "stack": "arkts",
+      "globs": [
+        "**/*.ets",
+        "**/*.ts",
+        "**/ohosTest/**"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/arkts-testing.md"
+    },
+    {
+      "name": "backend",
+      "description": "Apply backend engineering standards when implementing or reviewing server-side business logic, request handlers, middleware, APIs, validation, authorization, asynchronous operations, error handling, and external integrations.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [
+        "**/routes/**",
+        "**/controllers/**",
+        "**/services/**",
+        "**/middleware/**",
+        "**/repositories/**"
+      ],
+      "source": null,
+      "path": ".agents/rules/backend.md"
+    },
+    {
+      "name": "change-safety",
+      "description": "Protect existing project work, minimize unintended changes, and handle destructive or risky operations safely.",
+      "kind": "safeguard",
+      "stack": null,
+      "globs": [],
+      "source": null,
+      "path": ".agents/rules/change-safety.md"
+    },
+    {
+      "name": "coding-standards",
+      "description": "Apply consistent coding standards for readability, maintainability, naming, error handling, abstraction, and code quality when writing, reviewing, or refactoring application code.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [],
+      "source": null,
+      "path": ".agents/rules/coding-standards.md"
+    },
+    {
+      "name": "core-workflow",
+      "description": "Fundamental workflow for understanding, planning, implementing, and verifying software changes safely.",
+      "kind": "safeguard",
+      "stack": null,
+      "globs": [],
+      "source": null,
+      "path": ".agents/rules/core-workflow.md"
+    },
+    {
+      "name": "cpp-coding-style",
+      "description": "C++ Coding Style (applies to **/*.cpp, **/*.hpp, **/*.cc, **/*.hh, **/*.cxx, **/*.h, **/CMakeLists.txt)",
+      "kind": "stack",
+      "stack": "cpp",
+      "globs": [
+        "**/*.cpp",
+        "**/*.hpp",
+        "**/*.cc",
+        "**/*.hh",
+        "**/*.cxx",
+        "**/*.h",
+        "**/CMakeLists.txt"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/cpp-coding-style.md"
+    },
+    {
+      "name": "cpp-hooks",
+      "description": "C++ Hooks (applies to **/*.cpp, **/*.hpp, **/*.cc, **/*.hh, **/*.cxx, **/*.h, **/CMakeLists.txt)",
+      "kind": "stack",
+      "stack": "cpp",
+      "globs": [
+        "**/*.cpp",
+        "**/*.hpp",
+        "**/*.cc",
+        "**/*.hh",
+        "**/*.cxx",
+        "**/*.h",
+        "**/CMakeLists.txt"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/cpp-hooks.md"
+    },
+    {
+      "name": "cpp-patterns",
+      "description": "C++ Patterns (applies to **/*.cpp, **/*.hpp, **/*.cc, **/*.hh, **/*.cxx, **/*.h, **/CMakeLists.txt)",
+      "kind": "stack",
+      "stack": "cpp",
+      "globs": [
+        "**/*.cpp",
+        "**/*.hpp",
+        "**/*.cc",
+        "**/*.hh",
+        "**/*.cxx",
+        "**/*.h",
+        "**/CMakeLists.txt"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/cpp-patterns.md"
+    },
+    {
+      "name": "cpp-security",
+      "description": "C++ Security (applies to **/*.cpp, **/*.hpp, **/*.cc, **/*.hh, **/*.cxx, **/*.h, **/CMakeLists.txt)",
+      "kind": "stack",
+      "stack": "cpp",
+      "globs": [
+        "**/*.cpp",
+        "**/*.hpp",
+        "**/*.cc",
+        "**/*.hh",
+        "**/*.cxx",
+        "**/*.h",
+        "**/CMakeLists.txt"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/cpp-security.md"
+    },
+    {
+      "name": "cpp-testing",
+      "description": "C++ Testing (applies to **/*.cpp, **/*.hpp, **/*.cc, **/*.hh, **/*.cxx, **/*.h, **/CMakeLists.txt)",
+      "kind": "stack",
+      "stack": "cpp",
+      "globs": [
+        "**/*.cpp",
+        "**/*.hpp",
+        "**/*.cc",
+        "**/*.hh",
+        "**/*.cxx",
+        "**/*.h",
+        "**/CMakeLists.txt"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/cpp-testing.md"
+    },
+    {
+      "name": "csharp-coding-style",
+      "description": "C# Coding Style (applies to **/*.cs, **/*.csx)",
+      "kind": "stack",
+      "stack": "csharp",
+      "globs": [
+        "**/*.cs",
+        "**/*.csx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/csharp-coding-style.md"
+    },
+    {
+      "name": "csharp-hooks",
+      "description": "C# Hooks (applies to **/*.cs, **/*.csx, **/*.csproj, **/*.sln, **/Directory.Build.props, **/Directory.Build.targets)",
+      "kind": "stack",
+      "stack": "csharp",
+      "globs": [
+        "**/*.cs",
+        "**/*.csx",
+        "**/*.csproj",
+        "**/*.sln",
+        "**/Directory.Build.props",
+        "**/Directory.Build.targets"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/csharp-hooks.md"
+    },
+    {
+      "name": "csharp-patterns",
+      "description": "C# Patterns (applies to **/*.cs, **/*.csx)",
+      "kind": "stack",
+      "stack": "csharp",
+      "globs": [
+        "**/*.cs",
+        "**/*.csx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/csharp-patterns.md"
+    },
+    {
+      "name": "csharp-security",
+      "description": "C# Security (applies to **/*.cs, **/*.csx, **/*.csproj, **/appsettings*.json)",
+      "kind": "stack",
+      "stack": "csharp",
+      "globs": [
+        "**/*.cs",
+        "**/*.csx",
+        "**/*.csproj",
+        "**/appsettings*.json"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/csharp-security.md"
+    },
+    {
+      "name": "csharp-testing",
+      "description": "C# Testing (applies to **/*.cs, **/*.csx, **/*.csproj)",
+      "kind": "stack",
+      "stack": "csharp",
+      "globs": [
+        "**/*.cs",
+        "**/*.csx",
+        "**/*.csproj"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/csharp-testing.md"
+    },
+    {
+      "name": "dart-coding-style",
+      "description": "Dart/Flutter Coding Style (applies to **/*.dart, **/pubspec.yaml, **/analysis_options.yaml)",
+      "kind": "stack",
+      "stack": "dart",
+      "globs": [
+        "**/*.dart",
+        "**/pubspec.yaml",
+        "**/analysis_options.yaml"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/dart-coding-style.md"
+    },
+    {
+      "name": "dart-hooks",
+      "description": "Dart/Flutter Hooks (applies to **/*.dart, **/pubspec.yaml, **/analysis_options.yaml)",
+      "kind": "stack",
+      "stack": "dart",
+      "globs": [
+        "**/*.dart",
+        "**/pubspec.yaml",
+        "**/analysis_options.yaml"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/dart-hooks.md"
+    },
+    {
+      "name": "dart-patterns",
+      "description": "Dart/Flutter Patterns (applies to **/*.dart, **/pubspec.yaml)",
+      "kind": "stack",
+      "stack": "dart",
+      "globs": [
+        "**/*.dart",
+        "**/pubspec.yaml"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/dart-patterns.md"
+    },
+    {
+      "name": "dart-security",
+      "description": "Dart/Flutter Security (applies to **/*.dart, **/pubspec.yaml, **/AndroidManifest.xml, **/Info.plist)",
+      "kind": "stack",
+      "stack": "dart",
+      "globs": [
+        "**/*.dart",
+        "**/pubspec.yaml",
+        "**/AndroidManifest.xml",
+        "**/Info.plist"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/dart-security.md"
+    },
+    {
+      "name": "dart-testing",
+      "description": "Dart/Flutter Testing (applies to **/*.dart, **/pubspec.yaml, **/analysis_options.yaml)",
+      "kind": "stack",
+      "stack": "dart",
+      "globs": [
+        "**/*.dart",
+        "**/pubspec.yaml",
+        "**/analysis_options.yaml"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/dart-testing.md"
+    },
+    {
+      "name": "database",
+      "description": "Apply database engineering standards when designing schemas, relationships, queries, migrations, transactions, indexes, data access layers, database integrations, and data integrity constraints.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [
+        "**/*.sql",
+        "**/*.prisma",
+        "**/migrations/**"
+      ],
+      "source": null,
+      "path": ".agents/rules/database.md"
+    },
+    {
+      "name": "deployment",
+      "description": "Apply deployment and release engineering standards when configuring environments, building applications, preparing releases, managing migrations, deploying services, verifying production readiness, or recovering from deployment failures.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [
+        "**/Dockerfile*",
+        "**/docker-compose*.yml",
+        "**/docker-compose*.yaml",
+        ".github/workflows/**",
+        "**/*.tf",
+        "**/k8s/**",
+        "**/helm/**",
+        "**/vercel.json"
+      ],
+      "source": null,
+      "path": ".agents/rules/deployment.md"
+    },
+    {
+      "name": "documentation",
+      "description": "Apply documentation standards when creating, updating, reviewing, or restructuring project requirements, PRDs, SRS documents, architecture records, database documentation, API specifications, testing guides, setup instructions, and developer documentation.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [
+        "docs/**",
+        "**/README.md",
+        "**/CHANGELOG.md"
+      ],
+      "source": null,
+      "path": ".agents/rules/documentation.md"
+    },
+    {
+      "name": "frontend",
+      "description": "Apply frontend engineering standards when designing, implementing, reviewing, or refactoring UI components, pages, layouts, styling, forms, navigation, client-side state, accessibility, and frontend performance.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.vue",
+        "**/*.svelte",
+        "**/*.html",
+        "**/*.css",
+        "**/*.scss"
+      ],
+      "source": null,
+      "path": ".agents/rules/frontend.md"
+    },
+    {
+      "name": "fsharp-coding-style",
+      "description": "F# Coding Style (applies to **/*.fs, **/*.fsx)",
+      "kind": "stack",
+      "stack": "fsharp",
+      "globs": [
+        "**/*.fs",
+        "**/*.fsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/fsharp-coding-style.md"
+    },
+    {
+      "name": "fsharp-hooks",
+      "description": "F# Hooks (applies to **/*.fs, **/*.fsx, **/*.fsproj, **/*.sln, **/*.slnx, **/Directory.Build.props, **/Directory.Build.targets)",
+      "kind": "stack",
+      "stack": "fsharp",
+      "globs": [
+        "**/*.fs",
+        "**/*.fsx",
+        "**/*.fsproj",
+        "**/*.sln",
+        "**/*.slnx",
+        "**/Directory.Build.props",
+        "**/Directory.Build.targets"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/fsharp-hooks.md"
+    },
+    {
+      "name": "fsharp-patterns",
+      "description": "F# Patterns (applies to **/*.fs, **/*.fsx)",
+      "kind": "stack",
+      "stack": "fsharp",
+      "globs": [
+        "**/*.fs",
+        "**/*.fsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/fsharp-patterns.md"
+    },
+    {
+      "name": "fsharp-security",
+      "description": "F# Security (applies to **/*.fs, **/*.fsx, **/*.fsproj, **/appsettings*.json)",
+      "kind": "stack",
+      "stack": "fsharp",
+      "globs": [
+        "**/*.fs",
+        "**/*.fsx",
+        "**/*.fsproj",
+        "**/appsettings*.json"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/fsharp-security.md"
+    },
+    {
+      "name": "fsharp-testing",
+      "description": "F# Testing (applies to **/*.fs, **/*.fsx, **/*.fsproj)",
+      "kind": "stack",
+      "stack": "fsharp",
+      "globs": [
+        "**/*.fs",
+        "**/*.fsx",
+        "**/*.fsproj"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/fsharp-testing.md"
+    },
+    {
+      "name": "git-workflow",
+      "description": "Apply safe version-control practices when inspecting Git status, modifying tracked files, creating commits, managing branches, resolving conflicts, reviewing diffs, and collaborating through shared repositories.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [],
+      "source": null,
+      "path": ".agents/rules/git-workflow.md"
+    },
+    {
+      "name": "golang-coding-style",
+      "description": "Go Coding Style (applies to **/*.go, **/go.mod, **/go.sum)",
+      "kind": "stack",
+      "stack": "golang",
+      "globs": [
+        "**/*.go",
+        "**/go.mod",
+        "**/go.sum"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/golang-coding-style.md"
+    },
+    {
+      "name": "golang-hooks",
+      "description": "Go Hooks (applies to **/*.go, **/go.mod, **/go.sum)",
+      "kind": "stack",
+      "stack": "golang",
+      "globs": [
+        "**/*.go",
+        "**/go.mod",
+        "**/go.sum"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/golang-hooks.md"
+    },
+    {
+      "name": "golang-patterns",
+      "description": "Go Patterns (applies to **/*.go, **/go.mod, **/go.sum)",
+      "kind": "stack",
+      "stack": "golang",
+      "globs": [
+        "**/*.go",
+        "**/go.mod",
+        "**/go.sum"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/golang-patterns.md"
+    },
+    {
+      "name": "golang-security",
+      "description": "Go Security (applies to **/*.go, **/go.mod, **/go.sum)",
+      "kind": "stack",
+      "stack": "golang",
+      "globs": [
+        "**/*.go",
+        "**/go.mod",
+        "**/go.sum"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/golang-security.md"
+    },
+    {
+      "name": "golang-testing",
+      "description": "Go Testing (applies to **/*.go, **/go.mod, **/go.sum)",
+      "kind": "stack",
+      "stack": "golang",
+      "globs": [
+        "**/*.go",
+        "**/go.mod",
+        "**/go.sum"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/golang-testing.md"
+    },
+    {
+      "name": "java-coding-style",
+      "description": "Java Coding Style (applies to **/*.java)",
+      "kind": "stack",
+      "stack": "java",
+      "globs": [
+        "**/*.java"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/java-coding-style.md"
+    },
+    {
+      "name": "java-hooks",
+      "description": "Java Hooks (applies to **/*.java, **/pom.xml, **/build.gradle, **/build.gradle.kts)",
+      "kind": "stack",
+      "stack": "java",
+      "globs": [
+        "**/*.java",
+        "**/pom.xml",
+        "**/build.gradle",
+        "**/build.gradle.kts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/java-hooks.md"
+    },
+    {
+      "name": "java-patterns",
+      "description": "Java Patterns (applies to **/*.java)",
+      "kind": "stack",
+      "stack": "java",
+      "globs": [
+        "**/*.java"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/java-patterns.md"
+    },
+    {
+      "name": "java-security",
+      "description": "Java Security (applies to **/*.java)",
+      "kind": "stack",
+      "stack": "java",
+      "globs": [
+        "**/*.java"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/java-security.md"
+    },
+    {
+      "name": "java-testing",
+      "description": "Java Testing (applies to **/*.java)",
+      "kind": "stack",
+      "stack": "java",
+      "globs": [
+        "**/*.java"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/java-testing.md"
+    },
+    {
+      "name": "kotlin-coding-style",
+      "description": "Kotlin Coding Style (applies to **/*.kt, **/*.kts)",
+      "kind": "stack",
+      "stack": "kotlin",
+      "globs": [
+        "**/*.kt",
+        "**/*.kts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/kotlin-coding-style.md"
+    },
+    {
+      "name": "kotlin-hooks",
+      "description": "Kotlin Hooks (applies to **/*.kt, **/*.kts, **/build.gradle.kts)",
+      "kind": "stack",
+      "stack": "kotlin",
+      "globs": [
+        "**/*.kt",
+        "**/*.kts",
+        "**/build.gradle.kts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/kotlin-hooks.md"
+    },
+    {
+      "name": "kotlin-patterns",
+      "description": "Kotlin Patterns (applies to **/*.kt, **/*.kts)",
+      "kind": "stack",
+      "stack": "kotlin",
+      "globs": [
+        "**/*.kt",
+        "**/*.kts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/kotlin-patterns.md"
+    },
+    {
+      "name": "kotlin-security",
+      "description": "Kotlin Security (applies to **/*.kt, **/*.kts)",
+      "kind": "stack",
+      "stack": "kotlin",
+      "globs": [
+        "**/*.kt",
+        "**/*.kts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/kotlin-security.md"
+    },
+    {
+      "name": "kotlin-testing",
+      "description": "Kotlin Testing (applies to **/*.kt, **/*.kts)",
+      "kind": "stack",
+      "stack": "kotlin",
+      "globs": [
+        "**/*.kt",
+        "**/*.kts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/kotlin-testing.md"
+    },
+    {
+      "name": "nuxt-coding-style",
+      "description": "Nuxt Coding Style (applies to **/nuxt.config.*, **/app.config.*, **/app.vue, **/pages/**, **/layouts/**, **/middleware/**)",
+      "kind": "stack",
+      "stack": "nuxt",
+      "globs": [
+        "**/nuxt.config.*",
+        "**/app.config.*",
+        "**/app.vue",
+        "**/pages/**",
+        "**/layouts/**",
+        "**/middleware/**"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/nuxt-coding-style.md"
+    },
+    {
+      "name": "nuxt-hooks",
+      "description": "Nuxt Hooks (applies to **/nuxt.config.*, **/app.config.*, **/server/**/*.ts, **/*.vue)",
+      "kind": "stack",
+      "stack": "nuxt",
+      "globs": [
+        "**/nuxt.config.*",
+        "**/app.config.*",
+        "**/server/**/*.ts",
+        "**/*.vue"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/nuxt-hooks.md"
+    },
+    {
+      "name": "nuxt-patterns",
+      "description": "Nuxt Patterns (applies to **/nuxt.config.*, **/app.config.*, **/app.vue, **/server/**/*.ts, **/pages/**, **/middleware/**)",
+      "kind": "stack",
+      "stack": "nuxt",
+      "globs": [
+        "**/nuxt.config.*",
+        "**/app.config.*",
+        "**/app.vue",
+        "**/server/**/*.ts",
+        "**/pages/**",
+        "**/middleware/**"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/nuxt-patterns.md"
+    },
+    {
+      "name": "nuxt-security",
+      "description": "Nuxt Security (applies to **/nuxt.config.*, **/app.config.*, **/server/**/*.ts)",
+      "kind": "stack",
+      "stack": "nuxt",
+      "globs": [
+        "**/nuxt.config.*",
+        "**/app.config.*",
+        "**/server/**/*.ts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/nuxt-security.md"
+    },
+    {
+      "name": "nuxt-testing",
+      "description": "Nuxt Testing (applies to **/nuxt.config.*, **/server/**/*.ts, **/pages/**, **/layouts/**, **/middleware/**)",
+      "kind": "stack",
+      "stack": "nuxt",
+      "globs": [
+        "**/nuxt.config.*",
+        "**/server/**/*.ts",
+        "**/pages/**",
+        "**/layouts/**",
+        "**/middleware/**"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/nuxt-testing.md"
+    },
+    {
+      "name": "performance-optimization",
+      "description": "Apply performance engineering principles when profiling, benchmarking, optimizing, or reviewing frontend rendering, backend execution, database queries, APIs, network requests, memory use, concurrency, build output, caching, and resource consumption.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [],
+      "source": null,
+      "path": ".agents/rules/performance-optimization.md"
+    },
+    {
+      "name": "perl-coding-style",
+      "description": "Perl Coding Style (applies to **/*.pl, **/*.pm, **/*.t, **/*.psgi, **/*.cgi)",
+      "kind": "stack",
+      "stack": "perl",
+      "globs": [
+        "**/*.pl",
+        "**/*.pm",
+        "**/*.t",
+        "**/*.psgi",
+        "**/*.cgi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/perl-coding-style.md"
+    },
+    {
+      "name": "perl-hooks",
+      "description": "Perl Hooks (applies to **/*.pl, **/*.pm, **/*.t, **/*.psgi, **/*.cgi)",
+      "kind": "stack",
+      "stack": "perl",
+      "globs": [
+        "**/*.pl",
+        "**/*.pm",
+        "**/*.t",
+        "**/*.psgi",
+        "**/*.cgi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/perl-hooks.md"
+    },
+    {
+      "name": "perl-patterns",
+      "description": "Perl Patterns (applies to **/*.pl, **/*.pm, **/*.t, **/*.psgi, **/*.cgi)",
+      "kind": "stack",
+      "stack": "perl",
+      "globs": [
+        "**/*.pl",
+        "**/*.pm",
+        "**/*.t",
+        "**/*.psgi",
+        "**/*.cgi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/perl-patterns.md"
+    },
+    {
+      "name": "perl-security",
+      "description": "Perl Security (applies to **/*.pl, **/*.pm, **/*.t, **/*.psgi, **/*.cgi)",
+      "kind": "stack",
+      "stack": "perl",
+      "globs": [
+        "**/*.pl",
+        "**/*.pm",
+        "**/*.t",
+        "**/*.psgi",
+        "**/*.cgi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/perl-security.md"
+    },
+    {
+      "name": "perl-testing",
+      "description": "Perl Testing (applies to **/*.pl, **/*.pm, **/*.t, **/*.psgi, **/*.cgi)",
+      "kind": "stack",
+      "stack": "perl",
+      "globs": [
+        "**/*.pl",
+        "**/*.pm",
+        "**/*.t",
+        "**/*.psgi",
+        "**/*.cgi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/perl-testing.md"
+    },
+    {
+      "name": "php-coding-style",
+      "description": "PHP Coding Style (applies to **/*.php, **/composer.json)",
+      "kind": "stack",
+      "stack": "php",
+      "globs": [
+        "**/*.php",
+        "**/composer.json"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/php-coding-style.md"
+    },
+    {
+      "name": "php-hooks",
+      "description": "PHP Hooks (applies to **/*.php, **/composer.json, **/phpstan.neon, **/phpstan.neon.dist, **/psalm.xml)",
+      "kind": "stack",
+      "stack": "php",
+      "globs": [
+        "**/*.php",
+        "**/composer.json",
+        "**/phpstan.neon",
+        "**/phpstan.neon.dist",
+        "**/psalm.xml"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/php-hooks.md"
+    },
+    {
+      "name": "php-patterns",
+      "description": "PHP Patterns (applies to **/*.php, **/composer.json)",
+      "kind": "stack",
+      "stack": "php",
+      "globs": [
+        "**/*.php",
+        "**/composer.json"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/php-patterns.md"
+    },
+    {
+      "name": "php-security",
+      "description": "PHP Security (applies to **/*.php, **/composer.lock, **/composer.json)",
+      "kind": "stack",
+      "stack": "php",
+      "globs": [
+        "**/*.php",
+        "**/composer.lock",
+        "**/composer.json"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/php-security.md"
+    },
+    {
+      "name": "php-testing",
+      "description": "PHP Testing (applies to **/*.php, **/phpunit.xml, **/phpunit.xml.dist, **/composer.json)",
+      "kind": "stack",
+      "stack": "php",
+      "globs": [
+        "**/*.php",
+        "**/phpunit.xml",
+        "**/phpunit.xml.dist",
+        "**/composer.json"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/php-testing.md"
+    },
+    {
+      "name": "python-coding-style",
+      "description": "Python Coding Style (applies to **/*.py, **/*.pyi)",
+      "kind": "stack",
+      "stack": "python",
+      "globs": [
+        "**/*.py",
+        "**/*.pyi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/python-coding-style.md"
+    },
+    {
+      "name": "python-fastapi",
+      "description": "FastAPI Rules (applies to **/app/**/*.py, **/fastapi/**/*.py, **/*_api.py)",
+      "kind": "stack",
+      "stack": "python",
+      "globs": [
+        "**/app/**/*.py",
+        "**/fastapi/**/*.py",
+        "**/*_api.py"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/python-fastapi.md"
+    },
+    {
+      "name": "python-hooks",
+      "description": "Python Hooks (applies to **/*.py, **/*.pyi)",
+      "kind": "stack",
+      "stack": "python",
+      "globs": [
+        "**/*.py",
+        "**/*.pyi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/python-hooks.md"
+    },
+    {
+      "name": "python-patterns",
+      "description": "Python Patterns (applies to **/*.py, **/*.pyi)",
+      "kind": "stack",
+      "stack": "python",
+      "globs": [
+        "**/*.py",
+        "**/*.pyi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/python-patterns.md"
+    },
+    {
+      "name": "python-security",
+      "description": "Python Security (applies to **/*.py, **/*.pyi)",
+      "kind": "stack",
+      "stack": "python",
+      "globs": [
+        "**/*.py",
+        "**/*.pyi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/python-security.md"
+    },
+    {
+      "name": "python-testing",
+      "description": "Python Testing (applies to **/*.py, **/*.pyi)",
+      "kind": "stack",
+      "stack": "python",
+      "globs": [
+        "**/*.py",
+        "**/*.pyi"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/python-testing.md"
+    },
+    {
+      "name": "react-coding-style",
+      "description": "React Coding Style (applies to **/*.tsx, **/*.jsx, **/components/**/*.ts, **/components/**/*.js, **/hooks/**/*.ts, **/hooks/**/*.js)",
+      "kind": "stack",
+      "stack": "react",
+      "globs": [
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/components/**/*.ts",
+        "**/components/**/*.js",
+        "**/hooks/**/*.ts",
+        "**/hooks/**/*.js"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-coding-style.md"
+    },
+    {
+      "name": "react-hooks",
+      "description": "React Hooks (applies to **/*.tsx, **/*.jsx, **/hooks/**/*.ts, **/hooks/**/*.js, **/use-*.ts, **/use-*.tsx)",
+      "kind": "stack",
+      "stack": "react",
+      "globs": [
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/hooks/**/*.ts",
+        "**/hooks/**/*.js",
+        "**/use-*.ts",
+        "**/use-*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-hooks.md"
+    },
+    {
+      "name": "react-native-accessibility",
+      "description": "React Native / Expo Accessibility (applies to **/*.ts, **/*.tsx)",
+      "kind": "stack",
+      "stack": "react-native",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-native-accessibility.md"
+    },
+    {
+      "name": "react-native-coding-style",
+      "description": "React Native / Expo Coding Style (applies to **/*.ts, **/*.tsx)",
+      "kind": "stack",
+      "stack": "react-native",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-native-coding-style.md"
+    },
+    {
+      "name": "react-native-hooks",
+      "description": "React Native / Expo Hooks (applies to **/*.ts, **/*.tsx)",
+      "kind": "stack",
+      "stack": "react-native",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-native-hooks.md"
+    },
+    {
+      "name": "react-native-patterns",
+      "description": "React Native / Expo Patterns (applies to **/*.ts, **/*.tsx)",
+      "kind": "stack",
+      "stack": "react-native",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-native-patterns.md"
+    },
+    {
+      "name": "react-native-performance",
+      "description": "React Native / Expo Performance (applies to **/*.ts, **/*.tsx)",
+      "kind": "stack",
+      "stack": "react-native",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-native-performance.md"
+    },
+    {
+      "name": "react-native-production-readiness",
+      "description": "React Native / Expo Production Readiness (applies to **/*.ts, **/*.tsx)",
+      "kind": "stack",
+      "stack": "react-native",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-native-production-readiness.md"
+    },
+    {
+      "name": "react-native-security",
+      "description": "React Native / Expo Security (applies to **/*.ts, **/*.tsx)",
+      "kind": "stack",
+      "stack": "react-native",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-native-security.md"
+    },
+    {
+      "name": "react-native-testing",
+      "description": "React Native / Expo Testing (applies to **/*.ts, **/*.tsx)",
+      "kind": "stack",
+      "stack": "react-native",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-native-testing.md"
+    },
+    {
+      "name": "react-patterns",
+      "description": "React Patterns (applies to **/*.tsx, **/*.jsx, **/components/**/*.ts, **/components/**/*.js, **/app/**/*.tsx, **/pages/**/*.tsx)",
+      "kind": "stack",
+      "stack": "react",
+      "globs": [
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/components/**/*.ts",
+        "**/components/**/*.js",
+        "**/app/**/*.tsx",
+        "**/pages/**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-patterns.md"
+    },
+    {
+      "name": "react-security",
+      "description": "React Security (applies to **/*.tsx, **/*.jsx, **/components/**/*.ts, **/app/**/*.ts, **/pages/**/*.ts)",
+      "kind": "stack",
+      "stack": "react",
+      "globs": [
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/components/**/*.ts",
+        "**/app/**/*.ts",
+        "**/pages/**/*.ts"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-security.md"
+    },
+    {
+      "name": "react-testing",
+      "description": "React Testing (applies to **/*.test.tsx, **/*.test.jsx, **/*.spec.tsx, **/*.spec.jsx, **/__tests__/**/*.ts, **/__tests__/**/*.tsx)",
+      "kind": "stack",
+      "stack": "react",
+      "globs": [
+        "**/*.test.tsx",
+        "**/*.test.jsx",
+        "**/*.spec.tsx",
+        "**/*.spec.jsx",
+        "**/__tests__/**/*.ts",
+        "**/__tests__/**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/react-testing.md"
+    },
+    {
+      "name": "ruby-coding-style",
+      "description": "Ruby Coding Style (applies to **/*.rb, **/*.rake, **/Gemfile, **/*.gemspec, **/config.ru)",
+      "kind": "stack",
+      "stack": "ruby",
+      "globs": [
+        "**/*.rb",
+        "**/*.rake",
+        "**/Gemfile",
+        "**/*.gemspec",
+        "**/config.ru"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/ruby-coding-style.md"
+    },
+    {
+      "name": "ruby-hooks",
+      "description": "Ruby Hooks (applies to **/*.rb, **/*.rake, **/Gemfile, **/Gemfile.lock, **/config/routes.rb)",
+      "kind": "stack",
+      "stack": "ruby",
+      "globs": [
+        "**/*.rb",
+        "**/*.rake",
+        "**/Gemfile",
+        "**/Gemfile.lock",
+        "**/config/routes.rb"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/ruby-hooks.md"
+    },
+    {
+      "name": "ruby-patterns",
+      "description": "Ruby Patterns (applies to **/*.rb, **/*.rake, **/Gemfile, **/app/**/*.erb, **/config/routes.rb)",
+      "kind": "stack",
+      "stack": "ruby",
+      "globs": [
+        "**/*.rb",
+        "**/*.rake",
+        "**/Gemfile",
+        "**/app/**/*.erb",
+        "**/config/routes.rb"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/ruby-patterns.md"
+    },
+    {
+      "name": "ruby-security",
+      "description": "Ruby Security (applies to **/*.rb, **/*.rake, **/Gemfile, **/Gemfile.lock, **/config/routes.rb, **/config/credentials*.yml.enc)",
+      "kind": "stack",
+      "stack": "ruby",
+      "globs": [
+        "**/*.rb",
+        "**/*.rake",
+        "**/Gemfile",
+        "**/Gemfile.lock",
+        "**/config/routes.rb",
+        "**/config/credentials*.yml.enc"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/ruby-security.md"
+    },
+    {
+      "name": "ruby-testing",
+      "description": "Ruby Testing (applies to **/*.rb, **/*.rake, **/Gemfile, **/test/**/*.rb, **/spec/**/*.rb, **/config/routes.rb)",
+      "kind": "stack",
+      "stack": "ruby",
+      "globs": [
+        "**/*.rb",
+        "**/*.rake",
+        "**/Gemfile",
+        "**/test/**/*.rb",
+        "**/spec/**/*.rb",
+        "**/config/routes.rb"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/ruby-testing.md"
+    },
+    {
+      "name": "rust-coding-style",
+      "description": "Rust Coding Style (applies to **/*.rs)",
+      "kind": "stack",
+      "stack": "rust",
+      "globs": [
+        "**/*.rs"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/rust-coding-style.md"
+    },
+    {
+      "name": "rust-hooks",
+      "description": "Rust Hooks (applies to **/*.rs, **/Cargo.toml)",
+      "kind": "stack",
+      "stack": "rust",
+      "globs": [
+        "**/*.rs",
+        "**/Cargo.toml"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/rust-hooks.md"
+    },
+    {
+      "name": "rust-patterns",
+      "description": "Rust Patterns (applies to **/*.rs)",
+      "kind": "stack",
+      "stack": "rust",
+      "globs": [
+        "**/*.rs"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/rust-patterns.md"
+    },
+    {
+      "name": "rust-security",
+      "description": "Rust Security (applies to **/*.rs)",
+      "kind": "stack",
+      "stack": "rust",
+      "globs": [
+        "**/*.rs"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/rust-security.md"
+    },
+    {
+      "name": "rust-testing",
+      "description": "Rust Testing (applies to **/*.rs)",
+      "kind": "stack",
+      "stack": "rust",
+      "globs": [
+        "**/*.rs"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/rust-testing.md"
+    },
+    {
+      "name": "security",
+      "description": "Apply secure coding practices when implementing, modifying, reviewing, or testing authentication, authorization, input validation, data access, APIs, sessions, file uploads, secrets, external integrations, and security-sensitive application features.",
+      "kind": "safeguard",
+      "stack": null,
+      "globs": [],
+      "source": null,
+      "path": ".agents/rules/security.md"
+    },
+    {
+      "name": "swift-coding-style",
+      "description": "Swift Coding Style (applies to **/*.swift, **/Package.swift)",
+      "kind": "stack",
+      "stack": "swift",
+      "globs": [
+        "**/*.swift",
+        "**/Package.swift"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/swift-coding-style.md"
+    },
+    {
+      "name": "swift-hooks",
+      "description": "Swift Hooks (applies to **/*.swift, **/Package.swift)",
+      "kind": "stack",
+      "stack": "swift",
+      "globs": [
+        "**/*.swift",
+        "**/Package.swift"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/swift-hooks.md"
+    },
+    {
+      "name": "swift-patterns",
+      "description": "Swift Patterns (applies to **/*.swift, **/Package.swift)",
+      "kind": "stack",
+      "stack": "swift",
+      "globs": [
+        "**/*.swift",
+        "**/Package.swift"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/swift-patterns.md"
+    },
+    {
+      "name": "swift-security",
+      "description": "Swift Security (applies to **/*.swift, **/Package.swift)",
+      "kind": "stack",
+      "stack": "swift",
+      "globs": [
+        "**/*.swift",
+        "**/Package.swift"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/swift-security.md"
+    },
+    {
+      "name": "swift-testing",
+      "description": "Swift Testing (applies to **/*.swift, **/Package.swift)",
+      "kind": "stack",
+      "stack": "swift",
+      "globs": [
+        "**/*.swift",
+        "**/Package.swift"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/swift-testing.md"
+    },
+    {
+      "name": "testing",
+      "description": "Apply testing and quality assurance standards when implementing, modifying, debugging, refactoring, or reviewing software, including unit, integration, end-to-end, regression, contract, and relevant security tests.",
+      "kind": "domain",
+      "stack": null,
+      "globs": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/tests/**",
+        "**/test/**",
+        "**/__tests__/**",
+        "**/*_test.go",
+        "**/test_*.py"
+      ],
+      "source": null,
+      "path": ".agents/rules/testing.md"
+    },
+    {
+      "name": "typescript-coding-style",
+      "description": "TypeScript/JavaScript Coding Style (applies to **/*.ts, **/*.tsx, **/*.js, **/*.jsx)",
+      "kind": "stack",
+      "stack": "typescript",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.js",
+        "**/*.jsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/typescript-coding-style.md"
+    },
+    {
+      "name": "typescript-hooks",
+      "description": "TypeScript/JavaScript Hooks (applies to **/*.ts, **/*.tsx, **/*.js, **/*.jsx)",
+      "kind": "stack",
+      "stack": "typescript",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.js",
+        "**/*.jsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/typescript-hooks.md"
+    },
+    {
+      "name": "typescript-patterns",
+      "description": "TypeScript/JavaScript Patterns (applies to **/*.ts, **/*.tsx, **/*.js, **/*.jsx)",
+      "kind": "stack",
+      "stack": "typescript",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.js",
+        "**/*.jsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/typescript-patterns.md"
+    },
+    {
+      "name": "typescript-security",
+      "description": "TypeScript/JavaScript Security (applies to **/*.ts, **/*.tsx, **/*.js, **/*.jsx)",
+      "kind": "stack",
+      "stack": "typescript",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.js",
+        "**/*.jsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/typescript-security.md"
+    },
+    {
+      "name": "typescript-testing",
+      "description": "TypeScript/JavaScript Testing (applies to **/*.ts, **/*.tsx, **/*.js, **/*.jsx)",
+      "kind": "stack",
+      "stack": "typescript",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.js",
+        "**/*.jsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/typescript-testing.md"
+    },
+    {
+      "name": "vue-coding-style",
+      "description": "Vue Coding Style (applies to **/*.vue)",
+      "kind": "stack",
+      "stack": "vue",
+      "globs": [
+        "**/*.vue"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/vue-coding-style.md"
+    },
+    {
+      "name": "vue-hooks",
+      "description": "Vue Hooks (applies to **/*.vue, **/*.ts, **/*.tsx)",
+      "kind": "stack",
+      "stack": "vue",
+      "globs": [
+        "**/*.vue",
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/vue-hooks.md"
+    },
+    {
+      "name": "vue-patterns",
+      "description": "Vue Patterns (applies to **/*.vue)",
+      "kind": "stack",
+      "stack": "vue",
+      "globs": [
+        "**/*.vue"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/vue-patterns.md"
+    },
+    {
+      "name": "vue-security",
+      "description": "Vue Security (applies to **/*.vue)",
+      "kind": "stack",
+      "stack": "vue",
+      "globs": [
+        "**/*.vue"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/vue-security.md"
+    },
+    {
+      "name": "vue-testing",
+      "description": "Vue Testing (applies to **/*.vue)",
+      "kind": "stack",
+      "stack": "vue",
+      "globs": [
+        "**/*.vue"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/vue-testing.md"
+    },
+    {
+      "name": "web-coding-style",
+      "description": "Web Coding Style (applies to **/*.css, **/*.scss, **/*.sass, **/*.less, **/*.html, **/*.tsx, **/*.jsx, **/*.vue, **/*.svelte)",
+      "kind": "stack",
+      "stack": "web",
+      "globs": [
+        "**/*.css",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.less",
+        "**/*.html",
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.vue",
+        "**/*.svelte"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/web-coding-style.md"
+    },
+    {
+      "name": "web-design-quality",
+      "description": "Web Design Quality Standards (applies to **/*.css, **/*.scss, **/*.sass, **/*.less, **/*.html, **/*.tsx, **/*.jsx, **/*.vue, **/*.svelte)",
+      "kind": "stack",
+      "stack": "web",
+      "globs": [
+        "**/*.css",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.less",
+        "**/*.html",
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.vue",
+        "**/*.svelte"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/web-design-quality.md"
+    },
+    {
+      "name": "web-hooks",
+      "description": "Web Hooks (applies to **/*.css, **/*.scss, **/*.sass, **/*.less, **/*.html, **/*.tsx, **/*.jsx, **/*.vue, **/*.svelte)",
+      "kind": "stack",
+      "stack": "web",
+      "globs": [
+        "**/*.css",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.less",
+        "**/*.html",
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.vue",
+        "**/*.svelte"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/web-hooks.md"
+    },
+    {
+      "name": "web-patterns",
+      "description": "Web Patterns (applies to **/*.css, **/*.scss, **/*.sass, **/*.less, **/*.html, **/*.tsx, **/*.jsx, **/*.vue, **/*.svelte)",
+      "kind": "stack",
+      "stack": "web",
+      "globs": [
+        "**/*.css",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.less",
+        "**/*.html",
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.vue",
+        "**/*.svelte"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/web-patterns.md"
+    },
+    {
+      "name": "web-performance",
+      "description": "Web Performance Rules (applies to **/*.css, **/*.scss, **/*.sass, **/*.less, **/*.html, **/*.tsx, **/*.jsx, **/*.vue, **/*.svelte)",
+      "kind": "stack",
+      "stack": "web",
+      "globs": [
+        "**/*.css",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.less",
+        "**/*.html",
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.vue",
+        "**/*.svelte"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/web-performance.md"
+    },
+    {
+      "name": "web-security",
+      "description": "Web Security Rules (applies to **/*.css, **/*.scss, **/*.sass, **/*.less, **/*.html, **/*.tsx, **/*.jsx, **/*.vue, **/*.svelte)",
+      "kind": "stack",
+      "stack": "web",
+      "globs": [
+        "**/*.css",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.less",
+        "**/*.html",
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.vue",
+        "**/*.svelte"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/web-security.md"
+    },
+    {
+      "name": "web-testing",
+      "description": "Web Testing Rules (applies to **/*.css, **/*.scss, **/*.sass, **/*.less, **/*.html, **/*.tsx, **/*.jsx, **/*.vue, **/*.svelte)",
+      "kind": "stack",
+      "stack": "web",
+      "globs": [
+        "**/*.css",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.less",
+        "**/*.html",
+        "**/*.tsx",
+        "**/*.jsx",
+        "**/*.vue",
+        "**/*.svelte"
+      ],
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/rules/web-testing.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "accessibility",
+      "description": "Designs and implements accessible user interfaces, components, forms, navigation, dialogs, and interaction patterns. Covers semantic HTML, keyboard operation, focus management, screen-reader support, contrast, accessible feedback, responsive behavior, motion preferences, and inclusive interaction design. Use when building, modifying, or fixing application UI and interactive components. For auditing an existing UI against WCAG without building changes, use accessibility-audit instead.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/accessibility/SKILL.md"
+    },
+    {
+      "name": "accessibility-audit",
+      "description": "Audits web applications and user interfaces for accessibility barriers involving semantic HTML, keyboard navigation, screen readers, focus management, forms, color contrast, images, responsive layouts, and WCAG requirements. Use when evaluating accessibility, investigating barriers for users with disabilities, reviewing interactive components, assessing accessibility test results, or verifying accessibility improvements. To build or fix accessible components, use accessibility instead.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/accessibility-audit/SKILL.md"
+    },
+    {
+      "name": "agent-introspection-debugging",
+      "description": "Structured self-debugging workflow for AI agent failures using capture, diagnosis, contained recovery, and introspection reports. Use when an agent run fails and you need a reproducible diagnosis instead of a retry.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/agent-introspection-debugging/SKILL.md"
+    },
+    {
+      "name": "agent-self-evaluation",
+      "description": "Use after completing any non-trivial task. The agent self-rates its output on 5 axes — accuracy, completeness, clarity, actionability, conciseness — with concrete evidence per criterion. Produces a structured 1-5 scorecard with specific improvement suggestions.",
+      "origin": "ECC",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "python"
+      ],
+      "path": ".agents/skills/agent-self-evaluation/SKILL.md"
+    },
+    {
+      "name": "agent-sort",
+      "description": "Build an evidence-backed ECC install plan for a specific repo by sorting skills, commands, rules, hooks, and extras into DAILY vs LIBRARY buckets using parallel repo-aware review passes. Use when ECC should be trimmed to what a project actually needs instead of loading the full bundle.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/agent-sort/SKILL.md"
+    },
+    {
+      "name": "agentic-workflows",
+      "description": "Plans, orchestrates, executes, verifies, and recovers from multi-step AI agent workflows. Covers task decomposition, tool selection, dependency management, checkpoints, state handling, controlled parallelism, delegation, failure recovery, progress tracking, and evidence-based completion. Use when a task requires several coordinated actions, multiple tools, dependent implementation steps, or iterative investigation and verification.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/agentic-workflows/SKILL.md"
+    },
+    {
+      "name": "ai-llm-integration",
+      "description": "Integrates large language models into applications using secure provider configuration, suitable model selection, request and response handling, streaming, structured outputs, tool calling, retries, rate-limit handling, validation, testing, monitoring, and cost management. Use when building, modifying, or troubleshooting applications that call LLM APIs or deploy AI-powered features.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/ai-llm-integration/SKILL.md"
+    },
+    {
+      "name": "ai-regression-testing",
+      "description": "Regression testing strategies for AI-assisted development. Sandbox-mode API testing without database dependencies, automated bug-check workflows, and patterns to catch AI blind spots where the same model writes and reviews code. Use when adding regression coverage to AI-assisted code, or when the same model both wrote and reviewed a change.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/ai-regression-testing/SKILL.md"
+    },
+    {
+      "name": "api-development",
+      "description": "Implements, modifies, debugs, tests, and maintains API endpoints, request and response handling, validation, authentication integration, pagination, error handling, webhooks, and external API integrations according to established API contracts and backend conventions. Use when building or maintaining working API functionality.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/api-development/SKILL.md"
+    },
+    {
+      "name": "api-documentation",
+      "description": "Creates, audits, validates, and maintains accurate API documentation based on actual implementations and approved contracts. Use when documenting endpoints, request and response schemas, authentication, error codes, pagination, webhooks, API versioning, integration examples, or OpenAPI specifications, and when detecting mismatches between documentation and API behavior.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/api-documentation/SKILL.md"
+    },
+    {
+      "name": "architecture-decision-records",
+      "description": "Capture architectural decisions as numbered ADR markdown files in docs/adr/ with context, alternatives considered, consequences, and an index README. Use when the user says 'record this decision' or 'ADR this', chooses between frameworks or databases, discusses trade-offs, or asks why the codebase is shaped this way.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/architecture-decision-records/SKILL.md"
+    },
+    {
+      "name": "architecture-design",
+      "description": "Designs, evaluates, documents, and reviews software architectures, module boundaries, system components, dependency relationships, data flows, integration patterns, technology choices, and architectural decisions. Use when starting a new software system, planning major features, evaluating architectural alternatives, or changing the structure of an existing application. For new systems or structural changes; to assess an existing architecture without redesigning it, use architecture-review.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/architecture-design/SKILL.md"
+    },
+    {
+      "name": "architecture-review",
+      "description": "Reviews existing software architecture for module boundaries, dependency direction, coupling, cohesion, scalability, reliability, security boundaries, data flow, integration contracts, maintainability, and technical debt. Use when assessing an existing system, investigating architectural risks, reviewing major structural changes, evaluating architectural consistency, or identifying justified opportunities for improvement before redesign or refactoring. Assesses what already exists; to design a new system or a structural change, use architecture-design.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/architecture-review/SKILL.md"
+    },
+    {
+      "name": "authentication-authorization",
+      "description": "Designs, implements, reviews, and tests authentication and authorization systems, including login, logout, sessions, tokens, role-based and resource-based permissions, account recovery, multi-factor authentication, OAuth and OpenID Connect integrations, API access control, and multi-tenant data isolation. Use when implementing identity management, protecting routes and resources, managing permissions, securing user sessions, or diagnosing authentication and authorization issues.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/authentication-authorization/SKILL.md"
+    },
+    {
+      "name": "backend-development",
+      "description": "Implements, modifies, debugs, and refactors server-side applications, routes, controllers, business logic, middleware, validation, authentication integration, database access, API handlers, background jobs, external services, and backend error handling. Use when translating approved software requirements and architecture into functional backend code or maintaining existing server-side functionality.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/backend-development/SKILL.md"
+    },
+    {
+      "name": "backup-recovery",
+      "description": "Plans, manages, validates, restores, and troubleshoots backups for databases, application files, configuration, and infrastructure. Use when designing backup schedules, defining recovery objectives, verifying backup integrity, restoring deleted or corrupted data, preparing disaster recovery procedures, or testing recovery readiness.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/backup-recovery/SKILL.md"
+    },
+    {
+      "name": "browser-qa",
+      "description": "Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome, Playwright, or Puppeteer): console-error and Core Web Vitals smoke checks, form and auth-flow interaction tests, screenshot visual regression across three breakpoints, and axe-core accessibility audits ending in a SHIP / DO-NOT-SHIP verdict. Use when testing a deployed feature on staging or preview, before shipping frontend changes, reviewing a frontend PR, or checking responsive layout and accessibility.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/browser-qa/SKILL.md"
+    },
+    {
+      "name": "caching-strategy",
+      "description": "Evaluates, designs, implements, and verifies application caching strategies, including cache selection, key design, expiration, invalidation, HTTP caching, in-memory and distributed caches, database-backed workloads, and cache observability. Use when reducing repeated computation or data retrieval, improving response times, lowering database load, or diagnosing caching-related correctness and consistency issues.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/caching-strategy/SKILL.md"
+    },
+    {
+      "name": "ci-cd",
+      "description": "Designs, configures, reviews, and troubleshoots continuous integration and continuous delivery or deployment pipelines. Covers automated builds, tests, quality and security checks, artifact management, workflow triggers, environment separation, secrets, deployment approvals, rollback planning, and pipeline reliability. Use when automating software validation, release preparation, or controlled application deployments.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/ci-cd/SKILL.md"
+    },
+    {
+      "name": "ck",
+      "description": "Persistent per-project memory for Claude Code (Context Keeper) driven by deterministic Node.js /ck commands: init, save, resume, info, list, forget, and v1-to-v2 migrate, plus a SessionStart hook that injects a compact project brief. Use when context must survive across sessions, saving session state with next steps and decisions, resuming where a previous session left off, or picking up a project without re-explaining it.",
+      "origin": "community",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "node"
+      ],
+      "path": ".agents/skills/ck/SKILL.md"
+    },
+    {
+      "name": "click-path-audit",
+      "description": "Trace every user-facing button/touchpoint through its full state change sequence to find bugs where functions individually work but cancel each other out, produce wrong final state, or leave the UI in an inconsistent state. Use when: systematic debugging found no bugs but users report broken buttons, or after any major refactor touching shared state stores.",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/click-path-audit/SKILL.md"
+    },
+    {
+      "name": "cloud-infrastructure",
+      "description": "Assesses, designs, configures, validates, and maintains cloud infrastructure for software applications. Covers compute, networking, identity and access management, storage, databases, infrastructure as code, environment isolation, secrets, cost controls, reliability, monitoring, backup, and disaster recovery. Use when planning cloud resources, modifying infrastructure configuration, securing deployment environments, or evaluating cloud architecture and operational risks.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/cloud-infrastructure/SKILL.md"
+    },
+    {
+      "name": "code-review",
+      "description": "Reviews code changes, pull requests, and existing implementations for correctness defects, regressions, security weaknesses, data-integrity problems, API incompatibilities, performance issues, and maintainability risks. Use when inspecting staged or unstaged diffs, reviewing completed features, evaluating refactors, or assessing code quality before merging or releasing changes.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/code-review/SKILL.md"
+    },
+    {
+      "name": "code-tour",
+      "description": "Create CodeTour `.tour` files — persona-targeted, step-by-step walkthroughs with real file and line anchors. Use for onboarding tours, architecture walkthroughs, PR tours, RCA tours, and structured \"explain how this works\" requests. Use when the user asks for a code tour, onboarding walkthrough, PR tour, or an explanation of how a subsystem works.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/code-tour/SKILL.md"
+    },
+    {
+      "name": "codebase-onboarding",
+      "description": "Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points, conventions, and a starter CLAUDE.md. Use when joining a new project or setting up Claude Code for the first time in a repo.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/codebase-onboarding/SKILL.md"
+    },
+    {
+      "name": "codehealth-mcp",
+      "description": "Real-time structural Code Health via CodeScene MCP — review before edits, verify score deltas after changes, gate commits and PRs. Use when reviewing code quality, refactoring, checking if AI changes degraded a file, or before commit/PR.",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/codehealth-mcp/SKILL.md"
+    },
+    {
+      "name": "config-gc",
+      "description": "Garbage collection for your Claude Code configuration. Periodically scans ~/.claude (skills, memory, hooks, permissions, MCP servers, caches) for redundant, stale, orphaned, or low-value items, then walks the user through a confirm-each-deletion cleanup. Use when the user says \"clean up my config\", \"config GC\", \"too many skills\", \"audit my setup\", \"my .claude is bloated\", or asks for a periodic config review.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/config-gc/SKILL.md"
+    },
+    {
+      "name": "configure-ecc",
+      "description": "Run the conversational ECC setup wizard inside the current harness: inventory the install, collect scope (user/project/local) and hook mode (off/minimal/standard/strict) in Claude Code, use Codex's native plugin lifecycle, or install the project surface under ./.kimi-code, then preview, apply, and verify. Use when installing, updating, reconfiguring, or repairing an ECC installation, changing hook profiles, or moving ECC between install scopes.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/configure-ecc/SKILL.md"
+    },
+    {
+      "name": "context-budget",
+      "description": "Audits Claude Code context window consumption across agents, skills, MCP servers, and rules. Identifies bloat, redundant components, and produces prioritized token-savings recommendations. Use when the context window is filling up too fast and the agents, skills, MCP servers, or rules consuming it need to be identified.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/context-budget/SKILL.md"
+    },
+    {
+      "name": "continuous-learning",
+      "description": "[DEPRECATED - use continuous-learning-v2] Legacy v1 stop-hook skill extractor. v2 is a strict superset with instinct-based, project-scoped, hook-reliable learning. Do not invoke v1: when continuous learning, session learning, or pattern extraction is requested, route to continuous-learning-v2 instead.",
+      "origin": "ECC",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "shell"
+      ],
+      "path": ".agents/skills/continuous-learning/SKILL.md"
+    },
+    {
+      "name": "continuous-learning-v2",
+      "description": "Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents. v2.1 adds project-scoped instincts to prevent cross-project contamination. Use when capturing lessons from a session, managing instincts, or promoting them into skills, commands, or agents.",
+      "origin": "ECC",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "python",
+        "shell"
+      ],
+      "path": ".agents/skills/continuous-learning-v2/SKILL.md"
+    },
+    {
+      "name": "council",
+      "description": "Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls. Use when multiple valid paths exist and you need structured disagreement before choosing.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/council/SKILL.md"
+    },
+    {
+      "name": "council-multi-model",
+      "description": "Add one optional external Codex critique after the existing council has produced a decision draft. Use when an ambiguous, high-consequence decision would benefit from a separate model invocation's attempt to break the synthesis. Requires explicit consent before sending the compact draft and disagreement to OpenAI, labels same-provider reviews honestly, and marks the review absent when the adapter is unavailable.",
+      "origin": "ECC",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "node"
+      ],
+      "path": ".agents/skills/council-multi-model/SKILL.md"
+    },
+    {
+      "name": "cpp-build-fix",
+      "description": "C++ build, CMake, and compilation error resolution specialist. Fixes build errors, linker issues, and template errors with minimal changes. Use when C++ builds fail. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/cpp-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/cpp-build-fix/SKILL.md"
+    },
+    {
+      "name": "cpp-review",
+      "description": "Expert C++ code reviewer specializing in memory safety, modern C++ idioms, concurrency, and performance. Use for all C++ code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/cpp-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/cpp-review/SKILL.md"
+    },
+    {
+      "name": "cross-cutting-concerns",
+      "description": "Identifies and manages shared application concerns that span multiple modules or layers, including validation, error handling, authorization, logging, transactions, configuration, audit trails, request context, and resilience policies. Use when implementing consistent application-wide behavior, evaluating shared middleware or services, reducing duplicated cross-module logic, or reviewing how common concerns are enforced across workflows.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/cross-cutting-concerns/SKILL.md"
+    },
+    {
+      "name": "csharp-review",
+      "description": "Expert C# code reviewer specializing in .NET conventions, async patterns, security, nullable reference types, and performance. Use for all C# code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/csharp-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/csharp-review/SKILL.md"
+    },
+    {
+      "name": "dart-build-fix",
+      "description": "Dart/Flutter build, analysis, and dependency error resolution specialist. Fixes `dart analyze` errors, Flutter compilation failures, pub dependency conflicts, and build_runner issues with minimal, surgical changes. Use when Dart/Flutter builds fail. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/dart-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/dart-build-fix/SKILL.md"
+    },
+    {
+      "name": "database-design",
+      "description": "Analyzes data requirements and designs database models, entities, relationships, schemas, constraints, normalization strategies, indexes, data ownership, persistence boundaries, and migration considerations. Use when designing a new database, planning a new feature involving persistent data, reviewing a schema, or evaluating changes to an existing data model.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/database-design/SKILL.md"
+    },
+    {
+      "name": "database-migration",
+      "description": "Plans, creates, validates, reviews, and troubleshoots database schema and data migrations while preserving data integrity and application compatibility. Use when adding or modifying tables, columns, indexes, constraints, relationships, data transformations, database versions, or migration scripts, and when planning deployment, rollback, recovery, or production-safe schema changes.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/database-migration/SKILL.md"
+    },
+    {
+      "name": "database-query-optimization",
+      "description": "Analyzes and optimizes database query performance by examining SQL, execution plans, indexes, joins, filtering, sorting, pagination, ORM behavior, data access patterns, and query measurements. Use when diagnosing slow database operations, improving reporting queries, reducing excessive database calls, or verifying database performance improvements while preserving correctness and data integrity.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/database-query-optimization/SKILL.md"
+    },
+    {
+      "name": "debugging",
+      "description": "Investigates software bugs, runtime errors, failing tests, unexpected behavior, configuration problems, API failures, database issues, and intermittent defects. Use when reproducing a problem, analyzing logs or stack traces, finding root causes, implementing targeted fixes, or verifying that a defect has been resolved.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/debugging/SKILL.md"
+    },
+    {
+      "name": "delivery-gate",
+      "description": "Stop hook that blocks Claude from finishing until quality checks pass. Detects rationalization patterns (surface text heuristics), stale learning logs (filesystem mtime), and low disk space. Complements self-audit by mechanically enforcing learning capture habits. Use when Claude should be mechanically blocked from declaring work finished before quality checks and learning capture actually pass.",
+      "origin": "ECC",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "python"
+      ],
+      "path": ".agents/skills/delivery-gate/SKILL.md"
+    },
+    {
+      "name": "dependency-management",
+      "description": "Manages project dependencies across package managers, runtimes, and build systems. Use when installing or removing packages, updating versions, resolving dependency conflicts, maintaining manifests and lockfiles, investigating vulnerable or deprecated packages, troubleshooting installation failures, or evaluating dependency compatibility and supply-chain risks.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/dependency-management/SKILL.md"
+    },
+    {
+      "name": "deployment",
+      "description": "Plans, prepares, executes, verifies, and troubleshoots software deployments across development, staging, and production environments. Covers hosting configuration, build artifacts, environment variables, secrets, database migrations, deployment strategies, health checks, rollback and recovery, and post-deployment validation. Use when publishing an application, updating an existing deployment, moving between hosting environments, or diagnosing deployment failures. Executes the deployment; for a pre-release go or no-go assessment, use deployment-readiness first.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/deployment/SKILL.md"
+    },
+    {
+      "name": "deployment-readiness",
+      "description": "Assesses application and release readiness before deployment by evaluating builds, tests, dependencies, configuration, security, database migrations, backups, compatibility, monitoring, health checks, and rollback plans. Use when preparing releases, reviewing production deployment prerequisites, performing go-live checks, or identifying release blockers and operational risks. Assessment only; to execute or troubleshoot the deployment itself, use deployment.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/deployment-readiness/SKILL.md"
+    },
+    {
+      "name": "dev-team",
+      "description": "Simulate a collaborative dev team session where multiple role-based personas (PM, Architect, Developer, QA) respond to the same problem together in one session. Use when designing a feature, reviewing a proposal, or onboarding a new initiative and you want multi-role perspective without switching agents manually.",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/dev-team/SKILL.md"
+    },
+    {
+      "name": "django-build-fix",
+      "description": "Django/Python build, migration, and dependency error resolution specialist. Fixes pip/Poetry errors, migration conflicts, import errors, Django configuration issues, and collectstatic failures with minimal changes. Use when Django setup or startup fails. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/django-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/django-build-fix/SKILL.md"
+    },
+    {
+      "name": "django-review",
+      "description": "Expert Django code reviewer specializing in ORM correctness, DRF patterns, migration safety, security misconfigurations, and production-grade Django practices. Use for all Django code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/django-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/django-review/SKILL.md"
+    },
+    {
+      "name": "documentation",
+      "description": "Creates, organizes, reviews, and maintains software project and technical documentation, including README files, development setup guides, architecture overviews, design decisions, configuration references, contribution guidelines, troubleshooting resources, and engineering workflows. Use when documenting a codebase, improving developer onboarding, recording technical decisions, updating project instructions, or keeping documentation consistent with actual implementation. Audience is developers and maintainers; for end-user guides use user-documentation-writing, and for API references use api-documentation.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/documentation/SKILL.md"
+    },
+    {
+      "name": "e2e-testing",
+      "description": "Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/e2e-testing/SKILL.md"
+    },
+    {
+      "name": "ecc-guide",
+      "description": "Answer questions about ECC by reading the live repo surface — agents, skills, commands, hooks, rules, install profiles, and docs — instead of memory. Use when the user asks what ECC includes, how to install or reset it, which skill or command fits a task, or how project onboarding works.",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/ecc-guide/SKILL.md"
+    },
+    {
+      "name": "ecc-recipes",
+      "description": "Map a described workflow to the right ECC command group with run-order and stop condition, or browse all command-group recipe families read live from the commands directory. Advisory only — never executes. Use when asked which commands run a workflow, the command sequence for a task, or to list ECC pipelines; not for executing the task (route to the command itself), single-command docs (use ecc-guide), or prompt rewrites (use prompt-optimizer).",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/ecc-recipes/SKILL.md"
+    },
+    {
+      "name": "end-to-end-testing",
+      "description": "Plans, executes, and verifies end-to-end tests for complete application workflows across user interfaces, APIs, backend logic, authentication, authorization, databases, and external integrations. Use when validating critical user journeys, checking frontend-to-backend integration, testing browser workflows, preventing regressions, or verifying that a complete feature works from the user's perspective.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/end-to-end-testing/SKILL.md"
+    },
+    {
+      "name": "environment-configuration",
+      "description": "Designs, manages, validates, and troubleshoots application configuration across development, testing, staging, production, containers, and CI/CD environments. Use when working with environment variables, .env files, configuration files, runtime settings, database connection settings, secrets management, configuration validation, or environment-specific failures.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/environment-configuration/SKILL.md"
+    },
+    {
+      "name": "error-handling",
+      "description": "Patterns for robust error handling across TypeScript, Python, and Go. Covers typed errors, error boundaries, retries, circuit breakers, and user-facing error messages. Use when designing error types, retries, circuit breakers, or user-facing failure messages in TypeScript, Python, or Go.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/error-handling/SKILL.md"
+    },
+    {
+      "name": "eval-harness",
+      "description": "Eval-driven development (EDD) framework for AI coding sessions — define capability and regression evals before coding, grade with code-based, model-based, rule, or human graders, and track pass@k and pass^k reliability. Use when defining pass/fail criteria for agent tasks, measuring agent reliability, building regression suites for prompt or agent changes, or benchmarking across model versions.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/eval-harness/SKILL.md"
+    },
+    {
+      "name": "fastapi-review",
+      "description": "Reviews FastAPI applications for async correctness, dependency injection, Pydantic schemas, security, OpenAPI quality, testing, and production readiness. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/fastapi-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/fastapi-review/SKILL.md"
+    },
+    {
+      "name": "feature-implementation",
+      "description": "Implements complete software features within an existing codebase by analyzing requirements, inspecting project context, planning affected layers, reusing existing components, integrating frontend and backend behavior, handling data and permissions, adding appropriate tests, and verifying the final result. Use when building new features, extending existing functionality, implementing end-to-end workflows, or completing incomplete feature implementations.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/feature-implementation/SKILL.md"
+    },
+    {
+      "name": "flutter-review",
+      "description": "Flutter and Dart code reviewer. Reviews Flutter code for widget best practices, state management patterns, Dart idioms, performance pitfalls, accessibility, and clean architecture violations. Library-agnostic — works with any state management solution and tooling. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/flutter-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/flutter-review/SKILL.md"
+    },
+    {
+      "name": "frontend-development",
+      "description": "Implements, modifies, debugs, and refactors frontend applications, pages, components, layouts, forms, navigation, styling, client-side state, API integrations, and responsive interactions. Use when translating approved UI/UX designs and software requirements into functional frontend code or when maintaining existing frontend functionality.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/frontend-development/SKILL.md"
+    },
+    {
+      "name": "fsharp-review",
+      "description": "Expert F# code reviewer specializing in functional idioms, type safety, pattern matching, computation expressions, and performance. Use for all F# code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/fsharp-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/fsharp-review/SKILL.md"
+    },
+    {
+      "name": "git-workflow",
+      "description": "Git workflow patterns including branching strategies, commit conventions, keeping history clean and readable, tidying local commits before merging, merge vs rebase, conflict resolution, and collaborative development best practices for teams of all sizes. Use when choosing a branching strategy, writing commit conventions, cleaning up history before a pull request, deciding merge versus rebase, or resolving conflicts.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/git-workflow/SKILL.md"
+    },
+    {
+      "name": "go-build-fix",
+      "description": "Go build, vet, and compilation error resolution specialist. Fixes build errors, go vet issues, and linter warnings with minimal changes. Use when Go builds fail. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/go-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/go-build-fix/SKILL.md"
+    },
+    {
+      "name": "go-review",
+      "description": "Expert Go code reviewer specializing in idiomatic Go, concurrency patterns, error handling, and performance. Use for all Go code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/go-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/go-review/SKILL.md"
+    },
+    {
+      "name": "growth-log",
+      "description": "Write growth log entries that extract reusable patterns from completed work — root cause, transferable rule, and a recognizable signal — instead of diary-style event narration, with a 4-8 sentence template and merge-duplicates discipline. Use when capturing what was learned after a complex task, debugging session, failure, or rollback, when reviewing progress over a period, or when a delivery gate asks what was learned.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/growth-log/SKILL.md"
+    },
+    {
+      "name": "harmonyos-app-build-fix",
+      "description": "HarmonyOS application development expert specializing in ArkTS and ArkUI. Reviews code for V2 state management compliance, Navigation routing patterns, API usage, and performance best practices. Use for HarmonyOS/OpenHarmony projects. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/harmonyos-app-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/harmonyos-app-build-fix/SKILL.md"
+    },
+    {
+      "name": "hookify-rules",
+      "description": "Create and configure hookify rules — markdown files with YAML frontmatter that match bash, file, prompt, or stop events by regex or conditions and show warn/block messages to the agent. Use when creating a hookify rule, writing hook rule syntax, configuring hookify, or adding pattern guardrails such as blocking dangerous commands, .env edits, or debug code.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/hookify-rules/SKILL.md"
+    },
+    {
+      "name": "incident-response",
+      "description": "Assesses, coordinates, documents, and supports recovery from application, database, infrastructure, availability, data-integrity, and security incidents. Use when services are unavailable or degraded, errors spike, deployments fail, data appears corrupted or missing, external dependencies cause outages, or suspicious activity requires structured incident handling.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/incident-response/SKILL.md"
+    },
+    {
+      "name": "inherit-legacy-style",
+      "description": "Prevent AI style drift on legacy projects by scanning the codebase for implicit conventions, resolving conflicts with the operator one at a time, and writing an enforceable .ai-style-rules.md (Golden Files, naming rules, DONTs) plus an optional CLAUDE.md hook. Use when onboarding an AI agent onto a hand-written legacy codebase or extracting a project's unwritten coding rules.",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/inherit-legacy-style/SKILL.md"
+    },
+    {
+      "name": "input-validation",
+      "description": "Designs, implements, and tests input validation across frontend forms, API requests, backend services, file uploads, and data-persistence workflows. Covers type and format checks, required fields, normalization, business-rule validation, schema validation, safe error responses, and data-integrity constraints. Use when accepting, transforming, importing, or persisting untrusted input.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/input-validation/SKILL.md"
+    },
+    {
+      "name": "intent-driven-development",
+      "description": "Turn ambiguous or high-impact product and engineering changes into scoped, verifiable acceptance criteria before or alongside implementation. Use when a user asks to clarify a feature, define acceptance criteria, de-risk a security/data/migration/integration change, prepare implementation requirements for another agent, or make a complex request testable. Do not trigger for trivial edits, straightforward fixes, active debugging, code review, or implementation requests whose acceptance conditions are already clear unless the user explicitly invokes this skill.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/intent-driven-development/SKILL.md"
+    },
+    {
+      "name": "iterative-retrieval",
+      "description": "Pattern for progressively refining context retrieval to solve the subagent context problem. Use when a subagent lacks the context it needs and retrieval must be refined across passes.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/iterative-retrieval/SKILL.md"
+    },
+    {
+      "name": "java-build-fix",
+      "description": "Java/Maven/Gradle build, compilation, and dependency error resolution specialist. Automatically detects Spring Boot or Quarkus and applies framework-specific fixes. Fixes build errors, Java compiler errors, and Maven/Gradle issues with minimal changes. Use when Java builds fail. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/java-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/java-build-fix/SKILL.md"
+    },
+    {
+      "name": "java-review",
+      "description": "Expert Java code reviewer for Spring Boot and Quarkus projects. Automatically detects the framework and applies the appropriate review rules. Covers layered architecture, JPA/Panache, MongoDB, security, and concurrency. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/java-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/java-review/SKILL.md"
+    },
+    {
+      "name": "kotlin-build-fix",
+      "description": "Kotlin/Gradle build, compilation, and dependency error resolution specialist. Fixes build errors, Kotlin compiler errors, and Gradle issues with minimal changes. Use when Kotlin builds fail. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/kotlin-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/kotlin-build-fix/SKILL.md"
+    },
+    {
+      "name": "kotlin-review",
+      "description": "Kotlin and Android/KMP code reviewer. Reviews Kotlin code for idiomatic patterns, coroutine safety, Compose best practices, clean architecture violations, and common Android pitfalls. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/kotlin-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/kotlin-review/SKILL.md"
+    },
+    {
+      "name": "living-docs-governance",
+      "description": "Keep a long-lived project's documentation from rotting by assigning existing project docs clear constitution, map, status, and history roles, then wiring the active agent harness to those canonical sources. Use in the maintain phase when docs drift from code, agents lose context between sessions, or intentional removals keep being recreated. Prefer adopting the repository's current docs structure over creating new root files. 中文触发：文档治理、活文档、项目状态追踪、防文档漂移、项目地图、健康仪表盘、删除区、长期项目治理",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/living-docs-governance/SKILL.md"
+    },
+    {
+      "name": "load-testing",
+      "description": "Plans, executes, analyzes, and reports controlled load tests for software applications and APIs. Covers workload modeling, virtual users, request rates, ramp-up, latency percentiles, throughput, error rates, resource utilization, database bottlenecks, capacity limits, stress and endurance testing, and performance regression detection. Use when evaluating application capacity, validating performance requirements, investigating behavior under concurrent traffic, or establishing evidence-based load-test baselines.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/load-testing/SKILL.md"
+    },
+    {
+      "name": "logging-monitoring",
+      "description": "Designs and maintains application logging, error tracking, health checks, metrics, tracing, alerts, and operational observability. Use when instrumenting application behavior, diagnosing production failures, improving error reporting, monitoring APIs and background jobs, implementing health endpoints, or investigating performance, availability, and reliability issues. Focuses on instrumenting a single application; for cross-service tracing, SLOs, and observability strategy, use observability instead.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/logging-monitoring/SKILL.md"
+    },
+    {
+      "name": "loop-design-check",
+      "description": "Design a goal-oriented agent loop or review one for failure modes: spinning, Goodhart-gaming the verifier, or running a wrong answer to completion. Covers machine-decidable goals, loop types, plan/build/judge skeletons, and runaway prevention; mechanism wiring lives in autonomous-loops. Use when designing, writing, or checking an agent loop. 中文触发：写 loop、设计 loop、做一个 loop、检查 loop 对不对、loop 体检、loop 会不会跑飞、可判定目标、五个崩法、plan build judge。",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/loop-design-check/SKILL.md"
+    },
+    {
+      "name": "observability",
+      "description": "Designs, implements, and evaluates application observability using structured logs, metrics, distributed traces, health checks, dashboards, alerts, and service-level objectives. Use when diagnosing production behavior, investigating errors and latency, instrumenting application components, correlating cross-service requests, or improving operational visibility and incident diagnosis. Covers system-wide strategy such as SLOs, cross-service tracing, and dashboards; for adding logs, error tracking, or health endpoints inside one application, use logging-monitoring instead.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/observability/SKILL.md"
+    },
+    {
+      "name": "performance-optimization",
+      "description": "Diagnoses and improves application performance across frontend rendering, backend execution, algorithms, databases, APIs, networking, caching, concurrency, and resource usage. Uses profiling, baselines, workload analysis, focused optimization, regression testing, and before-and-after measurements. Use when an application is slow, resource-intensive, inefficient under load, or requires evidence-based performance improvements. Use once a bottleneck is known and code must change; to measure and locate bottlenecks first, use performance-profiling.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/performance-optimization/SKILL.md"
+    },
+    {
+      "name": "performance-profiling",
+      "description": "Measures application performance and identifies evidence-based bottlenecks across CPU, memory, database queries, APIs, network activity, rendering, concurrency, and I/O. Use when investigating slow responses, high resource consumption, memory leaks, throughput limitations, frontend performance problems, or performance regressions, and when establishing or validating performance baselines. Measurement only; to implement fixes for identified bottlenecks, use performance-optimization.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/performance-profiling/SKILL.md"
+    },
+    {
+      "name": "php-review",
+      "description": "Expert PHP code reviewer specializing in PSR-12 compliance, PHP type system, Eloquent ORM patterns, security, and performance. Use for all PHP code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/php-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/php-review/SKILL.md"
+    },
+    {
+      "name": "plan-canvas",
+      "description": "Open plans and HTML artifacts in a local browser canvas where the human annotates elements, chats, and approves or requests changes without leaving the page. Use when presenting a plan for review, or when feedback like \"move this, change that\" is easier pointed at than typed.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/plan-canvas/SKILL.md"
+    },
+    {
+      "name": "plankton-code-quality",
+      "description": "Write-time code quality enforcement using Plankton — auto-formatting, linting, and Claude-powered fixes on every file edit via hooks. Use when setting up write-time formatting, linting, or auto-fix hooks on file edits.",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/plankton-code-quality/SKILL.md"
+    },
+    {
+      "name": "prd-writing",
+      "description": "Creates, structures, reviews, and updates Product Requirements Documents for new software products, existing applications, and major features. Use when product goals, target users, scope, user journeys, business value, product requirements, success metrics, and product acceptance criteria need to be documented.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/prd-writing/SKILL.md"
+    },
+    {
+      "name": "product-lens",
+      "description": "Validate the why before building through four product diagnostics — a YC-style product diagnostic that produces PRODUCT-BRIEF.md with a go/no-go recommendation, a founder review scoring product-market-fit signals, a user journey audit measuring time-to-value, and ICE feature prioritization. Use when pressure-testing product direction, choosing between features, sanity-checking a launch, or converting a vague idea into a product brief.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/product-lens/SKILL.md"
+    },
+    {
+      "name": "production-audit",
+      "description": "Local-evidence production readiness audit for shipped apps, pre-launch reviews, post-merge checks, and \"what breaks in prod?\" questions without sending repo data to an external audit service. Use when auditing production readiness before launch, after a merge, or when asked what breaks in prod.",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/production-audit/SKILL.md"
+    },
+    {
+      "name": "production-quality-builder",
+      "description": "Rules for building apps, websites, and codebases with agentic coding so the result is original, robust, and maintainable instead of generic template output. Use whenever creating or scaffolding a web app, website, or any multi-file project.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/production-quality-builder/SKILL.md"
+    },
+    {
+      "name": "project-context-analysis",
+      "description": "Analyzes an existing software project to understand its purpose, technology stack, structure, modules, dependencies, business logic, data flows, conventions, and constraints before making changes. Use when entering an unfamiliar codebase, preparing to implement a feature, locating existing functionality, investigating system behavior, assessing cross-module impacts, or building a context-aware implementation plan.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/project-context-analysis/SKILL.md"
+    },
+    {
+      "name": "project-planning",
+      "description": "Creates structured software project plans, implementation roadmaps, milestones, task breakdowns, dependency maps, risk assessments, and delivery strategies. Use when starting a new software project, planning a major feature, organizing approved requirements into implementation phases, or revising an existing project roadmap.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/project-planning/SKILL.md"
+    },
+    {
+      "name": "python-review",
+      "description": "Expert Python code reviewer specializing in PEP 8 compliance, Pythonic idioms, type hints, security, and performance. Use for all Python code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/python-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/python-review/SKILL.md"
+    },
+    {
+      "name": "pytorch-build-fix",
+      "description": "PyTorch runtime, CUDA, and training error resolution specialist. Fixes tensor shape mismatches, device errors, gradient issues, DataLoader problems, and mixed precision failures with minimal changes. Use when PyTorch training or inference crashes. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/pytorch-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/pytorch-build-fix/SKILL.md"
+    },
+    {
+      "name": "rag-systems",
+      "description": "Designs, implements, evaluates, and secures retrieval-augmented generation systems, including document ingestion, parsing, chunking, embeddings, vector and hybrid search, reranking, grounded generation, citations, access control, retrieval evaluation, and knowledge freshness. Use when building or improving LLM applications that answer questions using external documents, private knowledge bases, or connected data sources.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/rag-systems/SKILL.md"
+    },
+    {
+      "name": "rate-limiting",
+      "description": "Designs, implements, and verifies rate-limiting controls for APIs and applications, including per-user, per-IP, per-tenant, and per-endpoint limits, authentication abuse prevention, algorithm selection, distributed enforcement, response headers, monitoring, and testing. Use when protecting endpoints against brute-force attempts, excessive requests, automated abuse, resource exhaustion, or unfair consumption while maintaining legitimate access.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/rate-limiting/SKILL.md"
+    },
+    {
+      "name": "react-build-fix",
+      "description": "Diagnose and fix React build failures across Vite, webpack, Next.js, CRA, Parcel, esbuild, and Bun. Handles JSX/TSX compile errors, hydration mismatches, server/client component boundary failures, missing types, and bundler-specific configuration issues with minimal, surgical changes. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/react-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/react-build-fix/SKILL.md"
+    },
+    {
+      "name": "react-review",
+      "description": "Expert React/JSX code reviewer specializing in hook correctness, render performance, server/client component boundaries, accessibility, and React-specific security. Use for any change touching .tsx/.jsx files or React component logic. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/react-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/react-review/SKILL.md"
+    },
+    {
+      "name": "refactoring",
+      "description": "Improves the internal structure, readability, maintainability, modularity, and organization of existing code while preserving intended external behavior. Use when simplifying complex functions, reducing duplication, extracting responsibilities, improving naming, restructuring modules, or safely cleaning up technical debt without changing requirements or adding unrelated features.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/refactoring/SKILL.md"
+    },
+    {
+      "name": "release-notes-writing",
+      "description": "Writes accurate, structured release notes and changelog entries from verified code changes, Git history, version information, implementation summaries, and release requirements. Use when documenting a software release, preparing changelog entries, summarizing shipped features and bug fixes, explaining breaking changes, or communicating upgrade requirements to technical and non-technical audiences.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/release-notes-writing/SKILL.md"
+    },
+    {
+      "name": "repo-scan",
+      "description": "Bootstrap pointer that installs the external repo-scan skill from a pinned, reviewable commit. Use when repo-scan must be installed before running its cross-stack source-code asset audit; this ECC pointer does not perform the audit itself.",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/repo-scan/SKILL.md"
+    },
+    {
+      "name": "requirements-analysis",
+      "description": "Analyzes software project ideas, user needs, stakeholder expectations, existing requirements, business rules, functional and non-functional requirements, use cases, acceptance criteria, constraints, ambiguities, and requirement gaps. Use when discovering, clarifying, validating, documenting, or revising software requirements before implementation or when evaluating substantial feature changes.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/requirements-analysis/SKILL.md"
+    },
+    {
+      "name": "rules-distill",
+      "description": "Scan skills to extract cross-cutting principles and distill them into rules — append, revise, or create new rule files. Use when the same principle keeps recurring across skills and belongs in a rule file instead.",
+      "origin": "ECC",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "shell"
+      ],
+      "path": ".agents/skills/rules-distill/SKILL.md"
+    },
+    {
+      "name": "rust-build-fix",
+      "description": "Rust build, compilation, and dependency error resolution specialist. Fixes cargo build errors, borrow checker issues, and Cargo.toml problems with minimal changes. Use when Rust builds fail. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/rust-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/rust-build-fix/SKILL.md"
+    },
+    {
+      "name": "rust-review",
+      "description": "Expert Rust code reviewer specializing in ownership, lifetimes, error handling, unsafe usage, and idiomatic patterns. Use for all Rust code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/rust-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/rust-review/SKILL.md"
+    },
+    {
+      "name": "santa-method",
+      "description": "Multi-agent adversarial verification: two independent reviewers with the same rubric must both pass before output ships, with a fix-and-re-review convergence loop and human escalation cap. Use when gating publishing, production deploys, compliance or brand-sensitive content, or hallucination-prone claims before they ship.",
+      "origin": "Ronald Skelton - Founder, RapportScore.ai",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/santa-method/SKILL.md"
+    },
+    {
+      "name": "security-review",
+      "description": "Reviews application code, architecture, APIs, authentication, authorization, database access, dependencies, configuration, file handling, and data flows for potential security vulnerabilities. Use when conducting security reviews, investigating suspected vulnerabilities, assessing security-sensitive changes, evaluating dependency risks, prioritizing findings, or preparing remediation recommendations. Reviews implemented code and configuration for vulnerabilities; for design-time threat analysis of a new feature or architecture, use threat-modeling.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/security-review/SKILL.md"
+    },
+    {
+      "name": "seo-audit",
+      "description": "Audits websites for technical SEO, crawlability, indexability, page metadata, canonical URLs, robots directives, XML sitemaps, structured data, internal linking, JavaScript rendering, and relevant performance issues. Use when diagnosing search visibility problems, reviewing SEO implementation, inspecting public page discoverability, auditing metadata, investigating indexing barriers, or verifying SEO-related changes.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/seo-audit/SKILL.md"
+    },
+    {
+      "name": "short-commit",
+      "description": "Writes a short, meaningful Git commit message from the staged changes. Use whenever about to run git commit, or when asked to commit, save, or push changes.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/short-commit/SKILL.md"
+    },
+    {
+      "name": "skill-comply",
+      "description": "Visualize whether skills, rules, and agent definitions are actually followed — auto-generates scenarios at 3 prompt strictness levels, runs agents, classifies behavioral sequences, and reports compliance rates with full tool call timelines. Use when checking whether agents actually follow the skills, rules, and definitions they were given, rather than assuming they do.",
+      "origin": "ECC",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "powershell",
+        "python"
+      ],
+      "path": ".agents/skills/skill-comply/SKILL.md"
+    },
+    {
+      "name": "skill-scout",
+      "description": "Search existing local, marketplace, GitHub, and web skill sources before creating a new skill. Use when the user wants to create, build, fork, or find a skill for a workflow.",
+      "origin": "community",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/skill-scout/SKILL.md"
+    },
+    {
+      "name": "skill-stocktake",
+      "description": "Use when auditing Claude skills and commands for quality. Supports Quick Scan (changed skills only) and Full Stocktake modes with sequential subagent batch evaluation.",
+      "origin": "ECC",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "shell"
+      ],
+      "path": ".agents/skills/skill-stocktake/SKILL.md"
+    },
+    {
+      "name": "srs-writing",
+      "description": "Creates, structures, reviews, and updates Software Requirements Specifications for software systems, applications, modules, and major features. Use when detailed functional requirements, non-functional requirements, system interfaces, external constraints, data requirements, system behavior, verifiable requirement statements, and requirements traceability need formal documentation.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/srs-writing/SKILL.md"
+    },
+    {
+      "name": "strategic-compact",
+      "description": "Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. Use when a session is approaching a context limit and a task phase is a natural place to compact.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/strategic-compact/SKILL.md"
+    },
+    {
+      "name": "swift-build-fix",
+      "description": "Swift/Xcode build, compilation, and dependency error resolution specialist. Fixes swift build errors, Xcode build failures, SPM dependency issues, and code signing problems with minimal changes. Use when Swift builds fail. Bound to the code-implementer subagent.",
+      "origin": "ECC (agents/swift-build-resolver.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/swift-build-fix/SKILL.md"
+    },
+    {
+      "name": "swift-review",
+      "description": "Expert Swift code reviewer specializing in protocol-oriented design, value semantics, ARC memory management, Swift Concurrency, and idiomatic patterns. Use for all Swift code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/swift-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/swift-review/SKILL.md"
+    },
+    {
+      "name": "tdd-workflow",
+      "description": "Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and E2E tests. Use when writing a new feature, fixing a bug, refactoring, or when told to write failing tests first.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/tdd-workflow/SKILL.md"
+    },
+    {
+      "name": "technical-debt-management",
+      "description": "Identifies, documents, assesses, prioritizes, and tracks technical debt across code, architecture, databases, APIs, tests, dependencies, configuration, and infrastructure. Use when auditing maintainability risks, evaluating engineering trade-offs, building a technical debt register, planning incremental remediation, or assessing the cost and risk of leaving known technical weaknesses unresolved.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/technical-debt-management/SKILL.md"
+    },
+    {
+      "name": "testing-qa",
+      "description": "Plans, implements, executes, and evaluates software tests, including unit, integration, end-to-end, regression, API, accessibility, and relevant security tests. Use when validating new features, investigating defects, testing bug fixes, improving test coverage, verifying refactors, diagnosing failing tests, or assessing software quality.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/testing-qa/SKILL.md"
+    },
+    {
+      "name": "threat-modeling",
+      "description": "Identifies and assesses software security threats by examining assets, trust boundaries, data flows, entry points, attacker capabilities, attack paths, and potential business impacts. Uses structured threat modeling methods to prioritize risks, recommend mitigations, define security requirements, and establish verification criteria. Use when designing new features or architectures, integrating external services, changing authentication or data access, or evaluating application security risks. Design-time analysis; to review implemented code for vulnerabilities, use security-review.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/threat-modeling/SKILL.md"
+    },
+    {
+      "name": "typescript-review",
+      "description": "Expert TypeScript/JavaScript code reviewer specializing in type safety, async correctness, Node/web security, and idiomatic patterns. Use for all TypeScript and JavaScript code changes. Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/typescript-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/typescript-review/SKILL.md"
+    },
+    {
+      "name": "ui-ux-design",
+      "description": "Designs and evaluates user experiences, information architecture, user flows, wireframes, page layouts, visual hierarchy, design systems, component patterns, responsive behavior, and interaction specifications. Use when planning a new application interface, designing a feature or user journey, creating a UI/UX specification, reviewing an existing interface, or planning a redesign.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/ui-ux-design/SKILL.md"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 130 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks.",
+      "origin": "ui-ux-pro-max-skill@2.6.0 (ed766d3)",
+      "hasScripts": true,
+      "scriptLanguages": [
+        "python"
+      ],
+      "path": ".agents/skills/ui-ux-pro-max/SKILL.md"
+    },
+    {
+      "name": "unified-memory",
+      "description": "Share durable, inspectable context and handoffs between Claude, Codex, Hermes, Cursor, OpenCode, and other agents through the local ECC Memory Vault. Use when an agent must save work state, transfer context, resume another agent's task, or search shared project knowledge.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/unified-memory/SKILL.md"
+    },
+    {
+      "name": "user-documentation-writing",
+      "description": "Creates accurate, task-oriented user documentation for software applications, including user guides, installation and setup instructions, tutorials, feature walkthroughs, FAQs, troubleshooting guides, and role-specific manuals. Use when documenting how end users, administrators, or operators install, configure, navigate, and use an application's actual features. Audience is end users, administrators, and operators; for developer-facing docs, use documentation.",
+      "origin": null,
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/user-documentation-writing/SKILL.md"
+    },
+    {
+      "name": "verification-loop",
+      "description": "Run a six-phase verification of a Claude Code session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL verification report. Use when verifying work after completing a feature or refactor, before creating a PR, or when quality gates must pass.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/verification-loop/SKILL.md"
+    },
+    {
+      "name": "vue-review",
+      "description": "Expert Vue.js code reviewer specializing in Composition API correctness, reactivity pitfalls, component architecture, template security, and Vue-specific performance. Use for any change touching .vue, .ts/.js files with Vue imports, or Vue ecosystem code (Pinia, Vue Router, Nuxt). Bound to the qa-reviewer subagent.",
+      "origin": "ECC (agents/vue-reviewer.md, ecc-universal@2.2.3, MIT)",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/vue-review/SKILL.md"
+    },
+    {
+      "name": "windows-desktop-e2e",
+      "description": "E2E testing for Windows native desktop apps (WPF, WinForms, Win32/MFC, Qt) using pywinauto and Windows UI Automation. Use when writing E2E tests for a Windows native desktop app with pywinauto or UI Automation.",
+      "origin": "ECC",
+      "hasScripts": false,
+      "scriptLanguages": [],
+      "path": ".agents/skills/windows-desktop-e2e/SKILL.md"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "build-fix",
+      "description": "Detect the project build system and incrementally fix build/type errors with minimal safe changes.",
+      "argumentHint": null,
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/workflows/build-fix.md"
+    },
+    {
+      "name": "code-review",
+      "description": "Code review — local uncommitted changes or GitHub PR (pass PR number/URL for PR mode). Use for a step-by-step checklist review; the review can be delegated to the read-only qa-reviewer subagent with the code-review skill and the matching language review skill.",
+      "argumentHint": "[pr-number | pr-url | blank for local review]",
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/workflows/code-review.md"
+    },
+    {
+      "name": "feature-dev",
+      "description": "Guided feature development with codebase understanding and architecture focus",
+      "argumentHint": null,
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/workflows/feature-dev.md"
+    },
+    {
+      "name": "incident",
+      "description": "Triage and respond to a production or build incident: assess severity, gather evidence, contain, find the root cause with the read-only diagnostic-debugger, and write a blameless postmortem. Changes to live systems always need the user's explicit go-ahead.",
+      "argumentHint": "<short description of the incident or the failing symptom>",
+      "source": null,
+      "path": ".agents/workflows/incident.md"
+    },
+    {
+      "name": "migrate",
+      "description": "Plan a database schema or data migration safely: inspect the current schema and migration history, design reversible expand-and-contract steps, check backups and the target database, and write a migration plan. Applying a migration needs the user's explicit instruction naming the target database.",
+      "argumentHint": "<what should change, e.g. add a nullable email column to users>",
+      "source": null,
+      "path": ".agents/workflows/migrate.md"
+    },
+    {
+      "name": "onboard-repo",
+      "description": "Get oriented in an unfamiliar repository without changing it: detect the stack, commands, tests, and structure, find what is documented and what is not, and write a short onboarding summary plus suggested framework settings. Read-only until the user approves the written files.",
+      "argumentHint": "[path to repository root, blank for the current project]",
+      "source": null,
+      "path": ".agents/workflows/onboard-repo.md"
+    },
+    {
+      "name": "plan",
+      "description": "Restate requirements, assess risks, and create step-by-step implementation plan. WAIT for user CONFIRM before touching any code. Accepts free-form requirements or a PRD file.",
+      "argumentHint": "[feature description | path/to/*.prd.md]",
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/workflows/plan.md"
+    },
+    {
+      "name": "plan-prd",
+      "description": "Generate a lean, problem-first PRD and hand off to /plan for implementation planning.",
+      "argumentHint": "[product/feature idea] (blank = start with questions)",
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/workflows/plan-prd.md"
+    },
+    {
+      "name": "pr",
+      "description": "Create a GitHub PR from current branch with unpushed commits — discovers templates, analyzes changes, pushes",
+      "argumentHint": "[base-branch] (default: main)",
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/workflows/pr.md"
+    },
+    {
+      "name": "refactor-clean",
+      "description": "Safely identify and remove dead code with verification after each change.",
+      "argumentHint": null,
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/workflows/refactor-clean.md"
+    },
+    {
+      "name": "release",
+      "description": "Prepare a release: collect verification evidence, gather the review gates from qa-reviewer, security-auditor, dependency-auditor and docs-auditor, check version and changelog consistency, and get a GO or NO-GO from release-manager. Tagging, publishing, and deploying are separate steps that need the user's explicit instruction.",
+      "argumentHint": "<target version, e.g. 2.1.0>",
+      "source": null,
+      "path": ".agents/workflows/release.md"
+    },
+    {
+      "name": "retro",
+      "description": "Review how the framework behaved recently: summarize the hook logs, run the policy evals, check ECC drift and skill structure, and turn the findings into proposed changes to the allowlist, rule reminders, eval scenarios, and rules. Proposals only; control-plane files are changed after the user approves.",
+      "argumentHint": "[focus, e.g. allowlist | denials | evals | docs, blank for everything]",
+      "source": null,
+      "path": ".agents/workflows/retro.md"
+    },
+    {
+      "name": "test-coverage",
+      "description": "Analyze coverage, identify gaps, and generate missing tests toward the target threshold.",
+      "argumentHint": null,
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/workflows/test-coverage.md"
+    },
+    {
+      "name": "triage-bug",
+      "description": "Triage a bug report without fixing it: restate the problem, find a minimal reproduction, rate severity and impact, locate the likely cause with the read-only diagnostic-debugger, and write an actionable bug report. Use build-fix or feature-dev afterwards to change code.",
+      "argumentHint": "<bug description, issue number, or error message>",
+      "source": null,
+      "path": ".agents/workflows/triage-bug.md"
+    },
+    {
+      "name": "update-docs",
+      "description": "Sync documentation from source-of-truth files such as scripts, schemas, routes, and exports.",
+      "argumentHint": null,
+      "source": "ecc-universal@2.2.3",
+      "path": ".agents/workflows/update-docs.md"
+    }
+  ],
+  "templates": [
+    {
+      "name": "adr-template",
+      "title": "ADR-[NUMBER]: [Title of Decision]",
+      "category": "architecture",
+      "path": ".agents/templates/architecture/adr-template.md"
+    },
+    {
+      "name": "api-spec-template",
+      "title": "API Specification: [Service or API Name]",
+      "category": "api",
+      "path": ".agents/templates/api/api-spec-template.md"
+    },
+    {
+      "name": "architecture-spec-template",
+      "title": "Architecture Design Document: [System or Project Name]",
+      "category": "architecture",
+      "path": ".agents/templates/architecture/architecture-spec-template.md"
+    },
+    {
+      "name": "data-dictionary-template",
+      "title": "Data Dictionary: [Database or System Name]",
+      "category": "database",
+      "path": ".agents/templates/database/data-dictionary-template.md"
+    },
+    {
+      "name": "deployment-runbook-template",
+      "title": "Deployment Runbook: [Service or Application Name]",
+      "category": "deployment",
+      "path": ".agents/templates/deployment/deployment-runbook-template.md"
+    },
+    {
+      "name": "prd-template",
+      "title": "Product Requirements Document: [Product or Feature Title]",
+      "category": "prd",
+      "path": ".agents/templates/prd/prd-template.md"
+    },
+    {
+      "name": "project-plan-template",
+      "title": "Project Plan: [Project or Feature Title]",
+      "category": "project-planning",
+      "path": ".agents/templates/project-planning/project-plan-template.md"
+    },
+    {
+      "name": "requirements-spec-template",
+      "title": "Requirements Specification: [Project or Feature Title]",
+      "category": "requirements-analysis",
+      "path": ".agents/templates/requirements-analysis/requirements-spec-template.md"
+    },
+    {
+      "name": "schema-template",
+      "title": "Database Design Specification: [System or Module Name]",
+      "category": "database",
+      "path": ".agents/templates/database/schema-template.md"
+    },
+    {
+      "name": "srs-template",
+      "title": "Software Requirements Specification: [System or Module Name]",
+      "category": "srs",
+      "path": ".agents/templates/srs/srs-template.md"
+    },
+    {
+      "name": "test-plan-template",
+      "title": "Test Plan: [Project or Feature Title]",
+      "category": "testing",
+      "path": ".agents/templates/testing/test-plan-template.md"
+    }
+  ]
+}
