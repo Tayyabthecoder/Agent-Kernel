@@ -4064,7 +4064,6 @@
       "origin": "ECC",
       "hasScripts": true,
       "scriptLanguages": [
-        "powershell",
         "python"
       ],
       "path": ".agents/skills/skill-comply/SKILL.md"

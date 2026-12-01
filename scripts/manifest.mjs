@@ -12,6 +12,7 @@
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from "node:fs";
 import { join, dirname, resolve, relative, extname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { frontmatter, firstHeading, TIERS, KNOWN_TOOLS, WRITE_TOOLS, COMMAND_TOOLS } from "./frontmatter.mjs";
 
 export const SCHEMA_VERSION = 1;
@@ -26,20 +27,48 @@ const byName = (a, b) => cmp(a.name, b.name);
 const read = (p) => readFileSync(p, "utf8");
 const errors = [];
 
+// Only index files that would exist in a fresh clone. Local, git-ignored files
+// (e.g. a skill's Python .venv/) must not change the manifest, or --check
+// passes locally and fails in CI. With git: tracked + new non-ignored files.
+// Without git: skip hidden directories inside .agents/.
+function gitVisibleFiles() {
+  try {
+    const out = execFileSync(
+      "git",
+      ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ".agents"],
+      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    );
+    return new Set(out.split("\0").filter((f) => f && existsSync(join(root, f))));
+  } catch {
+    return null;
+  }
+}
+const VISIBLE = gitVisibleFiles();
+const isVisible = (p) =>
+  VISIBLE ? VISIBLE.has(rel(p)) : !rel(p).split("/").slice(1).some((seg) => seg.startsWith("."));
+const hasVisibleFiles = (dir) => {
+  const prefix = `${rel(dir)}/`;
+  return VISIBLE ? [...VISIBLE].some((f) => f.startsWith(prefix)) : isVisible(dir);
+};
+const listFiles = (dir) => readdirSync(dir).filter((f) => isVisible(join(dir, f))).sort(cmp);
+
 function* walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true }).sort(byName)) {
     const p = join(dir, e.name);
-    if (e.isDirectory()) yield* walk(p);
-    else yield p;
+    if (e.isDirectory()) { if (hasVisibleFiles(p)) yield* walk(p); }
+    else if (isVisible(p)) yield p;
   }
 }
 
 // ── Agents ────────────────────────────────────────────────────────────────
 const skillNames = new Set(
-  readdirSync(join(A, "skills")).filter((d) => statSync(join(A, "skills", d)).isDirectory()),
+  readdirSync(join(A, "skills")).filter((d) => {
+    const p = join(A, "skills", d);
+    return statSync(p).isDirectory() && hasVisibleFiles(p);
+  }),
 );
 
-const agents = readdirSync(join(A, "agents"))
+const agents = listFiles(join(A, "agents"))
   .filter((f) => f.endsWith(".md") && f !== "README.md")
   .map((f) => {
     const p = join(A, "agents", f);
@@ -68,7 +97,7 @@ const RULE_KIND = { always_on: "safeguard", model_decision: "domain", glob: "sta
 // stacks such as "react-native" intact. A new aspect must be added here.
 const STACK_RULE = /^(.+?)-(coding-style|hooks|patterns|security|testing|fastapi|accessibility|performance|production-readiness|design-quality)$/;
 
-const rules = readdirSync(join(A, "rules"))
+const rules = listFiles(join(A, "rules"))
   .filter((f) => f.endsWith(".md") && f !== "README.md")
   .map((f) => {
     const p = join(A, "rules", f);
@@ -123,7 +152,7 @@ const skills = [...skillNames]
   .sort(byName);
 
 // ── Workflows ─────────────────────────────────────────────────────────────
-const workflows = readdirSync(join(A, "workflows"))
+const workflows = listFiles(join(A, "workflows"))
   .filter((f) => f.endsWith(".md") && f !== "README.md")
   .map((f) => {
     const p = join(A, "workflows", f);
