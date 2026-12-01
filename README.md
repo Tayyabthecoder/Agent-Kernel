@@ -166,12 +166,15 @@ Agent-Kernel/
 │   └── tool-names.md        # Maps neutral tool names to platform tools
 ├── .github/workflows/lint.yml  # Continuous integration checks
 ├── scripts/
-│   └── lint.mjs             # Repository consistency checks
+│   ├── lint.mjs             # Repository consistency checks
+│   ├── manifest.mjs         # Generates manifest.json
+│   └── frontmatter.mjs      # Shared frontmatter parser and tool/tier vocabularies
 ├── AGENTS.md                # Entry point for AI assistants
 ├── CLAUDE.md                # Entry point for Claude Code
 ├── CODE_OF_CONDUCT.md       # Community standards
 ├── CONTRIBUTING.md          # Contribution guidelines
 ├── LICENSE                  # MIT License
+├── manifest.json            # Generated index of every agent, rule, skill, workflow and template
 ├── PROMPT_GUIDE.md          # Ready-to-use prompts
 ├── README.md                # Project overview
 ├── SETUP_GUIDE.md           # Installation and usage guide

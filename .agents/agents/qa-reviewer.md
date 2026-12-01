@@ -2,6 +2,7 @@
 name: qa-reviewer
 description: "Reviews test, lint, and typecheck evidence supplied by the Primary Agent, audits git diffs, and issues definitive quality gate decisions."
 tier: reasoning
+core: true
 mainAgent: false
 subagent: true
 commandExecutionPolicy: off

@@ -7,6 +7,7 @@ tools:
   - find_by_name
   - run_command
 tier: reasoning
+core: true
 ---
 
 ## Prompt Defense Baseline

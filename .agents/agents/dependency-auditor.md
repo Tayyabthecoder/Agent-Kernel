@@ -2,6 +2,7 @@
 name: dependency-auditor
 description: "Reviews dependency manifests, lockfiles, versions, licenses, and upgrade risk, and recommends keeping, upgrading, replacing, or removing packages without changing anything."
 tier: fast
+core: true
 mainAgent: false
 subagent: true
 commandExecutionPolicy: off

@@ -130,11 +130,15 @@ tools:                       # neutral tool names only
 ---
 ```
 
+Core framework agents additionally declare `core: true`. The set of agents with
+`core: true` must match the "Core Framework Agents" table in `AGENTS.md`;
+extended agents omit the field.
+
 - Apply the principle of least privilege. Among the core agents, only
   `code-implementer` holds write access; review and audit agents must remain
   read-only.
 - Introducing a new tool name requires updating both `.agents/tool-names.md`
-  and the `KNOWN_TOOLS` set in `scripts/lint.mjs`.
+  and the `KNOWN_TOOLS` set in `scripts/frontmatter.mjs`.
 - Prefer extending an existing core agent over adding a new one. See
   [.agents/agents/README.md](.agents/agents/README.md) for guidance on core
   versus extended agents.
@@ -166,12 +170,14 @@ All contributions must pass validation before review:
 
 ```bash
 node scripts/lint.mjs
+node scripts/manifest.mjs
 ```
 
 The validator checks that:
 
 - Agent frontmatter is complete, `name` matches the filename, `tier` is valid,
   and all tools are recognized.
+- The agents marked `core: true` match the core table in `AGENTS.md`.
 - Every skill directory contains a `SKILL.md`.
 - Component counts in the `README.md` directory tree match the files on disk.
 - All relative Markdown links resolve.
@@ -228,6 +234,7 @@ A pull request is ready to merge when CI passes and a maintainer has approved it
 ### Pull Request Checklist
 
 - [ ] `node scripts/lint.mjs` passes
+- [ ] `manifest.json` is regenerated (`node scripts/manifest.mjs`) if anything in `.agents/` changed
 - [ ] README counts and listings are updated, if components were added or removed
 - [ ] New or changed content is platform-neutral and contains no secrets
 - [ ] Third-party material is attributed in `THIRD_PARTY_NOTICES.md`
