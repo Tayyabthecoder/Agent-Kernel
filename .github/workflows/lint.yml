@@ -13,6 +13,8 @@ jobs:
       - run: node scripts/lint.mjs
       - name: Check manifest.json is up to date
         run: node scripts/manifest.mjs --check
+      - name: Check every agent maps to Claude Code
+        run: node .agents/scripts/claude-code-sync.mjs --dry-run
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

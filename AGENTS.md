@@ -17,6 +17,7 @@ your-project/
     ├── rules/     ← always-on engineering rules
     ├── skills/    ← task skills loaded on demand
     ├── workflows/ ← step-by-step playbooks
+    ├── scripts/   ← optional helpers (claude-code-sync.mjs registers agents and skills with Claude Code)
     └── templates/ ← planning document templates
 ```
 

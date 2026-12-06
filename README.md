@@ -162,6 +162,7 @@ Agent-Kernel/
 │   ├── skills/       # 129 Engineering and task skills
 │   ├── templates/    # 9 Template categories (11 planning and architecture templates)
 │   ├── workflows/    # 15 Engineering playbooks
+│   ├── scripts/claude-code-sync.mjs  # Optional: registers agents and skills with Claude Code
 │   ├── model-tiers.md       # Maps fast/reasoning tiers to platform models
 │   └── tool-names.md        # Maps neutral tool names to platform tools
 ├── .github/workflows/lint.yml  # Continuous integration checks
@@ -186,7 +187,8 @@ Agent-Kernel/
 Agent Kernel is platform-neutral. It works with any AI coding assistant that
 reads project instruction files, including Claude Code, OpenAI Codex, Cursor,
 Gemini CLI, and GitHub Copilot. Claude Code is supported out of the box through
-`CLAUDE.md`; other assistants discover the framework through `AGENTS.md`. See
+`CLAUDE.md` (run [`claude-code-sync.mjs`](SETUP_GUIDE.md#claude-code-agents-and-skills)
+to also register the agents and skills); other assistants discover the framework through `AGENTS.md`. See
 [Platform Configuration](SETUP_GUIDE.md#platform-configuration) for details.
 
 ## Design Principles
@@ -194,7 +196,9 @@ Gemini CLI, and GitHub Copilot. Claude Code is supported out of the box through
 - **Portable**: plain Markdown and self-contained scripts, usable in any
   AI-assisted development environment.
 - **No adapters**: no platform-specific sync directories such as `.claude/`,
-  `.gemini/`, `.codex/`, or `.cursor/`.
+  `.gemini/`, `.codex/`, or `.cursor/` are shipped. For Claude Code, an
+  optional script generates `.claude/agents/` and `.claude/skills/` from
+  `.agents/`; see [Claude Code Agents and Skills](SETUP_GUIDE.md#claude-code-agents-and-skills).
 - **No runtime overhead**: no lifecycle hooks, test gates, or background
   runners required. The language `*-hooks.md` rules only suggest optional
   formatter and linter hooks you can configure in your own assistant.

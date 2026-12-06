@@ -122,7 +122,7 @@ guidance and Agent Kernel's rules, and resolve them explicitly.
 
 | Platform | How it finds Agent Kernel |
 |---|---|
-| **Claude Code** | Reads `CLAUDE.md`, which imports `AGENTS.md` and the three always-on rules. No further setup is required. |
+| **Claude Code** | Reads `CLAUDE.md`, which imports `AGENTS.md` and the three always-on rules. To use the agents as Claude Code subagents and the skills as Claude Code skills, also run the [Claude Code sync](#claude-code-agents-and-skills). |
 | **Assistants supporting `AGENTS.md`** | Read `AGENTS.md` from the project root. |
 | **Other assistants** | Configure the assistant to load `AGENTS.md` as a project instruction or context file, or reference it at the start of a session. |
 
@@ -155,6 +155,36 @@ Agents list tools using neutral names such as `read_file` and `run_command`.
 Map them to your platform's actual tools using
 [`.agents/tool-names.md`](.agents/tool-names.md). Preserve the read-only
 restrictions on review and audit agents when doing so.
+
+### Claude Code Agents and Skills
+
+Claude Code looks for subagents in `.claude/agents/` and skills in
+`.claude/skills/`, not in `.agents/`. Without extra setup it follows the rules
+and can read agent and skill files when asked, but it does not list them as
+subagents or load skills on its own. To register them, run the optional sync
+script from your project root (Node.js 18 or later):
+
+```bash
+node .agents/scripts/claude-code-sync.mjs
+```
+
+The script:
+
+- Generates `.claude/agents/<name>.md` for every agent, mapping neutral tool
+  names to Claude Code tools and `tier` to a model (`haiku` for `fast`,
+  `sonnet` for `reasoning`). Read-only agents stay read-only: `read_file` maps
+  to `Read`, `Grep`, and `Glob`.
+- Copies every skill folder to `.claude/skills/<name>/`.
+- Never overwrites or removes files it did not generate, so your own agents and
+  skills with the same name are kept and reported as skipped.
+- Removes generated files whose source no longer exists in `.agents/`.
+
+Options: `--dry-run` shows the changes without writing, `--only=agents` or
+`--only=skills` limits the sync, and `--fast-model=<alias>` or
+`--reasoning-model=<alias>` (for example `opus` or `inherit`) changes the models.
+Re-run the script after updating `.agents/`; edit the files in `.agents/`, not
+the generated copies. Commit the generated `.claude/` files to share them with
+your team, or add them to `.gitignore` and run the script on each machine.
 
 ## Verifying the Installation
 
@@ -250,10 +280,14 @@ Draft an ADR for moving to PostgreSQL using the ADR template in .agents/template
 3. Compare the new files with your copy (for example, with `git diff --no-index`)
    and apply updates while preserving your customizations.
 4. Review the diff before committing.
+5. If you use the [Claude Code sync](#claude-code-agents-and-skills), re-run
+   `node .agents/scripts/claude-code-sync.mjs`.
 
 ## Uninstalling
 
-Delete the `.agents/` directory, then remove `AGENTS.md` and `CLAUDE.md`, or,
+Delete the `.agents/` directory and, if you ran the Claude Code sync, the
+generated files in `.claude/agents/` and `.claude/skills/` (skill folders
+contain a `.agent-kernel-generated` file). Then remove `AGENTS.md` and `CLAUDE.md`, or,
 if you merged them into existing files, remove only the lines that Agent Kernel
 added.
 
@@ -264,6 +298,7 @@ added.
 | The assistant does not mention Agent Kernel | Confirm `AGENTS.md` and `CLAUDE.md` are in the project root, not inside `.agents/`. Start a new session after installing. |
 | Always-on rules are not applied | Ensure your platform loads the three always-on rule files; see [Always-On Rules](#always-on-rules). |
 | The assistant cannot find a referenced agent or skill | Confirm the entire `.agents/` directory was copied, including hidden-directory contents. |
+| Claude Code does not list Agent Kernel agents or skills | Run `node .agents/scripts/claude-code-sync.mjs`; see [Claude Code Agents and Skills](#claude-code-agents-and-skills). |
 | Agents request tools your platform does not have | Map neutral tool names using `.agents/tool-names.md`. |
 | `ui-ux-pro-max` scripts fail | Install Python 3 and ensure `python` is on your `PATH`. |
 
