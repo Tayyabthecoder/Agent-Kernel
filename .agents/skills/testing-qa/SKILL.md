@@ -1,6 +1,6 @@
 ---
 name: testing-qa
-description: Plans, implements, executes, and evaluates software tests, including unit, integration, end-to-end, regression, API, accessibility, and relevant security tests. Use when validating new features, investigating defects, testing bug fixes, improving test coverage, verifying refactors, diagnosing failing tests, or assessing software quality.
+description: Plans, implements, executes, and evaluates software tests, including unit, integration, end-to-end, regression, API, accessibility, and relevant security tests. Use when validating new features, investigating defects, testing bug fixes, improving test coverage, verifying refactors, diagnosing failing tests, or assessing software quality. For test-first development of a change, use tdd-workflow; for a final build, lint, and test pass before a pull request, use verification-loop.
 ---
 
 # Testing & QA Skill
