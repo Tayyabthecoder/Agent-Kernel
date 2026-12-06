@@ -28,7 +28,7 @@ file's contents to your `AGENTS.md`, and add these lines to your `CLAUDE.md`:
 @AGENTS.md
 @.agents/rules/change-safety.md
 @.agents/rules/core-workflow.md
-@.agents/rules/security.md
+@.agents/rules/security-baseline.md
 ```
 
 ## Core Framework Agents
@@ -59,7 +59,7 @@ Apply these rules to every task. Read them before starting work:
 
 - [`change-safety.md`](.agents/rules/change-safety.md) — minimize change scope, protect user work
 - [`core-workflow.md`](.agents/rules/core-workflow.md) — inspect → plan → implement → verify
-- [`security.md`](.agents/rules/security.md) — secure-by-default engineering standards
+- [`security-baseline.md`](.agents/rules/security-baseline.md) — security non-negotiables; load the full [`security.md`](.agents/rules/security.md) standard for security-sensitive work
 
 Claude Code loads them automatically through the imports in `CLAUDE.md`. The rules'
 `trigger: always_on` frontmatter is honored only by platforms that read rules from

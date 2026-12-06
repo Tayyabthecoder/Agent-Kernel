@@ -110,7 +110,7 @@ points manually:
    @AGENTS.md
    @.agents/rules/change-safety.md
    @.agents/rules/core-workflow.md
-   @.agents/rules/security.md
+   @.agents/rules/security-baseline.md
    ```
 
 Review the merged result for conflicting instructions between your existing
@@ -135,12 +135,20 @@ Three rules apply to every task:
 
 - `.agents/rules/change-safety.md`
 - `.agents/rules/core-workflow.md`
-- `.agents/rules/security.md`
+- `.agents/rules/security-baseline.md`
 
 Claude Code loads them automatically through `CLAUDE.md`. Platforms that read
 rules from `.agents/rules/` honor their `trigger: always_on` frontmatter. On any
 other platform, ensure these three files are loaded at the start of each task,
 for example by referencing them in your assistant's project instructions.
+
+The security baseline is a short always-on summary. The full
+`.agents/rules/security.md` standard is applied on demand when a task touches
+authentication, APIs, data access, file handling, or other security-sensitive
+code, which keeps the context loaded for every task small. Projects that set up
+Agent Kernel before this change and still import `security.md` in `CLAUDE.md`
+keep working; switch the import to `security-baseline.md` to get the smaller
+context.
 
 ### Model Tiers
 

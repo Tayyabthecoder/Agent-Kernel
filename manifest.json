@@ -4,9 +4,9 @@
     "agents": 77,
     "coreAgents": 10,
     "extendedAgents": 67,
-    "rules": 126,
+    "rules": 127,
     "rulesByKind": {
-      "domain": 12,
+      "domain": 13,
       "safeguard": 3,
       "stack": 111
     },
@@ -15,7 +15,7 @@
     "workflows": 15,
     "templates": 11,
     "templateCategories": 9,
-    "total": 358
+    "total": 359
   },
   "tiers": [
     "fast",
@@ -2818,11 +2818,20 @@
     {
       "name": "security",
       "description": "Apply secure coding practices when implementing, modifying, reviewing, or testing authentication, authorization, input validation, data access, APIs, sessions, file uploads, secrets, external integrations, and security-sensitive application features.",
-      "kind": "safeguard",
+      "kind": "domain",
       "stack": null,
       "globs": [],
       "source": null,
       "path": ".agents/rules/security.md"
+    },
+    {
+      "name": "security-baseline",
+      "description": "Baseline secure-coding rules for every task. Load the full security.md standard when work touches authentication, authorization, sessions, APIs, data access, file handling, cryptography, or external integrations.",
+      "kind": "safeguard",
+      "stack": null,
+      "globs": [],
+      "source": null,
+      "path": ".agents/rules/security-baseline.md"
     },
     {
       "name": "swift-coding-style",

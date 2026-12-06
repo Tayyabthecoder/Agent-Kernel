@@ -64,7 +64,7 @@ existing files, platform configuration, verification, and usage examples.
 | Component | Count | Description |
 |---|---:|---|
 | [Agents](.agents/agents/) | 77 | 10 core framework agents and 67 extended specialist agents |
-| [Rules](.agents/rules/) | 126 | 15 core workflow and domain standards and 111 language and stack rules |
+| [Rules](.agents/rules/) | 127 | 16 core workflow and domain standards and 111 language and stack rules |
 | [Skills](.agents/skills/) | 129 | On-demand engineering, review, process, and design skills |
 | [Workflows](.agents/workflows/) | 15 | Step-by-step engineering playbooks |
 | [Templates](.agents/templates/) | 11 | Planning, requirements, and architecture document templates in 9 categories |
@@ -95,7 +95,9 @@ language-, stack-, and domain-specific expertise. See the
 - **Always-on rules** applied to every task:
   [change safety](.agents/rules/change-safety.md),
   [core workflow](.agents/rules/core-workflow.md), and
-  [security](.agents/rules/security.md).
+  [security baseline](.agents/rules/security-baseline.md). The full
+  [security standard](.agents/rules/security.md) loads when a task touches
+  security-sensitive code.
 - **Domain standards** for architecture, backend, frontend, databases, API
   design, testing, performance, accessibility, and Git workflow.
 - **Language and stack rules** for TypeScript, React, Python, Go, Rust, Java,
@@ -158,7 +160,7 @@ map to your platform once using [model-tiers.md](.agents/model-tiers.md) and
 Agent-Kernel/
 ├── .agents/
 │   ├── agents/       # 77 Agent role definitions (core and extended)
-│   ├── rules/        # 126 Engineering rules (core standards and language rules)
+│   ├── rules/        # 127 Engineering rules (core standards and language rules)
 │   ├── skills/       # 129 Engineering and task skills
 │   ├── templates/    # 9 Template categories (11 planning and architecture templates)
 │   ├── workflows/    # 15 Engineering playbooks
