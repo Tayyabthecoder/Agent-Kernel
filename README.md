@@ -67,7 +67,7 @@ existing files, platform configuration, verification, and usage examples.
 | [Rules](.agents/rules/) | 126 | 15 core workflow and domain standards and 111 language and stack rules |
 | [Skills](.agents/skills/) | 129 | On-demand engineering, review, process, and design skills |
 | [Workflows](.agents/workflows/) | 15 | Step-by-step engineering playbooks |
-| [Templates](.agents/templates/) | 9 | Planning, requirements, and architecture document templates |
+| [Templates](.agents/templates/) | 11 | Planning, requirements, and architecture document templates in 9 categories |
 
 ### Agents
 
@@ -160,7 +160,7 @@ Agent-Kernel/
 │   ├── agents/       # 77 Agent role definitions (core and extended)
 │   ├── rules/        # 126 Engineering rules (core standards and language rules)
 │   ├── skills/       # 129 Engineering and task skills
-│   ├── templates/    # 9 Planning and architecture templates
+│   ├── templates/    # 9 Template categories (11 planning and architecture templates)
 │   ├── workflows/    # 15 Engineering playbooks
 │   ├── model-tiers.md       # Maps fast/reasoning tiers to platform models
 │   └── tool-names.md        # Maps neutral tool names to platform tools
@@ -196,7 +196,8 @@ Gemini CLI, and GitHub Copilot. Claude Code is supported out of the box through
 - **No adapters**: no platform-specific sync directories such as `.claude/`,
   `.gemini/`, `.codex/`, or `.cursor/`.
 - **No runtime overhead**: no lifecycle hooks, test gates, or background
-  runners required.
+  runners required. The language `*-hooks.md` rules only suggest optional
+  formatter and linter hooks you can configure in your own assistant.
 - **Least privilege**: agents receive only the tools their role requires.
 - **Safe by default**: always-on rules protect user work and enforce secure,
   verified changes.

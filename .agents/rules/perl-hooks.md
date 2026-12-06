@@ -12,7 +12,7 @@ source: ecc-universal@2.2.3
 ---
 # Perl Hooks
 
-> This file extends the host hook configuration (`.agents/hooks.json`, or `.claude/settings.json` under Claude Code) with Perl-specific content.
+> This file extends the host hook configuration (for example `.claude/settings.json` under Claude Code) with Perl-specific content.
 
 ## PostToolUse Hooks
 

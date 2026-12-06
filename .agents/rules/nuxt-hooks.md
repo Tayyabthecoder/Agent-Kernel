@@ -11,7 +11,7 @@ source: ecc-universal@2.2.3
 ---
 # Nuxt Hooks
 
-> This file extends the host hook configuration (`.agents/hooks.json`, or `.claude/settings.json` under Claude Code) with Nuxt specific content.
+> This file extends the host hook configuration (for example `.claude/settings.json` under Claude Code) with Nuxt specific content.
 
 These are Claude Code harness hooks for Nuxt work. They run via the harness, not Claude.
 

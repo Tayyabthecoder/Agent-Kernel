@@ -11,7 +11,7 @@ source: ecc-universal@2.2.3
 ---
 # TypeScript/JavaScript Hooks
 
-> This file extends the host hook configuration (`.agents/hooks.json`, or `.claude/settings.json` under Claude Code) with TypeScript/JavaScript specific content.
+> This file extends the host hook configuration (for example `.claude/settings.json` under Claude Code) with TypeScript/JavaScript specific content.
 
 ## PostToolUse Hooks
 

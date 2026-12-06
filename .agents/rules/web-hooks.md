@@ -14,7 +14,7 @@ paths:
   - "**/*.svelte"
 source: ecc-universal@2.2.3
 ---
-> This file extends the host hook configuration (`.agents/hooks.json`, or `.claude/settings.json` under Claude Code) with web-specific hook recommendations.
+> This file extends the host hook configuration (for example `.claude/settings.json` under Claude Code) with web-specific hook recommendations.
 
 # Web Hooks
 
