@@ -53,10 +53,10 @@ Note, with file evidence:
 Suggest, as proposals only:
 - Which language rules from `.agents/rules/` apply.
 - Which subagents and skills are most relevant.
-- Candidate entries for `commandPolicy.allowedCommands` or `allowedPatterns` (for example the project's test and lint commands), each with its source.
+- Candidate commands to allow in the assistant's permission settings (for example the project's test and lint commands), each with its source.
 - Whether `docs/` has the guides the framework expects.
 
-Changes to `.agents/framework.config.json` are control-plane edits; list them for the user and do not apply them.
+Changes to the assistant's permission or hook settings are configuration edits; list them for the user and do not apply them.
 
 ## Phase 6 — SUMMARY DOCUMENT
 

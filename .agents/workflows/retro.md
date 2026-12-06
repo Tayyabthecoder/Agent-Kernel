@@ -5,7 +5,7 @@ argument-hint: "[focus, e.g. allowlist | denials | evals | docs, blank for every
 
 # Framework Retrospective
 
-> **Framework gate**: This workflow reads logs and reports, and writes one retrospective document. It does not edit `.agents/framework.config.json`, rules, agents, hooks, or scenarios; those are control-plane files, and each change needs the user's approval first (`change-safety.md`). Logs hold redacted data only, but never quote a command's arguments or a secret.
+> **Framework gate**: This workflow reads logs and reports, and writes one retrospective document. It does not edit rules, agents, skills, hooks, or scripts; those are framework files, and each change needs the user's approval first (`change-safety.md`). Logs hold redacted data only, but never quote a command's arguments or a secret.
 
 **Input**: `$ARGUMENTS` — optional focus. Blank means all phases.
 
@@ -49,7 +49,7 @@ If any scenario fails, treat it as a regression: identify the change that caused
 
 ## Phase 5 — PROPOSALS
 
-Produce a short ranked list. For each proposal give: the file to change, the exact change, the evidence from Phases 2 to 4, the risk of making it, and how to verify it (validator, tests, eval run). Also list **decision-log candidates**: a lesson, convention, or decision from this review that a future session should know (for example "a recurring denial was resolved by documenting an exception"). Propose each as one line for `node .agents/scripts/decision-log.mjs add --tag <tag> "<text>"` and add it only after the user approves; never record secrets or personal data. Mark each as `Safe` (docs, new eval scenario) or `Needs approval` (anything in `.agents/framework.config.json`, `.agents/rules/`, `.agents/agents/`, `.agents/hooks.json`, or the scripts).
+Produce a short ranked list. For each proposal give: the file to change, the exact change, the evidence from Phases 2 to 4, the risk of making it, and how to verify it (validator, tests, eval run). Also list **decision-log candidates**: a lesson, convention, or decision from this review that a future session should know (for example "a recurring denial was resolved by documenting an exception"). Propose each as one line the user can record (for example in the project's `docs/`), and record it only after the user approves; never record secrets or personal data. Mark each as `Safe` (docs, new eval scenario) or `Needs approval` (anything in `.agents/rules/`, `.agents/agents/`, `.agents/skills/`, the assistant's hook or permission settings, or the scripts).
 
 ## Phase 6 — WRITE THE RETROSPECTIVE
 

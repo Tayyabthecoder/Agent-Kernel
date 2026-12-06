@@ -102,4 +102,4 @@ Works with any browser MCP:
 - Playwright via `mcp__browserbase__*`
 - Direct Puppeteer scripts
 
-Pair with `/canary-watch` for post-deploy monitoring.
+Pair with the `logging-monitoring` skill for post-deploy monitoring.

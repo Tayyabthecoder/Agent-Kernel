@@ -1,9 +1,12 @@
 ---
 name: hookify-rules
+requires: ecc-plugin
 description: Create and configure hookify rules — markdown files with YAML frontmatter that match bash, file, prompt, or stop events by regex or conditions and show warn/block messages to the agent. Use when creating a hookify rule, writing hook rule syntax, configuring hookify, or adding pattern guardrails such as blocking dangerous commands, .env edits, or debug code.
 ---
 
 # Writing Hookify Rules
+
+> **Requires the [ECC](https://github.com/affaan-m/ECC) plugin.** This uses ECC commands, hooks, or scripts that Agent Kernel does not include. Without ECC, treat it as reference material.
 
 ## Overview
 

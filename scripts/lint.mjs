@@ -2,7 +2,7 @@
 // Consistency checks for the .agents/ framework. No dependencies.
 // Usage: node scripts/lint.mjs
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
-import { join, dirname, resolve, relative } from "node:path";
+import { join, dirname, resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { frontmatter, KNOWN_TOOLS, TIERS } from "./frontmatter.mjs";
 
@@ -114,26 +114,36 @@ for (const f of readdirSync(join(A, "rules")).filter((f) => f.endsWith(".md") &&
 }
 
 // 8. Slash commands in inline code (`/name`) resolve to a workflow or skill.
-// Reported as warnings until the upstream (ECC) command references are cleaned up;
-// pass --strict to fail on them. Host built-ins and URL paths are not commands.
+// Host built-ins and URL paths are not commands.
 const HOST_COMMANDS = new Set(["compact", "context", "cost", "goal", "loop", "model", "reload-plugins", "schedule", "usage"]);
 const URL_PATHS = new Set(["account", "admin", "checkout", "health", "healthz", "live", "metrics", "ready", "reset-password", "startup", "tmp"]);
 const commands = new Set([
   ...readdirSync(join(A, "workflows")).map((f) => f.replace(/\.md$/, "")),
   ...skillDirs,
 ]);
-const warnings = [];
+// Components marked `requires: ecc-plugin` document ECC's own commands and are exempt.
+const REQUIRES = new Set(["ecc-plugin"]);
+const eccOnly = new Set();
+const componentFiles = [
+  ...agentFiles.map((f) => join(A, "agents", f)),
+  ...skillDirs.map((d) => join(A, "skills", d, "SKILL.md")).filter((p) => existsSync(p)),
+];
+for (const p of componentFiles) {
+  const fm = frontmatter(readFileSync(p, "utf8")) ?? {};
+  if (fm.requires === undefined) continue;
+  if (!REQUIRES.has(fm.requires)) err(p, `requires must be one of ${[...REQUIRES].join(", ")}, got "${fm.requires}"`);
+  else eccOnly.add(p.endsWith("SKILL.md") ? dirname(p) + sep : p);
+}
+const isEccOnly = (p) => [...eccOnly].some((x) => p === x || p.startsWith(x));
 for (const p of walk(A)) {
+  if (isEccOnly(p)) continue;
   const text = readFileSync(p, "utf8").replace(/```[\s\S]*?```/g, "");
   for (const [, span] of text.matchAll(/`([^`\n]+)`/g)) {
     const m = span.match(/^\/([a-z][a-z0-9-]*)(?::[a-z0-9-]+)?(?:\s.*)?$/);
     if (!m || commands.has(m[1]) || HOST_COMMANDS.has(m[1]) || URL_PATHS.has(m[1])) continue;
-    warnings.push(`${relative(root, p).replaceAll("\\", "/")}: unknown command \`${span.split(/\s/)[0]}\` (no matching workflow or skill)`);
+    err(p, `unknown command \`${span.split(/\s/)[0]}\` (no matching workflow or skill; mark ECC-only components \`requires: ecc-plugin\`)`);
   }
 }
-const strict = process.argv.includes("--strict");
-if (strict) errors.push(...warnings);
-else if (warnings.length) console.warn(`${warnings.map((w) => `warning: ${w}`).join("\n")}\n${warnings.length} warning(s); run with --strict to fail on them.\n`);
 
 if (errors.length) {
   console.error(errors.join("\n"));

@@ -124,6 +124,11 @@ language-, stack-, and domain-specific expertise. See the
   `intent-driven-development`, and `e2e-testing`.
 - **UI/UX Pro Max**, a third-party design intelligence skill with searchable
   styles, palettes, font pairings, and UX guidelines (requires Python 3).
+- **ECC plugin components**: a few skills and the `harness-optimizer` agent
+  rely on commands, hooks, or scripts from the
+  [ECC](https://github.com/affaan-m/ECC) plugin. They declare
+  `requires: ecc-plugin` in their frontmatter and serve as reference material
+  without it.
 
 ### Workflows
 

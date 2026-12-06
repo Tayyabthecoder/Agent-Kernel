@@ -1,6 +1,6 @@
 # Hook Integration for Session-Stop Self-Evaluation
 
-Add this hook to `hooks/hooks.json` to remind the agent to self-evaluate at the end of every session (the hook echoes a reminder; it does not run the evaluator automatically):
+Add this hook to your assistant's hook configuration (for example `.claude/settings.json` in Claude Code) to remind the agent to self-evaluate at the end of every session (the hook echoes a reminder; it does not run the evaluator automatically):
 
 ```json
 {
@@ -57,7 +57,7 @@ To integrate it into hooks, capture the last agent output to a file first, then 
 
 This avoids documenting unsupported command-expression matcher syntax. If your harness supports command-level matcher expressions, prefer a word-boundary regex such as `\b(pytest|npm test|go test)\b` rather than a broad `test` substring.
 
-These hooks are opt-in. Add them to your local `hooks/hooks.json` if you want automated evaluation prompts.
+These hooks are opt-in. Add them to your assistant's hook configuration if you want automated evaluation prompts.
 
 ## Manual Usage (Recommended)
 

@@ -187,8 +187,9 @@ The validator checks that:
 - No Markdown file begins with a UTF-8 BOM.
 - Inline references to skills, agents, rules, workflows, and templates exist.
 - Slash commands in inline code, such as `` `/plan` ``, match a workflow or
-  skill. These are reported as warnings while older upstream references
-  remain; `node scripts/lint.mjs --strict` fails on them. Do not add new ones.
+  skill. Agents and skills that only work with the ECC plugin declare
+  `requires: ecc-plugin` in their frontmatter, start with a note saying so, and
+  are exempt from this check; `requires` accepts no other value.
 
 If you add or remove a component, update the corresponding counts in the
 `README.md` directory tree and, where relevant, the "What is Included" section.

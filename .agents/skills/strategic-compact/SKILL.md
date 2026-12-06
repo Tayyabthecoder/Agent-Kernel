@@ -1,11 +1,14 @@
 ---
 name: strategic-compact
+requires: ecc-plugin
 description: Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. Use when a session is approaching a context limit and a task phase is a natural place to compact.
 metadata:
   origin: ECC
 ---
 
 # Strategic Compact Skill
+
+> **Requires the [ECC](https://github.com/affaan-m/ECC) plugin.** This uses ECC commands, hooks, or scripts that Agent Kernel does not include. Without ECC, treat it as reference material.
 
 Suggests manual `/compact` at strategic points in your workflow rather than relying on arbitrary auto-compaction.
 
