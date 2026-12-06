@@ -123,7 +123,9 @@ language-, stack-, and domain-specific expertise. See the
 - **Process and utility skills** such as `council`, `context-budget`,
   `intent-driven-development`, and `e2e-testing`.
 - **UI/UX Pro Max**, a third-party design intelligence skill with searchable
-  styles, palettes, font pairings, and UX guidelines (requires Python 3).
+  styles, palettes, font pairings, and UX guidelines (requires Python 3). It is
+  the largest skill (about 2 MB installed); projects without a user interface
+  can skip it with the installer's `--exclude=ui-ux-pro-max`.
 - **ECC plugin components**: a few skills and the `harness-optimizer` agent
   rely on commands, hooks, or scripts from the
   [ECC](https://github.com/affaan-m/ECC) plugin. They declare

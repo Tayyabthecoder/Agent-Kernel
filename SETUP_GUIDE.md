@@ -78,7 +78,12 @@ The installer:
 
 Options: `--dry-run` shows what would change, `--claude-code` also runs the
 [Claude Code sync](#claude-code-agents-and-skills), and `--force` overwrites
-`.agents/` files you edited. Delete the temporary clone afterwards.
+`.agents/` files you edited. `--exclude=<skill>` leaves out skills you do not
+need, for example `--exclude=ui-ux-pro-max` (about 2 MB of design data, needs
+Python) in a project without a user interface; the choice is remembered on
+later runs, and `--include=<skill>` adds a skill back. Maintainer-only files,
+such as the ui-ux-pro-max data validator, are never copied. Delete the temporary
+clone afterwards.
 
 The manual steps below do the same without Node.js.
 

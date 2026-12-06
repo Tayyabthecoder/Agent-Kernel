@@ -151,6 +151,10 @@ extended agents omit the field.
   does, when to use it, and, where applicable, which related skill to use instead.
 - Keep `SKILL.md` focused. Place extended reference material in supporting
   files within the same directory and link to them.
+- List files that only Agent Kernel's own CI needs (data validators, upstream
+  source snapshots) in the skill's `.install-ignore`, one path per line relative
+  to the skill folder, so `scripts/install.mjs` does not copy them into
+  projects. Never list files the skill's instructions or runtime scripts use.
 
 ### Rules
 

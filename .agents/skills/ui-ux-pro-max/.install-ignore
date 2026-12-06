@@ -1,0 +1,8 @@
+# Files scripts/install.mjs does not copy into projects: Agent Kernel's own CI uses
+# them to validate this skill's data, but search.py and design_system.py never read them.
+# One path per line, relative to this folder; a trailing "/" matches a whole folder.
+scripts/validate_data.py
+data/phosphor-icons-upstream.json
+data/google-font-licenses.json
+data/data-provenance.json
+data/catalog-summary.json
