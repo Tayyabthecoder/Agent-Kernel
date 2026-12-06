@@ -69,8 +69,15 @@ for (const p of walk(root)) {
     const abs = resolve(dirname(p), file);
     // Links into <project>/docs/ point at the consuming project's own docs, not this repo.
     if (!relative(root, abs).startsWith("..") && relative(root, abs).split(/[\\/]/)[0] === "docs") continue;
-    if (!existsSync(abs)) err(p, `broken link -> ${target}`);
+    if (!existsSync(abs)) { err(p, `broken link -> ${target}`); continue; }
+    // Shipped files (AGENTS.md, CLAUDE.md, .agents/) must link only to shipped files;
+    // README.md, LICENSE and other repository files are not installed into projects.
+    if (isShipped(p) && !isShipped(abs)) err(p, `links to ${relative(root, abs).replaceAll("\\", "/")}, which is not installed into projects; use a GitHub URL instead -> ${target}`);
   }
+}
+function isShipped(p) {
+  const r = relative(root, p).replaceAll("\\", "/");
+  return r === "AGENTS.md" || r === "CLAUDE.md" || r === ".agents" || r.startsWith(".agents/");
 }
 
 // 5. Named references in inline code (`skills/x`, `agents/x.md`, `rules/x.md`, ...)

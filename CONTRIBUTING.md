@@ -187,7 +187,9 @@ The validator checks that:
 - Every rule has a `description` and a `trigger` of `always_on`,
   `model_decision`, or `glob`; `glob` rules also declare `globs` or `paths`.
 - Component counts in the `README.md` directory tree match the files on disk.
-- All relative Markdown links resolve.
+- All relative Markdown links resolve, and files installed into projects
+  (`AGENTS.md`, `CLAUDE.md`, `.agents/`) link only to other installed files;
+  link repository files such as `README.md` by their GitHub URL.
 - No Markdown file begins with a UTF-8 BOM.
 - Inline references to skills, agents, rules, workflows, and templates exist.
 - Slash commands in inline code, such as `` `/plan` ``, match a workflow or

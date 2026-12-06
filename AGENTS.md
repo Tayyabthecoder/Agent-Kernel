@@ -70,4 +70,5 @@ each task.
 
 ## Full Documentation
 
-See [`README.md`](./README.md) for the complete directory overview.
+See the [Agent Kernel README](https://github.com/Tayyabthecoder/Agent-Kernel#readme)
+for the complete directory overview.
