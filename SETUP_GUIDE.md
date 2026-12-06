@@ -318,6 +318,9 @@ Draft an ADR for moving to PostgreSQL using the ADR template in .agents/template
 
 ## Updating
 
+Read the [Changelog](CHANGELOG.md) first: its upgrade notes list changes that
+need action, such as a new `CLAUDE.md` import.
+
 If you installed with the installer, run it again from a fresh clone:
 
 ```bash

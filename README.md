@@ -193,6 +193,7 @@ Agent-Kernel/
 │   ├── manifest.mjs         # Generates manifest.json
 │   └── frontmatter.mjs      # Shared frontmatter parser and tool/tier vocabularies
 ├── AGENTS.md                # Entry point for AI assistants
+├── CHANGELOG.md             # Notable changes in each release
 ├── CLAUDE.md                # Entry point for Claude Code
 ├── CODE_OF_CONDUCT.md       # Community standards
 ├── CONTRIBUTING.md          # Contribution guidelines
@@ -232,6 +233,7 @@ to also register the agents and skills); other assistants discover the framework
 | Document | Description |
 |---|---|
 | [Setup Guide](SETUP_GUIDE.md) | Installation, configuration, and usage |
+| [Changelog](CHANGELOG.md) | Notable changes and upgrade notes for each release |
 | [Prompt Guide](PROMPT_GUIDE.md) | Ready-to-use prompts for every stage of development |
 | [AGENTS.md](AGENTS.md) | Framework entry point and core agent roster |
 | [Agents Guide](.agents/agents/README.md) | Agent architecture, permissions, and core vs. extended agents |

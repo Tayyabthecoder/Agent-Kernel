@@ -81,6 +81,17 @@ if (!existsSync(join(A, "THIRD_PARTY_NOTICES.md"))) err(join(A, "THIRD_PARTY_NOT
 if (!existsSync(join(A, "LICENSE"))) err(join(A, "LICENSE"), "missing; copy the root LICENSE so it ships inside .agents/");
 else if (eol(readFileSync(join(A, "LICENSE"), "utf8")) !== eol(readFileSync(join(root, "LICENSE"), "utf8"))) err(join(A, "LICENSE"), "differs from the root LICENSE; keep the two identical");
 
+// 4c. CHANGELOG.md keeps an Unreleased section and a link for every version heading.
+const changelogPath = join(root, "CHANGELOG.md");
+if (!existsSync(changelogPath)) err(changelogPath, "missing");
+else {
+  const log = readFileSync(changelogPath, "utf8");
+  if (!/^## \[Unreleased\]\s*$/m.test(log)) err(changelogPath, "needs a `## [Unreleased]` section for upcoming changes");
+  for (const [, v] of log.matchAll(/^## \[([^\]]+)\]/gm)) {
+    if (!new RegExp(`^\\[${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\]: https?://`, "m").test(log)) err(changelogPath, `version heading [${v}] has no link definition at the bottom`);
+  }
+}
+
 function isShipped(p) {
   const r = relative(root, p).replaceAll("\\", "/");
   return r === "AGENTS.md" || r === "CLAUDE.md" || r === ".agents" || r.startsWith(".agents/");

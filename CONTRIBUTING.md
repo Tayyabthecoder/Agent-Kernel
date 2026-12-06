@@ -249,6 +249,7 @@ A pull request is ready to merge when CI passes and a maintainer has approved it
 - [ ] `node scripts/lint.mjs` passes
 - [ ] `manifest.json` is regenerated (`node scripts/manifest.mjs`) if anything in `.agents/` changed
 - [ ] README counts and listings are updated, if components were added or removed
+- [ ] User-visible changes are listed under `## [Unreleased]` in `CHANGELOG.md`
 - [ ] New or changed content is platform-neutral and contains no secrets
 - [ ] Third-party material is attributed in `.agents/THIRD_PARTY_NOTICES.md`
 - [ ] Commit messages follow Conventional Commits
