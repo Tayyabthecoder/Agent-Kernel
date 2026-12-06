@@ -38,7 +38,17 @@ Kernel addresses this by giving every assistant in your project the same:
 
 ## Quick Start
 
-Copy three items from this repository into your project root:
+Run the installer from a clone of this repository (Node.js 18 or later). It
+copies the framework into your project and merges into an existing `AGENTS.md`
+or `CLAUDE.md` instead of overwriting them:
+
+```bash
+git clone --depth 1 https://github.com/Tayyabthecoder/Agent-Kernel.git /tmp/agent-kernel
+node /tmp/agent-kernel/scripts/install.mjs /path/to/your-project
+```
+
+Re-run the same command to update; files you edited are kept. Without Node.js,
+copy three items from this repository into your project root:
 
 ```text
 your-project/
@@ -52,9 +62,9 @@ git clone --depth 1 https://github.com/Tayyabthecoder/Agent-Kernel.git /tmp/agen
 cp -R /tmp/agent-kernel/.agents /tmp/agent-kernel/AGENTS.md /tmp/agent-kernel/CLAUDE.md /path/to/your-project/
 ```
 
-Your assistant discovers the framework automatically on its next session. If
-your project already has an `AGENTS.md` or `CLAUDE.md`, merge rather than
-overwrite them.
+Your assistant discovers the framework automatically on its next session. When
+copying by hand into a project that already has an `AGENTS.md` or `CLAUDE.md`,
+merge rather than overwrite them.
 
 See the **[Setup Guide](SETUP_GUIDE.md)** for Windows instructions, merging
 existing files, platform configuration, verification, and usage examples.
@@ -169,6 +179,7 @@ Agent-Kernel/
 │   └── tool-names.md        # Maps neutral tool names to platform tools
 ├── .github/workflows/lint.yml  # Continuous integration checks
 ├── scripts/
+│   ├── install.mjs          # Installs or updates Agent Kernel in a project
 │   ├── lint.mjs             # Repository consistency checks
 │   ├── manifest.mjs         # Generates manifest.json
 │   └── frontmatter.mjs      # Shared frontmatter parser and tool/tier vocabularies

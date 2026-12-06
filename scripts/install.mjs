@@ -1,0 +1,171 @@
+#!/usr/bin/env node
+// Installs or updates Agent Kernel in a project. No dependencies (Node.js 18+).
+//
+//   node scripts/install.mjs <project-dir> [--dry-run] [--force] [--claude-code]
+//
+// Run it from a clone or download of Agent Kernel. It:
+//   - copies .agents/ into the project. A checksum record (.agents/.agent-kernel-install.json)
+//     lets later runs update files you have not edited, keep files you edited, and leave
+//     files you deleted deleted. Files removed from Agent Kernel are removed only if unedited.
+//   - creates AGENTS.md and CLAUDE.md, or adds Agent Kernel's content to existing ones inside
+//     an "agent-kernel" marked block that later runs replace. Text outside the block is never
+//     changed.
+//
+// Options:
+//   --dry-run      show what would change without writing anything
+//   --force        also overwrite .agents/ files you edited (your version is lost)
+//   --claude-code  then run .agents/scripts/claude-code-sync.mjs in the project
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
+import { join, dirname, resolve, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
+
+const SRC = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const STATE_FILE = ".agent-kernel-install.json";
+const SKIP = new Set([".git", "node_modules", "__pycache__", ".DS_Store", "Thumbs.db", STATE_FILE]);
+const START = "<!-- agent-kernel:start (managed by Agent Kernel's install script; edit outside this block) -->";
+const END = "<!-- agent-kernel:end -->";
+
+const args = process.argv.slice(2);
+if (args.includes("--help") || args.includes("-h")) {
+  console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("//")).map((l) => l.slice(3)).join("\n"));
+  process.exit(0);
+}
+const flags = new Set(args.filter((a) => a.startsWith("--")));
+for (const f of flags) if (!["--dry-run", "--force", "--claude-code"].includes(f)) fail(`unknown option ${f} (see --help)`);
+const positional = args.filter((a) => !a.startsWith("--"));
+if (positional.length !== 1) fail("usage: node scripts/install.mjs <project-dir> [--dry-run] [--force] [--claude-code]");
+const dryRun = flags.has("--dry-run");
+const force = flags.has("--force");
+
+const DEST = resolve(positional[0]);
+if (!existsSync(DEST) || !statSync(DEST).isDirectory()) fail(`${DEST} is not a directory`);
+if (DEST === SRC) fail("the project directory is Agent Kernel itself; pass your project's directory");
+if (!existsSync(join(SRC, ".agents", "rules"))) fail(`${SRC} does not look like Agent Kernel (no .agents/rules)`);
+
+const log = { added: [], updated: [], removed: [], kept: [], notRestored: [], entry: [] };
+
+function fail(msg) {
+  console.error(`error: ${msg}`);
+  process.exit(1);
+}
+const hash = (buf) => createHash("sha256").update(buf).digest("hex");
+const posix = (p) => p.split(sep).join("/");
+
+function* walk(dir, base = dir) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP.has(e.name)) continue;
+    const p = join(dir, e.name);
+    if (e.isDirectory()) yield* walk(p, base);
+    else if (e.isFile()) yield posix(relative(base, p));
+  }
+}
+
+function writeFile(path, data) {
+  if (dryRun) return;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, data);
+}
+
+// ── .agents/ ─────────────────────────────────────────────────────────────
+function syncAgentsDir() {
+  const srcDir = join(SRC, ".agents");
+  const destDir = join(DEST, ".agents");
+  const statePath = join(destDir, STATE_FILE);
+  const previous = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")).files ?? {} : {};
+  const next = {};
+
+  for (const rel of walk(srcDir)) {
+    const data = readFileSync(join(srcDir, rel));
+    const srcHash = hash(data);
+    const target = join(destDir, rel);
+    if (!existsSync(target)) {
+      if (rel in previous && !force) { log.notRestored.push(rel); next[rel] = previous[rel]; continue; }
+      writeFile(target, data); log.added.push(rel); next[rel] = srcHash; continue;
+    }
+    const destHash = hash(readFileSync(target));
+    if (destHash === srcHash) { next[rel] = srcHash; continue; }
+    if (previous[rel] === destHash || force) {
+      writeFile(target, data); log.updated.push(rel); next[rel] = srcHash; continue;
+    }
+    // Edited locally (or present before the first install): keep it, and keep it marked as edited.
+    log.kept.push(rel);
+    next[rel] = previous[rel] ?? srcHash;
+  }
+
+  // Files Agent Kernel no longer ships: remove them only if unedited.
+  for (const rel of Object.keys(previous)) {
+    if (rel in next) continue;
+    const target = join(destDir, rel);
+    if (!existsSync(target)) continue;
+    if (hash(readFileSync(target)) === previous[rel] || force) {
+      if (!dryRun) rmSync(target);
+      log.removed.push(rel);
+    } else {
+      log.kept.push(`${rel} (no longer in Agent Kernel)`);
+    }
+  }
+
+  writeFile(statePath, JSON.stringify({ note: "Written by Agent Kernel's scripts/install.mjs; checksums of installed .agents/ files.", files: next }, null, 2) + "\n");
+}
+
+// ── AGENTS.md / CLAUDE.md ────────────────────────────────────────────────
+function mergeEntryPoint(name, blockFor) {
+  const target = join(DEST, name);
+  const source = readFileSync(join(SRC, name), "utf8").replace(/\r\n/g, "\n").trim();
+  if (!existsSync(target)) {
+    writeFile(target, `${START}\n${blockFor(source, "")}\n${END}\n`);
+    log.entry.push(`${name}: created`);
+    return;
+  }
+  const raw = readFileSync(target, "utf8");
+  const eol = raw.includes("\r\n") ? "\r\n" : "\n";
+  const text = raw.replace(/\r\n/g, "\n");
+  const s = text.indexOf(START), e = text.indexOf(END);
+  let out;
+  if (s !== -1 && e > s) {
+    const outside = text.slice(0, s) + text.slice(e + END.length);
+    out = `${text.slice(0, s)}${START}\n${blockFor(source, outside)}\n${END}${text.slice(e + END.length)}`;
+  } else if (s !== -1 || e !== -1) {
+    fail(`${name} has an incomplete agent-kernel block; fix or remove the marker lines and re-run`);
+  } else {
+    out = `${text.replace(/\n*$/, "")}\n\n${START}\n${blockFor(source, text)}\n${END}\n`;
+  }
+  if (out === text) return;
+  writeFile(target, out.replace(/\n/g, eol));
+  log.entry.push(`${name}: ${s === -1 ? "added Agent Kernel block" : "updated Agent Kernel block"}`);
+}
+
+// CLAUDE.md: drop import lines the user's own text already has.
+const claudeBlock = (source, outside) => {
+  const have = new Set(outside.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("@")));
+  return source.split("\n").filter((l) => !have.has(l.trim())).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+};
+
+syncAgentsDir();
+mergeEntryPoint("AGENTS.md", (source) => source);
+mergeEntryPoint("CLAUDE.md", claudeBlock);
+
+const show = (label, list) => { if (list.length) console.log(`${label} (${list.length}):\n${list.map((x) => `  ${x}`).join("\n")}`); };
+console.log(`${dryRun ? "Dry run, nothing written. " : ""}Agent Kernel -> ${DEST}`);
+show("Entry points", log.entry);
+console.log(`.agents/: ${log.added.length} added, ${log.updated.length} updated, ${log.removed.length} removed`);
+show("Kept your edited version (use --force to overwrite)", log.kept);
+show("Not restored because you deleted them", log.notRestored);
+if (!dryRun && /^@\.agents\/rules\/security\.md\s*$/m.test(readFileSafe(join(DEST, "CLAUDE.md")))) {
+  console.log("Note: CLAUDE.md imports rules/security.md; import rules/security-baseline.md instead for a smaller always-on context.");
+}
+
+if (flags.has("--claude-code")) {
+  const sync = join(DEST, ".agents", "scripts", "claude-code-sync.mjs");
+  if (dryRun) console.log("Would run .agents/scripts/claude-code-sync.mjs");
+  else {
+    const r = spawnSync(process.execPath, [sync], { stdio: "inherit", cwd: DEST });
+    if (r.status !== 0) fail("claude-code-sync.mjs failed");
+  }
+}
+
+function readFileSafe(p) {
+  return existsSync(p) ? readFileSync(p, "utf8") : "";
+}

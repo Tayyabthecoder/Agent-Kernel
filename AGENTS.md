@@ -7,6 +7,8 @@ Universal building blocks for reliable, production-grade AI agent systems.
 Copy **three things** into your project root: the `.agents/` folder, `AGENTS.md`,
 and `CLAUDE.md`. AI assistants find the framework through `AGENTS.md` (or
 `CLAUDE.md` for Claude Code), so copying `.agents/` alone is not enough.
+From a clone of Agent Kernel, `node scripts/install.mjs <your-project>` does this
+for you, including the merge below, and updates safely when re-run.
 
 ```
 your-project/

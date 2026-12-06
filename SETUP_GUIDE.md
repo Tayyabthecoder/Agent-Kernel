@@ -38,6 +38,8 @@ content.
 - An AI coding assistant that reads project instruction files (for example,
   Claude Code, OpenAI Codex, Cursor, Gemini CLI, or GitHub Copilot).
 - Git, to obtain the framework.
+- **Recommended:** Node.js 18 or later, to use the installer and the optional
+  Claude Code sync. Manual installation needs only Git.
 - **Optional:** Python 3 if you intend to use the `ui-ux-pro-max` skill.
 
 ## Installation
@@ -54,7 +56,33 @@ assistant will not discover the framework.
 > The repository's `scripts/`, `.github/`, `README.md`, and `CONTRIBUTING.md`
 > are for maintaining Agent Kernel itself and do not need to be copied.
 
-### macOS and Linux
+### Installer (recommended)
+
+Clone Agent Kernel to a temporary location and run its installer with your
+project's directory. It works the same on macOS, Linux, and Windows:
+
+```bash
+git clone --depth 1 https://github.com/Tayyabthecoder/Agent-Kernel.git /tmp/agent-kernel
+node /tmp/agent-kernel/scripts/install.mjs /path/to/your-project
+```
+
+The installer:
+
+- Copies `.agents/` and records a checksum of each file in
+  `.agents/.agent-kernel-install.json`. Commit this file; updates use it to tell
+  your edits apart from the framework's.
+- Creates `AGENTS.md` and `CLAUDE.md`, or, if they already exist, adds Agent
+  Kernel's content at the end inside an `agent-kernel:start` /
+  `agent-kernel:end` block. Text outside the block is never changed, and
+  `CLAUDE.md` import lines you already have are not duplicated.
+
+Options: `--dry-run` shows what would change, `--claude-code` also runs the
+[Claude Code sync](#claude-code-agents-and-skills), and `--force` overwrites
+`.agents/` files you edited. Delete the temporary clone afterwards.
+
+The manual steps below do the same without Node.js.
+
+### Manual: macOS and Linux
 
 ```bash
 git clone --depth 1 https://github.com/Tayyabthecoder/Agent-Kernel.git /tmp/agent-kernel
@@ -64,7 +92,7 @@ cp /tmp/agent-kernel/AGENTS.md /tmp/agent-kernel/CLAUDE.md .
 rm -rf /tmp/agent-kernel
 ```
 
-### Windows (PowerShell)
+### Manual: Windows (PowerShell)
 
 ```powershell
 git clone --depth 1 https://github.com/Tayyabthecoder/Agent-Kernel.git "$env:TEMP\agent-kernel"
@@ -99,8 +127,9 @@ uses the same framework.
 
 ## Projects with an Existing AGENTS.md or CLAUDE.md
 
-Do not overwrite your existing files. Copy only `.agents/`, then merge the entry
-points manually:
+The [installer](#installer-recommended) merges these files for you. When
+installing by hand, do not overwrite your existing files. Copy only `.agents/`,
+then merge the entry points manually:
 
 1. **`AGENTS.md`**: append the contents of Agent Kernel's `AGENTS.md` to the end
    of your existing file.
@@ -282,6 +311,20 @@ Draft an ADR for moving to PostgreSQL using the ADR template in .agents/template
 
 ## Updating
 
+If you installed with the installer, run it again from a fresh clone:
+
+```bash
+node /tmp/agent-kernel/scripts/install.mjs /path/to/your-project --dry-run
+node /tmp/agent-kernel/scripts/install.mjs /path/to/your-project
+```
+
+It updates files you have not edited, keeps files you edited (and lists them),
+does not restore files you deleted, removes files Agent Kernel no longer ships
+unless you edited them, and refreshes the `agent-kernel` blocks in `AGENTS.md`
+and `CLAUDE.md`. Review the diff before committing.
+
+For a manual installation:
+
 1. Note any local changes you made to files under `.agents/`.
 2. Obtain the latest version using the [installation](#installation) steps,
    copying into a temporary location first.
@@ -293,7 +336,7 @@ Draft an ADR for moving to PostgreSQL using the ADR template in .agents/template
 
 ## Uninstalling
 
-Delete the `.agents/` directory and, if you ran the Claude Code sync, the
+Delete the `.agents/` directory (including `.agent-kernel-install.json`) and, if you ran the Claude Code sync, the
 generated files in `.claude/agents/` and `.claude/skills/` (skill folders
 contain a `.agent-kernel-generated` file). Then remove `AGENTS.md` and `CLAUDE.md`, or,
 if you merged them into existing files, remove only the lines that Agent Kernel
