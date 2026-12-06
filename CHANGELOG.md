@@ -6,6 +6,13 @@ All notable changes to Agent Kernel are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The installer ignores line-ending differences, so updating a project
+  installed from the release zip (LF) with a Windows clone (CRLF) no longer
+  reports unchanged files as updated. Installs made with earlier versions
+  still update normally.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added

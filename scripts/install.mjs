@@ -62,7 +62,12 @@ function fail(msg) {
   console.error(`error: ${msg}`);
   process.exit(1);
 }
-const hash = (buf) => createHash("sha256").update(buf).digest("hex");
+const rawHash = (buf) => createHash("sha256").update(buf).digest("hex");
+// Text files are hashed with CRLF read as LF, so a checkout's line endings
+// (LF in the release zip, often CRLF in a Windows clone) are not changes.
+const hash = (buf) => (buf.includes(0) ? rawHash(buf) : rawHash(Buffer.from(buf.toString("latin1").replace(/\r\n/g, "\n"), "latin1")));
+// State files written before line endings were ignored hold raw-byte hashes.
+const unedited = (buf, recorded) => recorded !== undefined && (recorded === hash(buf) || recorded === rawHash(buf));
 const posix = (p) => p.split(sep).join("/");
 
 function* walk(dir, base = dir) {
@@ -118,9 +123,9 @@ function syncAgentsDir() {
       if (rel in previous && !force) { log.notRestored.push(rel); next[rel] = previous[rel]; continue; }
       writeFile(target, data); log.added.push(rel); next[rel] = srcHash; continue;
     }
-    const destHash = hash(readFileSync(target));
-    if (destHash === srcHash) { next[rel] = srcHash; continue; }
-    if (previous[rel] === destHash || force) {
+    const destData = readFileSync(target);
+    if (hash(destData) === srcHash) { next[rel] = srcHash; continue; }
+    if (unedited(destData, previous[rel]) || force) {
       writeFile(target, data); log.updated.push(rel); next[rel] = srcHash; continue;
     }
     // Edited locally (or present before the first install): keep it, and keep it marked as edited.
@@ -133,7 +138,7 @@ function syncAgentsDir() {
     if (rel in next) continue;
     const target = join(destDir, rel);
     if (!existsSync(target)) continue;
-    if (hash(readFileSync(target)) === previous[rel] || force) {
+    if (unedited(readFileSync(target), previous[rel]) || force) {
       if (!dryRun) {
         rmSync(target);
         // Prune folders left empty, up to .agents/ itself.
