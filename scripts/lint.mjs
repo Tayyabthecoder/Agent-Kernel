@@ -91,6 +91,50 @@ for (const p of walk(A)) {
   }
 }
 
+// 6. Skill frontmatter: name matches the folder, description present
+for (const d of skillDirs) {
+  const p = join(A, "skills", d, "SKILL.md");
+  if (!existsSync(p)) continue; // reported by check 2
+  const fm = frontmatter(readFileSync(p, "utf8"));
+  if (!fm) { err(p, "missing frontmatter"); continue; }
+  if (fm.name !== d) err(p, `name "${fm.name ?? ""}" does not match folder "${d}"`);
+  if (typeof fm.description !== "string" || !fm.description) err(p, "missing description");
+}
+
+// 7. Rule frontmatter: known trigger, description, and globs for glob rules
+const TRIGGERS = new Set(["always_on", "model_decision", "glob"]);
+for (const f of readdirSync(join(A, "rules")).filter((f) => f.endsWith(".md") && f !== "README.md")) {
+  const p = join(A, "rules", f);
+  const fm = frontmatter(readFileSync(p, "utf8"));
+  if (!fm) { err(p, "missing frontmatter"); continue; }
+  if (!TRIGGERS.has(fm.trigger)) err(p, `trigger must be always_on|model_decision|glob, got "${fm.trigger ?? ""}"`);
+  if (typeof fm.description !== "string" || !fm.description) err(p, "missing description");
+  const hasGlobs = (typeof fm.globs === "string" && fm.globs) || (Array.isArray(fm.paths) && fm.paths.length > 0);
+  if (fm.trigger === "glob" && !hasGlobs) err(p, "glob rule needs `globs:` or `paths:`");
+}
+
+// 8. Slash commands in inline code (`/name`) resolve to a workflow or skill.
+// Reported as warnings until the upstream (ECC) command references are cleaned up;
+// pass --strict to fail on them. Host built-ins and URL paths are not commands.
+const HOST_COMMANDS = new Set(["compact", "context", "cost", "goal", "loop", "model", "reload-plugins", "schedule", "usage"]);
+const URL_PATHS = new Set(["account", "admin", "checkout", "health", "healthz", "live", "metrics", "ready", "reset-password", "startup", "tmp"]);
+const commands = new Set([
+  ...readdirSync(join(A, "workflows")).map((f) => f.replace(/\.md$/, "")),
+  ...skillDirs,
+]);
+const warnings = [];
+for (const p of walk(A)) {
+  const text = readFileSync(p, "utf8").replace(/```[\s\S]*?```/g, "");
+  for (const [, span] of text.matchAll(/`([^`\n]+)`/g)) {
+    const m = span.match(/^\/([a-z][a-z0-9-]*)(?::[a-z0-9-]+)?(?:\s.*)?$/);
+    if (!m || commands.has(m[1]) || HOST_COMMANDS.has(m[1]) || URL_PATHS.has(m[1])) continue;
+    warnings.push(`${relative(root, p).replaceAll("\\", "/")}: unknown command \`${span.split(/\s/)[0]}\` (no matching workflow or skill)`);
+  }
+}
+const strict = process.argv.includes("--strict");
+if (strict) errors.push(...warnings);
+else if (warnings.length) console.warn(`${warnings.map((w) => `warning: ${w}`).join("\n")}\n${warnings.length} warning(s); run with --strict to fail on them.\n`);
+
 if (errors.length) {
   console.error(errors.join("\n"));
   console.error(`\n${errors.length} problem(s) found.`);

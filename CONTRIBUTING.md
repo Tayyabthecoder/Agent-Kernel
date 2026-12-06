@@ -178,11 +178,17 @@ The validator checks that:
 - Agent frontmatter is complete, `name` matches the filename, `tier` is valid,
   and all tools are recognized.
 - The agents marked `core: true` match the core table in `AGENTS.md`.
-- Every skill directory contains a `SKILL.md`.
+- Every skill directory contains a `SKILL.md` whose `name` matches the folder
+  and that has a `description`.
+- Every rule has a `description` and a `trigger` of `always_on`,
+  `model_decision`, or `glob`; `glob` rules also declare `globs` or `paths`.
 - Component counts in the `README.md` directory tree match the files on disk.
 - All relative Markdown links resolve.
 - No Markdown file begins with a UTF-8 BOM.
 - Inline references to skills, agents, rules, workflows, and templates exist.
+- Slash commands in inline code, such as `` `/plan` ``, match a workflow or
+  skill. These are reported as warnings while older upstream references
+  remain; `node scripts/lint.mjs --strict` fails on them. Do not add new ones.
 
 If you add or remove a component, update the corresponding counts in the
 `README.md` directory tree and, where relevant, the "What is Included" section.
