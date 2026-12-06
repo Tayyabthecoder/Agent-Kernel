@@ -27,6 +27,9 @@ All notable changes to Agent Kernel are recorded here. The format follows
   from installed files to files that are not installed, and the license copies
   in `.agents/`.
 - CI smoke tests for the installer and the Claude Code sync.
+- **Release zip**: pushing a version tag builds `agent-kernel-<version>.zip`
+  (what the installer puts in a project) with a SHA-256 checksum and publishes
+  it as a GitHub release, with that version's changelog section as the notes.
 
 ### Changed
 

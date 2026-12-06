@@ -18,6 +18,7 @@ All participants are expected to follow the project's
 - [Validation](#validation)
 - [Commit Conventions](#commit-conventions)
 - [Pull Request Process](#pull-request-process)
+- [Releasing](#releasing)
 - [Licensing](#licensing)
 
 ## Scope of Contributions
@@ -253,6 +254,23 @@ A pull request is ready to merge when CI passes and a maintainer has approved it
 - [ ] New or changed content is platform-neutral and contains no secrets
 - [ ] Third-party material is attributed in `.agents/THIRD_PARTY_NOTICES.md`
 - [ ] Commit messages follow Conventional Commits
+
+## Releasing
+
+Maintainers release from `main`:
+
+1. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`,
+   add a new empty `## [Unreleased]` above it, and update the link definitions
+   at the bottom (`[Unreleased]` compares from `vX.Y.Z`, and `[X.Y.Z]` points to
+   its release).
+2. Commit, then tag and push: `git tag -a vX.Y.Z -m "Agent Kernel X.Y.Z"` and
+   `git push origin vX.Y.Z`.
+
+The `release` workflow (`.github/workflows/release.yml`) then runs the
+validation checks, builds `agent-kernel-vX.Y.Z.zip` from the installer's output
+along with a `.sha256` checksum, and publishes a GitHub release whose notes are
+that version's changelog section. It fails if the changelog has no section for
+the tag. Re-running it for an existing release replaces the uploaded files.
 
 ## Licensing
 

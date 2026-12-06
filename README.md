@@ -48,7 +48,10 @@ node /tmp/agent-kernel/scripts/install.mjs /path/to/your-project
 ```
 
 Re-run the same command to update; files you edited are kept. Without Node.js,
-copy three items from this repository into your project root:
+extract `agent-kernel-<version>.zip` from a
+[GitHub release](https://github.com/Tayyabthecoder/Agent-Kernel/releases) into
+your project root (releases after 1.0.0), or copy three items from this
+repository into your project root:
 
 ```text
 your-project/
@@ -186,7 +189,9 @@ Agent-Kernel/
 │   ├── THIRD_PARTY_NOTICES.md  # Third-party attributions and license texts
 │   ├── model-tiers.md       # Maps fast/reasoning tiers to platform models
 │   └── tool-names.md        # Maps neutral tool names to platform tools
-├── .github/workflows/lint.yml  # Continuous integration checks
+├── .github/workflows/
+│   ├── lint.yml             # Continuous integration checks
+│   └── release.yml          # Builds the release zip when a version tag is pushed
 ├── scripts/
 │   ├── install.mjs          # Installs or updates Agent Kernel in a project
 │   ├── lint.mjs             # Repository consistency checks

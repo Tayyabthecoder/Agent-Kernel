@@ -85,7 +85,23 @@ later runs, and `--include=<skill>` adds a skill back. Maintainer-only files,
 such as the ui-ux-pro-max data validator, are never copied. Delete the temporary
 clone afterwards.
 
-The manual steps below do the same without Node.js.
+### Release zip (no Node.js)
+
+Releases after 1.0.0 include `agent-kernel-<version>.zip` and a `.sha256`
+checksum on the
+[releases page](https://github.com/Tayyabthecoder/Agent-Kernel/releases). The
+zip holds exactly what the installer would put in a new project: `AGENTS.md`,
+`CLAUDE.md`, and `.agents/`. Extract it into your project root.
+
+> **Caution:** extracting overwrites any existing `AGENTS.md` or `CLAUDE.md`.
+> If your project already has either file, extract to a temporary folder,
+> copy `.agents/` only, and follow
+> [Projects with an Existing AGENTS.md or CLAUDE.md](#projects-with-an-existing-agentsmd-or-claudemd).
+
+The zip includes the installer's checksum file, so you can later
+[update](#updating) with the installer and keep your edits.
+
+The manual steps below copy the files from a clone instead.
 
 ### Manual: macOS and Linux
 

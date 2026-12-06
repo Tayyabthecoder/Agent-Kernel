@@ -1,0 +1,55 @@
+name: release
+# Pushing a tag such as v1.1.0 checks the framework, builds agent-kernel-v1.1.0.zip
+# (exactly what scripts/install.mjs installs into a project), and publishes it as a
+# GitHub release whose notes are that version's section of CHANGELOG.md.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check the framework
+        run: |
+          node scripts/lint.mjs
+          node scripts/manifest.mjs --check
+          node .agents/scripts/claude-code-sync.mjs --dry-run
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          VERSION="${TAG#v}"
+          awk -v head="## [$VERSION]" '
+            index($0, head) == 1 { found = 1; next }
+            found && (/^## \[/ || /^\[[^]]+\]: /) { exit }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no '## [$VERSION]' section; move the Unreleased entries under it before tagging."
+            exit 1
+          fi
+      - name: Build the package
+        run: |
+          PKG="$RUNNER_TEMP/agent-kernel"
+          mkdir -p "$PKG"
+          node scripts/install.mjs "$PKG"
+          (cd "$PKG" && zip -r -X -q "$RUNNER_TEMP/agent-kernel-$TAG.zip" .)
+          (cd "$RUNNER_TEMP" && sha256sum "agent-kernel-$TAG.zip" > "agent-kernel-$TAG.zip.sha256")
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FILES=("$RUNNER_TEMP/agent-kernel-$TAG.zip" "$RUNNER_TEMP/agent-kernel-$TAG.zip.sha256")
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          else
+            gh release create "$TAG" "${FILES[@]}" --verify-tag --title "Agent Kernel $TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
