@@ -1,6 +1,6 @@
 ---
 name: end-to-end-testing
-description: Plans, executes, and verifies end-to-end tests for complete application workflows across user interfaces, APIs, backend logic, authentication, authorization, databases, and external integrations. Use when validating critical user journeys, checking frontend-to-backend integration, testing browser workflows, preventing regressions, or verifying that a complete feature works from the user's perspective.
+description: Plans, executes, and verifies end-to-end tests for complete application workflows across user interfaces, APIs, backend logic, authentication, authorization, databases, and external integrations. Use when validating critical user journeys, checking frontend-to-backend integration, testing browser workflows, preventing regressions, or verifying that a complete feature works from the user's perspective. Covers what to test and how to verify journeys with any tool; for Playwright code patterns, page objects, and flaky-test fixes, use e2e-testing.
 ---
 
 # End-to-End Testing Skill
@@ -185,7 +185,7 @@ Eliminate sources of non-deterministic test behavior:
 - **Evidence on Failure**: Configure `trace: 'on-first-retry'`, `screenshot: 'only-on-failure'`, and `video: 'retain-on-failure'`, and keep HTML/JUnit reports as CI artifacts.
 - **CI Settings**: `forbidOnly` in CI, a dev server through `webServer` with `reuseExistingServer` off in CI, and at most a small CI-only retry count whose retried tests are still reported as flaky.
 
-*Flakiness detection, quarantine, and Playwright conventions adapted from ECC `e2e-testing` (MIT); see THIRD_PARTY_NOTICES.md.*
+*Flakiness detection, quarantine, and Playwright conventions adapted from ECC `e2e-testing` (MIT); see .agents/THIRD_PARTY_NOTICES.md.*
 
 ## 16. Regression Testing Strategy & Blast Radius Analysis
 

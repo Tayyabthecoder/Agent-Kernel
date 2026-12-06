@@ -11,7 +11,7 @@ source: ecc-universal@2.2.3
 ---
 # HarmonyOS / ArkTS Hooks
 
-> This file extends the host hook configuration (`.agents/hooks.json`, or `.claude/settings.json` under Claude Code) with HarmonyOS-specific build and validation hooks.
+> This file extends the host hook configuration (for example `.claude/settings.json` under Claude Code) with HarmonyOS-specific build and validation hooks.
 
 ## Build Commands
 

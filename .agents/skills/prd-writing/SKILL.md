@@ -1,6 +1,6 @@
 ---
 name: prd-writing
-description: Creates, structures, reviews, and updates Product Requirements Documents for new software products, existing applications, and major features. Use when product goals, target users, scope, user journeys, business value, product requirements, success metrics, and product acceptance criteria need to be documented.
+description: Creates, structures, reviews, and updates Product Requirements Documents for new software products, existing applications, and major features. Use when product goals, target users, scope, user journeys, business value, product requirements, success metrics, and product acceptance criteria need to be documented. Covers the product's what and why; for formal system requirements use srs-writing, and to elicit or clarify requirements first use requirements-analysis.
 ---
 
 # Product Requirements Document (PRD) Writing Skill

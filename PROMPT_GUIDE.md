@@ -304,7 +304,7 @@ framework.
 
 ```text
 Read AGENTS.md and the always-on rules in .agents/rules/ (change-safety.md,
-core-workflow.md, security.md). Confirm which rules you will apply to every
+core-workflow.md, security-baseline.md). Confirm which rules you will apply to every
 task and list the 10 core agents and what each does. Do not change any files.
 ```
 

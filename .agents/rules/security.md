@@ -1,11 +1,13 @@
 ---
-trigger: always_on
+trigger: model_decision
 description: Apply secure coding practices when implementing, modifying, reviewing, or testing authentication, authorization, input validation, data access, APIs, sessions, file uploads, secrets, external integrations, and security-sensitive application features.
 ---
 
 # Application Security and Vulnerability Prevention
 
 This rule establishes strict engineering standards for designing, implementing, modifying, and reviewing security-sensitive software components. Apply these principles to safeguard data confidentiality, maintain system integrity, and eliminate common application vulnerabilities.
+
+> The always-on [`security-baseline.md`](security-baseline.md) carries the non-negotiables from this standard for every task. Load this full standard when work touches the areas below.
 
 ## 1. Secure by Design & Defense in Depth
 
@@ -151,4 +153,4 @@ When a vulnerability or exposed secret is discovered during any task:
 4. **Rotate Exposed Secrets**: Recommend revoking and rotating any credential that may have been exposed (Section 10); removing it from code is not enough.
 5. **Search for Siblings**: Search the codebase for the same pattern elsewhere and fix or report every instance.
 
-*Adapted from ECC `common/security` (MIT); see THIRD_PARTY_NOTICES.md.*
+*Adapted from ECC `common/security` (MIT); see .agents/THIRD_PARTY_NOTICES.md.*

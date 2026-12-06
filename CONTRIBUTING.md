@@ -18,6 +18,7 @@ All participants are expected to follow the project's
 - [Validation](#validation)
 - [Commit Conventions](#commit-conventions)
 - [Pull Request Process](#pull-request-process)
+- [Releasing](#releasing)
 - [Licensing](#licensing)
 
 ## Scope of Contributions
@@ -112,7 +113,7 @@ Refer to [README.md](README.md) for a complete overview and to
 - **Secrets**: never include real keys, tokens, passwords, or credentials,
   including in examples. Use clearly marked placeholders.
 - **Attribution**: when adapting third-party material, preserve its license
-  terms and record the attribution in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+  terms and record the attribution in [.agents/THIRD_PARTY_NOTICES.md](.agents/THIRD_PARTY_NOTICES.md).
 
 ### Agents
 
@@ -151,6 +152,10 @@ extended agents omit the field.
   does, when to use it, and, where applicable, which related skill to use instead.
 - Keep `SKILL.md` focused. Place extended reference material in supporting
   files within the same directory and link to them.
+- List files that only Agent Kernel's own CI needs (data validators, upstream
+  source snapshots) in the skill's `.install-ignore`, one path per line relative
+  to the skill folder, so `scripts/install.mjs` does not copy them into
+  projects. Never list files the skill's instructions or runtime scripts use.
 
 ### Rules
 
@@ -178,11 +183,20 @@ The validator checks that:
 - Agent frontmatter is complete, `name` matches the filename, `tier` is valid,
   and all tools are recognized.
 - The agents marked `core: true` match the core table in `AGENTS.md`.
-- Every skill directory contains a `SKILL.md`.
+- Every skill directory contains a `SKILL.md` whose `name` matches the folder
+  and that has a `description`.
+- Every rule has a `description` and a `trigger` of `always_on`,
+  `model_decision`, or `glob`; `glob` rules also declare `globs` or `paths`.
 - Component counts in the `README.md` directory tree match the files on disk.
-- All relative Markdown links resolve.
+- All relative Markdown links resolve, and files installed into projects
+  (`AGENTS.md`, `CLAUDE.md`, `.agents/`) link only to other installed files;
+  link repository files such as `README.md` by their GitHub URL.
 - No Markdown file begins with a UTF-8 BOM.
 - Inline references to skills, agents, rules, workflows, and templates exist.
+- Slash commands in inline code, such as `` `/plan` ``, match a workflow or
+  skill. Agents and skills that only work with the ECC plugin declare
+  `requires: ecc-plugin` in their frontmatter, start with a note saying so, and
+  are exempt from this check; `requires` accepts no other value.
 
 If you add or remove a component, update the corresponding counts in the
 `README.md` directory tree and, where relevant, the "What is Included" section.
@@ -236,9 +250,27 @@ A pull request is ready to merge when CI passes and a maintainer has approved it
 - [ ] `node scripts/lint.mjs` passes
 - [ ] `manifest.json` is regenerated (`node scripts/manifest.mjs`) if anything in `.agents/` changed
 - [ ] README counts and listings are updated, if components were added or removed
+- [ ] User-visible changes are listed under `## [Unreleased]` in `CHANGELOG.md`
 - [ ] New or changed content is platform-neutral and contains no secrets
-- [ ] Third-party material is attributed in `THIRD_PARTY_NOTICES.md`
+- [ ] Third-party material is attributed in `.agents/THIRD_PARTY_NOTICES.md`
 - [ ] Commit messages follow Conventional Commits
+
+## Releasing
+
+Maintainers release from `main`:
+
+1. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`,
+   add a new empty `## [Unreleased]` above it, and update the link definitions
+   at the bottom (`[Unreleased]` compares from `vX.Y.Z`, and `[X.Y.Z]` points to
+   its release).
+2. Commit, then tag and push: `git tag -a vX.Y.Z -m "Agent Kernel X.Y.Z"` and
+   `git push origin vX.Y.Z`.
+
+The `release` workflow (`.github/workflows/release.yml`) then runs the
+validation checks, builds `agent-kernel-vX.Y.Z.zip` from the installer's output
+along with a `.sha256` checksum, and publishes a GitHub release whose notes are
+that version's changelog section. It fails if the changelog has no section for
+the tag. Re-running it for an existing release replaces the uploaded files.
 
 ## Licensing
 

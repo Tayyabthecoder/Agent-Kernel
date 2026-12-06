@@ -1,11 +1,14 @@
 ---
 name: configure-ecc
+requires: ecc-plugin
 description: "Run the conversational ECC setup wizard inside the current harness: inventory the install, collect scope (user/project/local) and hook mode (off/minimal/standard/strict) in Claude Code, use Codex's native plugin lifecycle, or install the project surface under ./.kimi-code, then preview, apply, and verify. Use when installing, updating, reconfiguring, or repairing an ECC installation, changing hook profiles, or moving ECC between install scopes."
 metadata:
   origin: ECC
 ---
 
 # Configure ECC
+
+> **Requires the [ECC](https://github.com/affaan-m/ECC) plugin.** This uses ECC commands, hooks, or scripts that Agent Kernel does not include. Without ECC, treat it as reference material.
 
 Run a conversational wizard inside the current harness. Inventory first, collect
 only supported choices, preview, confirm once, apply non-interactively, verify,

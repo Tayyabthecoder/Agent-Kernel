@@ -38,7 +38,20 @@ Kernel addresses this by giving every assistant in your project the same:
 
 ## Quick Start
 
-Copy three items from this repository into your project root:
+Run the installer from a clone of this repository (Node.js 18 or later). It
+copies the framework into your project and merges into an existing `AGENTS.md`
+or `CLAUDE.md` instead of overwriting them:
+
+```bash
+git clone --depth 1 https://github.com/Tayyabthecoder/Agent-Kernel.git /tmp/agent-kernel
+node /tmp/agent-kernel/scripts/install.mjs /path/to/your-project
+```
+
+Re-run the same command to update; files you edited are kept. Without Node.js,
+extract `agent-kernel-<version>.zip` from a
+[GitHub release](https://github.com/Tayyabthecoder/Agent-Kernel/releases) into
+your project root (releases after 1.0.0), or copy three items from this
+repository into your project root:
 
 ```text
 your-project/
@@ -52,9 +65,9 @@ git clone --depth 1 https://github.com/Tayyabthecoder/Agent-Kernel.git /tmp/agen
 cp -R /tmp/agent-kernel/.agents /tmp/agent-kernel/AGENTS.md /tmp/agent-kernel/CLAUDE.md /path/to/your-project/
 ```
 
-Your assistant discovers the framework automatically on its next session. If
-your project already has an `AGENTS.md` or `CLAUDE.md`, merge rather than
-overwrite them.
+Your assistant discovers the framework automatically on its next session. When
+copying by hand into a project that already has an `AGENTS.md` or `CLAUDE.md`,
+merge rather than overwrite them.
 
 See the **[Setup Guide](SETUP_GUIDE.md)** for Windows instructions, merging
 existing files, platform configuration, verification, and usage examples.
@@ -64,10 +77,10 @@ existing files, platform configuration, verification, and usage examples.
 | Component | Count | Description |
 |---|---:|---|
 | [Agents](.agents/agents/) | 77 | 10 core framework agents and 67 extended specialist agents |
-| [Rules](.agents/rules/) | 126 | 15 core workflow and domain standards and 111 language and stack rules |
+| [Rules](.agents/rules/) | 127 | 16 core workflow and domain standards and 111 language and stack rules |
 | [Skills](.agents/skills/) | 129 | On-demand engineering, review, process, and design skills |
 | [Workflows](.agents/workflows/) | 15 | Step-by-step engineering playbooks |
-| [Templates](.agents/templates/) | 9 | Planning, requirements, and architecture document templates |
+| [Templates](.agents/templates/) | 11 | Planning, requirements, and architecture document templates in 9 categories |
 
 ### Agents
 
@@ -95,7 +108,9 @@ language-, stack-, and domain-specific expertise. See the
 - **Always-on rules** applied to every task:
   [change safety](.agents/rules/change-safety.md),
   [core workflow](.agents/rules/core-workflow.md), and
-  [security](.agents/rules/security.md).
+  [security baseline](.agents/rules/security-baseline.md). The full
+  [security standard](.agents/rules/security.md) loads when a task touches
+  security-sensitive code.
 - **Domain standards** for architecture, backend, frontend, databases, API
   design, testing, performance, accessibility, and Git workflow.
 - **Language and stack rules** for TypeScript, React, Python, Go, Rust, Java,
@@ -111,7 +126,14 @@ language-, stack-, and domain-specific expertise. See the
 - **Process and utility skills** such as `council`, `context-budget`,
   `intent-driven-development`, and `e2e-testing`.
 - **UI/UX Pro Max**, a third-party design intelligence skill with searchable
-  styles, palettes, font pairings, and UX guidelines (requires Python 3).
+  styles, palettes, font pairings, and UX guidelines (requires Python 3). It is
+  the largest skill (about 2 MB installed); projects without a user interface
+  can skip it with the installer's `--exclude=ui-ux-pro-max`.
+- **ECC plugin components**: a few skills and the `harness-optimizer` agent
+  rely on commands, hooks, or scripts from the
+  [ECC](https://github.com/affaan-m/ECC) plugin. They declare
+  `requires: ecc-plugin` in their frontmatter and serve as reference material
+  without it.
 
 ### Workflows
 
@@ -158,27 +180,33 @@ map to your platform once using [model-tiers.md](.agents/model-tiers.md) and
 Agent-Kernel/
 ├── .agents/
 │   ├── agents/       # 77 Agent role definitions (core and extended)
-│   ├── rules/        # 126 Engineering rules (core standards and language rules)
+│   ├── rules/        # 127 Engineering rules (core standards and language rules)
 │   ├── skills/       # 129 Engineering and task skills
-│   ├── templates/    # 9 Planning and architecture templates
+│   ├── templates/    # 9 Template categories (11 planning and architecture templates)
 │   ├── workflows/    # 15 Engineering playbooks
+│   ├── scripts/claude-code-sync.mjs  # Optional: registers agents and skills with Claude Code
+│   ├── LICENSE              # Agent Kernel's MIT License, installed with the framework
+│   ├── THIRD_PARTY_NOTICES.md  # Third-party attributions and license texts
 │   ├── model-tiers.md       # Maps fast/reasoning tiers to platform models
 │   └── tool-names.md        # Maps neutral tool names to platform tools
-├── .github/workflows/lint.yml  # Continuous integration checks
+├── .github/workflows/
+│   ├── lint.yml             # Continuous integration checks
+│   └── release.yml          # Builds the release zip when a version tag is pushed
 ├── scripts/
+│   ├── install.mjs          # Installs or updates Agent Kernel in a project
 │   ├── lint.mjs             # Repository consistency checks
 │   ├── manifest.mjs         # Generates manifest.json
 │   └── frontmatter.mjs      # Shared frontmatter parser and tool/tier vocabularies
 ├── AGENTS.md                # Entry point for AI assistants
+├── CHANGELOG.md             # Notable changes in each release
 ├── CLAUDE.md                # Entry point for Claude Code
 ├── CODE_OF_CONDUCT.md       # Community standards
 ├── CONTRIBUTING.md          # Contribution guidelines
-├── LICENSE                  # MIT License
+├── LICENSE                  # MIT License (also shipped as .agents/LICENSE)
 ├── manifest.json            # Generated index of every agent, rule, skill, workflow and template
 ├── PROMPT_GUIDE.md          # Ready-to-use prompts
 ├── README.md                # Project overview
 ├── SETUP_GUIDE.md           # Installation and usage guide
-└── THIRD_PARTY_NOTICES.md   # Third-party attributions
 ```
 
 ## Platform Compatibility
@@ -186,7 +214,8 @@ Agent-Kernel/
 Agent Kernel is platform-neutral. It works with any AI coding assistant that
 reads project instruction files, including Claude Code, OpenAI Codex, Cursor,
 Gemini CLI, and GitHub Copilot. Claude Code is supported out of the box through
-`CLAUDE.md`; other assistants discover the framework through `AGENTS.md`. See
+`CLAUDE.md` (run [`claude-code-sync.mjs`](SETUP_GUIDE.md#claude-code-agents-and-skills)
+to also register the agents and skills); other assistants discover the framework through `AGENTS.md`. See
 [Platform Configuration](SETUP_GUIDE.md#platform-configuration) for details.
 
 ## Design Principles
@@ -194,9 +223,12 @@ Gemini CLI, and GitHub Copilot. Claude Code is supported out of the box through
 - **Portable**: plain Markdown and self-contained scripts, usable in any
   AI-assisted development environment.
 - **No adapters**: no platform-specific sync directories such as `.claude/`,
-  `.gemini/`, `.codex/`, or `.cursor/`.
+  `.gemini/`, `.codex/`, or `.cursor/` are shipped. For Claude Code, an
+  optional script generates `.claude/agents/` and `.claude/skills/` from
+  `.agents/`; see [Claude Code Agents and Skills](SETUP_GUIDE.md#claude-code-agents-and-skills).
 - **No runtime overhead**: no lifecycle hooks, test gates, or background
-  runners required.
+  runners required. The language `*-hooks.md` rules only suggest optional
+  formatter and linter hooks you can configure in your own assistant.
 - **Least privilege**: agents receive only the tools their role requires.
 - **Safe by default**: always-on rules protect user work and enforce secure,
   verified changes.
@@ -206,6 +238,7 @@ Gemini CLI, and GitHub Copilot. Claude Code is supported out of the box through
 | Document | Description |
 |---|---|
 | [Setup Guide](SETUP_GUIDE.md) | Installation, configuration, and usage |
+| [Changelog](CHANGELOG.md) | Notable changes and upgrade notes for each release |
 | [Prompt Guide](PROMPT_GUIDE.md) | Ready-to-use prompts for every stage of development |
 | [AGENTS.md](AGENTS.md) | Framework entry point and core agent roster |
 | [Agents Guide](.agents/agents/README.md) | Agent architecture, permissions, and core vs. extended agents |
@@ -223,4 +256,5 @@ pass `node scripts/lint.mjs`, which also runs in CI.
 
 Agent Kernel is released under the [MIT License](LICENSE). It includes material
 adapted from third-party projects; see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attributions.
+[.agents/THIRD_PARTY_NOTICES.md](.agents/THIRD_PARTY_NOTICES.md) for attributions.
+Both notices live inside `.agents/` so they are installed with the framework.

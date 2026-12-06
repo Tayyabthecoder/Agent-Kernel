@@ -10,7 +10,7 @@ source: ecc-universal@2.2.3
 ---
 # Go Hooks
 
-> This file extends the host hook configuration (`.agents/hooks.json`, or `.claude/settings.json` under Claude Code) with Go specific content.
+> This file extends the host hook configuration (for example `.claude/settings.json` under Claude Code) with Go specific content.
 
 ## PostToolUse Hooks
 

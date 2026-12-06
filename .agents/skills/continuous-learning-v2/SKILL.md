@@ -1,5 +1,6 @@
 ---
 name: continuous-learning-v2
+requires: ecc-plugin
 description: Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents. v2.1 adds project-scoped instincts to prevent cross-project contamination. Use when capturing lessons from a session, managing instincts, or promoting them into skills, commands, or agents.
 metadata:
   version: 2.1.0
@@ -7,6 +8,8 @@ metadata:
 ---
 
 # Continuous Learning v2.1 - Instinct
+
+> **Requires the [ECC](https://github.com/affaan-m/ECC) plugin.** This uses ECC commands, hooks, or scripts that Agent Kernel does not include. Without ECC, treat it as reference material.
 -Based Architecture
 
 An advanced learning system that turns your Claude Code sessions into reusable knowledge through atomic "instincts" - small learned behaviors with confidence scoring.

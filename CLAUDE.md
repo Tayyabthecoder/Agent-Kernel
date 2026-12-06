@@ -4,4 +4,4 @@
 
 @.agents/rules/change-safety.md
 @.agents/rules/core-workflow.md
-@.agents/rules/security.md
+@.agents/rules/security-baseline.md

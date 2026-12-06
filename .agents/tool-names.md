@@ -26,6 +26,10 @@ the same way [`model-tiers.md`](model-tiers.md) maps `tier:` to models.
 | `send_message` | Report back to the Primary Agent | Final response of the subagent | Final response | _(fill in)_ |
 | `manage_task` | Track work items | Task / todo tools | — | _(fill in)_ |
 
+> For Claude Code, `node .agents/scripts/claude-code-sync.mjs` applies the Claude Code column
+> automatically. Because the core vocabulary has no separate search tools, it maps `read_file`
+> to `Read`, `Grep`, and `Glob` (all read-only).
+
 > Tool names change between platform releases. Check your platform's current tool list
 > when filling in or verifying a column.
 

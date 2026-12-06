@@ -4,9 +4,9 @@
     "agents": 77,
     "coreAgents": 10,
     "extendedAgents": 67,
-    "rules": 126,
+    "rules": 127,
     "rulesByKind": {
-      "domain": 12,
+      "domain": 13,
       "safeguard": 3,
       "stack": 111
     },
@@ -15,7 +15,7 @@
     "workflows": 15,
     "templates": 11,
     "templateCategories": 9,
-    "total": 358
+    "total": 359
   },
   "tiers": [
     "fast",
@@ -2818,11 +2818,20 @@
     {
       "name": "security",
       "description": "Apply secure coding practices when implementing, modifying, reviewing, or testing authentication, authorization, input validation, data access, APIs, sessions, file uploads, secrets, external integrations, and security-sensitive application features.",
-      "kind": "safeguard",
+      "kind": "domain",
       "stack": null,
       "globs": [],
       "source": null,
       "path": ".agents/rules/security.md"
+    },
+    {
+      "name": "security-baseline",
+      "description": "Baseline secure-coding rules for every task. Load the full security.md standard when work touches authentication, authorization, sessions, APIs, data access, file handling, cryptography, or external integrations.",
+      "kind": "safeguard",
+      "stack": null,
+      "globs": [],
+      "source": null,
+      "path": ".agents/rules/security-baseline.md"
     },
     {
       "name": "swift-coding-style",
@@ -3353,7 +3362,7 @@
     },
     {
       "name": "code-tour",
-      "description": "Create CodeTour `.tour` files — persona-targeted, step-by-step walkthroughs with real file and line anchors. Use for onboarding tours, architecture walkthroughs, PR tours, RCA tours, and structured \"explain how this works\" requests. Use when the user asks for a code tour, onboarding walkthrough, PR tour, or an explanation of how a subsystem works.",
+      "description": "Create CodeTour `.tour` files — persona-targeted, step-by-step walkthroughs with real file and line anchors. Use for onboarding tours, architecture walkthroughs, PR tours, RCA tours, and structured \"explain how this works\" requests. Use when the user asks for a code tour, onboarding walkthrough, PR tour, or an explanation of how a subsystem works. For a written onboarding guide instead of a .tour file, use codebase-onboarding.",
       "origin": "ECC",
       "hasScripts": false,
       "scriptLanguages": [],
@@ -3361,7 +3370,7 @@
     },
     {
       "name": "codebase-onboarding",
-      "description": "Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points, conventions, and a starter CLAUDE.md. Use when joining a new project or setting up Claude Code for the first time in a repo.",
+      "description": "Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points, conventions, and a starter CLAUDE.md. Use when joining a new project or setting up Claude Code for the first time in a repo. Produces a written onboarding guide; to gather context for one specific change, use project-context-analysis, and for a step-by-step walkthrough file, use code-tour.",
       "origin": "ECC",
       "hasScripts": false,
       "scriptLanguages": [],
@@ -3538,7 +3547,7 @@
     },
     {
       "name": "deployment-readiness",
-      "description": "Assesses application and release readiness before deployment by evaluating builds, tests, dependencies, configuration, security, database migrations, backups, compatibility, monitoring, health checks, and rollback plans. Use when preparing releases, reviewing production deployment prerequisites, performing go-live checks, or identifying release blockers and operational risks. Assessment only; to execute or troubleshoot the deployment itself, use deployment.",
+      "description": "Assesses application and release readiness before deployment by evaluating builds, tests, dependencies, configuration, security, database migrations, backups, compatibility, monitoring, health checks, and rollback plans. Use when preparing releases, reviewing production deployment prerequisites, performing go-live checks, or identifying release blockers and operational risks. Assessment only; to execute or troubleshoot the deployment itself, use deployment. For a broad audit of an app that is already shipped, use production-audit.",
       "origin": null,
       "hasScripts": false,
       "scriptLanguages": [],
@@ -3578,7 +3587,7 @@
     },
     {
       "name": "e2e-testing",
-      "description": "Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.",
+      "description": "Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI. Playwright implementation only; to decide which user journeys to cover, use end-to-end-testing, and for Windows desktop apps use windows-desktop-e2e.",
       "origin": "ECC",
       "hasScripts": false,
       "scriptLanguages": [],
@@ -3602,7 +3611,7 @@
     },
     {
       "name": "end-to-end-testing",
-      "description": "Plans, executes, and verifies end-to-end tests for complete application workflows across user interfaces, APIs, backend logic, authentication, authorization, databases, and external integrations. Use when validating critical user journeys, checking frontend-to-backend integration, testing browser workflows, preventing regressions, or verifying that a complete feature works from the user's perspective.",
+      "description": "Plans, executes, and verifies end-to-end tests for complete application workflows across user interfaces, APIs, backend logic, authentication, authorization, databases, and external integrations. Use when validating critical user journeys, checking frontend-to-backend integration, testing browser workflows, preventing regressions, or verifying that a complete feature works from the user's perspective. Covers what to test and how to verify journeys with any tool; for Playwright code patterns, page objects, and flaky-test fixes, use e2e-testing.",
       "origin": null,
       "hasScripts": false,
       "scriptLanguages": [],
@@ -3874,7 +3883,7 @@
     },
     {
       "name": "prd-writing",
-      "description": "Creates, structures, reviews, and updates Product Requirements Documents for new software products, existing applications, and major features. Use when product goals, target users, scope, user journeys, business value, product requirements, success metrics, and product acceptance criteria need to be documented.",
+      "description": "Creates, structures, reviews, and updates Product Requirements Documents for new software products, existing applications, and major features. Use when product goals, target users, scope, user journeys, business value, product requirements, success metrics, and product acceptance criteria need to be documented. Covers the product's what and why; for formal system requirements use srs-writing, and to elicit or clarify requirements first use requirements-analysis.",
       "origin": null,
       "hasScripts": false,
       "scriptLanguages": [],
@@ -3890,7 +3899,7 @@
     },
     {
       "name": "production-audit",
-      "description": "Local-evidence production readiness audit for shipped apps, pre-launch reviews, post-merge checks, and \"what breaks in prod?\" questions without sending repo data to an external audit service. Use when auditing production readiness before launch, after a merge, or when asked what breaks in prod.",
+      "description": "Local-evidence production readiness audit for shipped apps, pre-launch reviews, post-merge checks, and \"what breaks in prod?\" questions without sending repo data to an external audit service. Use when auditing production readiness before launch, after a merge, or when asked what breaks in prod. Audits an app that is shipped or about to launch as a whole; for a go or no-go check on one upcoming release, use deployment-readiness.",
       "origin": "community",
       "hasScripts": false,
       "scriptLanguages": [],
@@ -3906,7 +3915,7 @@
     },
     {
       "name": "project-context-analysis",
-      "description": "Analyzes an existing software project to understand its purpose, technology stack, structure, modules, dependencies, business logic, data flows, conventions, and constraints before making changes. Use when entering an unfamiliar codebase, preparing to implement a feature, locating existing functionality, investigating system behavior, assessing cross-module impacts, or building a context-aware implementation plan.",
+      "description": "Analyzes an existing software project to understand its purpose, technology stack, structure, modules, dependencies, business logic, data flows, conventions, and constraints before making changes. Use when entering an unfamiliar codebase, preparing to implement a feature, locating existing functionality, investigating system behavior, assessing cross-module impacts, or building a context-aware implementation plan. For a reusable onboarding guide for new team members, use codebase-onboarding.",
       "origin": null,
       "hasScripts": false,
       "scriptLanguages": [],
@@ -4088,7 +4097,7 @@
     },
     {
       "name": "srs-writing",
-      "description": "Creates, structures, reviews, and updates Software Requirements Specifications for software systems, applications, modules, and major features. Use when detailed functional requirements, non-functional requirements, system interfaces, external constraints, data requirements, system behavior, verifiable requirement statements, and requirements traceability need formal documentation.",
+      "description": "Creates, structures, reviews, and updates Software Requirements Specifications for software systems, applications, modules, and major features. Use when detailed functional requirements, non-functional requirements, system interfaces, external constraints, data requirements, system behavior, verifiable requirement statements, and requirements traceability need formal documentation. For product goals, users, and business value, use prd-writing.",
       "origin": null,
       "hasScripts": false,
       "scriptLanguages": [],
@@ -4120,7 +4129,7 @@
     },
     {
       "name": "tdd-workflow",
-      "description": "Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and E2E tests. Use when writing a new feature, fixing a bug, refactoring, or when told to write failing tests first.",
+      "description": "Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and E2E tests. Use when writing a new feature, fixing a bug, refactoring, or when told to write failing tests first. For test strategy, coverage planning, or diagnosing failing suites, use testing-qa.",
       "origin": "ECC",
       "hasScripts": false,
       "scriptLanguages": [],
@@ -4136,7 +4145,7 @@
     },
     {
       "name": "testing-qa",
-      "description": "Plans, implements, executes, and evaluates software tests, including unit, integration, end-to-end, regression, API, accessibility, and relevant security tests. Use when validating new features, investigating defects, testing bug fixes, improving test coverage, verifying refactors, diagnosing failing tests, or assessing software quality.",
+      "description": "Plans, implements, executes, and evaluates software tests, including unit, integration, end-to-end, regression, API, accessibility, and relevant security tests. Use when validating new features, investigating defects, testing bug fixes, improving test coverage, verifying refactors, diagnosing failing tests, or assessing software quality. For test-first development of a change, use tdd-workflow; for a final build, lint, and test pass before a pull request, use verification-loop.",
       "origin": null,
       "hasScripts": false,
       "scriptLanguages": [],
@@ -4160,7 +4169,7 @@
     },
     {
       "name": "ui-ux-design",
-      "description": "Designs and evaluates user experiences, information architecture, user flows, wireframes, page layouts, visual hierarchy, design systems, component patterns, responsive behavior, and interaction specifications. Use when planning a new application interface, designing a feature or user journey, creating a UI/UX specification, reviewing an existing interface, or planning a redesign.",
+      "description": "Designs and evaluates user experiences, information architecture, user flows, wireframes, page layouts, visual hierarchy, design systems, component patterns, responsive behavior, and interaction specifications. Use when planning a new application interface, designing a feature or user journey, creating a UI/UX specification, reviewing an existing interface, or planning a redesign. For data-backed choices of visual style, palette, font pairing, or chart type, use ui-ux-pro-max.",
       "origin": null,
       "hasScripts": false,
       "scriptLanguages": [],
@@ -4168,7 +4177,7 @@
     },
     {
       "name": "ui-ux-pro-max",
-      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 130 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks.",
+      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 130 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks. For user flows, information architecture, and UX specifications, use ui-ux-design.",
       "origin": "ui-ux-pro-max-skill@2.6.0 (ed766d3)",
       "hasScripts": true,
       "scriptLanguages": [
@@ -4194,7 +4203,7 @@
     },
     {
       "name": "verification-loop",
-      "description": "Run a six-phase verification of a Claude Code session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL verification report. Use when verifying work after completing a feature or refactor, before creating a PR, or when quality gates must pass.",
+      "description": "Run a six-phase verification of a Claude Code session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL verification report. Use when verifying work after completing a feature or refactor, before creating a PR, or when quality gates must pass. Runs the existing checks; to plan or write tests, use testing-qa or tdd-workflow.",
       "origin": "ECC",
       "hasScripts": false,
       "scriptLanguages": [],

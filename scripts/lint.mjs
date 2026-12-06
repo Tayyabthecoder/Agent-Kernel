@@ -2,7 +2,7 @@
 // Consistency checks for the .agents/ framework. No dependencies.
 // Usage: node scripts/lint.mjs
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
-import { join, dirname, resolve, relative } from "node:path";
+import { join, dirname, resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { frontmatter, KNOWN_TOOLS, TIERS } from "./frontmatter.mjs";
 
@@ -69,8 +69,32 @@ for (const p of walk(root)) {
     const abs = resolve(dirname(p), file);
     // Links into <project>/docs/ point at the consuming project's own docs, not this repo.
     if (!relative(root, abs).startsWith("..") && relative(root, abs).split(/[\\/]/)[0] === "docs") continue;
-    if (!existsSync(abs)) err(p, `broken link -> ${target}`);
+    if (!existsSync(abs)) { err(p, `broken link -> ${target}`); continue; }
+    // Shipped files (AGENTS.md, CLAUDE.md, .agents/) must link only to shipped files;
+    // README.md, LICENSE and other repository files are not installed into projects.
+    if (isShipped(p) && !isShipped(abs)) err(p, `links to ${relative(root, abs).replaceAll("\\", "/")}, which is not installed into projects; use a GitHub URL instead -> ${target}`);
   }
+}
+// 4b. License notices ship inside .agents/ (MIT requires them in every copy).
+const eol = (s) => s.replace(/\r\n/g, "\n");
+if (!existsSync(join(A, "THIRD_PARTY_NOTICES.md"))) err(join(A, "THIRD_PARTY_NOTICES.md"), "missing; third-party notices must ship inside .agents/");
+if (!existsSync(join(A, "LICENSE"))) err(join(A, "LICENSE"), "missing; copy the root LICENSE so it ships inside .agents/");
+else if (eol(readFileSync(join(A, "LICENSE"), "utf8")) !== eol(readFileSync(join(root, "LICENSE"), "utf8"))) err(join(A, "LICENSE"), "differs from the root LICENSE; keep the two identical");
+
+// 4c. CHANGELOG.md keeps an Unreleased section and a link for every version heading.
+const changelogPath = join(root, "CHANGELOG.md");
+if (!existsSync(changelogPath)) err(changelogPath, "missing");
+else {
+  const log = readFileSync(changelogPath, "utf8");
+  if (!/^## \[Unreleased\]\s*$/m.test(log)) err(changelogPath, "needs a `## [Unreleased]` section for upcoming changes");
+  for (const [, v] of log.matchAll(/^## \[([^\]]+)\]/gm)) {
+    if (!new RegExp(`^\\[${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\]: https?://`, "m").test(log)) err(changelogPath, `version heading [${v}] has no link definition at the bottom`);
+  }
+}
+
+function isShipped(p) {
+  const r = relative(root, p).replaceAll("\\", "/");
+  return r === "AGENTS.md" || r === "CLAUDE.md" || r === ".agents" || r.startsWith(".agents/");
 }
 
 // 5. Named references in inline code (`skills/x`, `agents/x.md`, `rules/x.md`, ...)
@@ -88,6 +112,60 @@ for (const p of walk(A)) {
     if (/[~<*]|\.claude|^https?:/.test(span)) continue;
     const m = span.match(/^(?:\.agents\/)?(skills|agents|rules|workflows|templates)\/([A-Za-z0-9_.\/-]+?)\/?$/);
     if (m && !KINDS[m[1]](m[2])) err(p, `reference to missing ${m[1]}: \`${span}\``);
+  }
+}
+
+// 6. Skill frontmatter: name matches the folder, description present
+for (const d of skillDirs) {
+  const p = join(A, "skills", d, "SKILL.md");
+  if (!existsSync(p)) continue; // reported by check 2
+  const fm = frontmatter(readFileSync(p, "utf8"));
+  if (!fm) { err(p, "missing frontmatter"); continue; }
+  if (fm.name !== d) err(p, `name "${fm.name ?? ""}" does not match folder "${d}"`);
+  if (typeof fm.description !== "string" || !fm.description) err(p, "missing description");
+}
+
+// 7. Rule frontmatter: known trigger, description, and globs for glob rules
+const TRIGGERS = new Set(["always_on", "model_decision", "glob"]);
+for (const f of readdirSync(join(A, "rules")).filter((f) => f.endsWith(".md") && f !== "README.md")) {
+  const p = join(A, "rules", f);
+  const fm = frontmatter(readFileSync(p, "utf8"));
+  if (!fm) { err(p, "missing frontmatter"); continue; }
+  if (!TRIGGERS.has(fm.trigger)) err(p, `trigger must be always_on|model_decision|glob, got "${fm.trigger ?? ""}"`);
+  if (typeof fm.description !== "string" || !fm.description) err(p, "missing description");
+  const hasGlobs = (typeof fm.globs === "string" && fm.globs) || (Array.isArray(fm.paths) && fm.paths.length > 0);
+  if (fm.trigger === "glob" && !hasGlobs) err(p, "glob rule needs `globs:` or `paths:`");
+}
+
+// 8. Slash commands in inline code (`/name`) resolve to a workflow or skill.
+// Host built-ins and URL paths are not commands.
+const HOST_COMMANDS = new Set(["compact", "context", "cost", "goal", "loop", "model", "reload-plugins", "schedule", "usage"]);
+const URL_PATHS = new Set(["account", "admin", "checkout", "health", "healthz", "live", "metrics", "ready", "reset-password", "startup", "tmp"]);
+const commands = new Set([
+  ...readdirSync(join(A, "workflows")).map((f) => f.replace(/\.md$/, "")),
+  ...skillDirs,
+]);
+// Components marked `requires: ecc-plugin` document ECC's own commands and are exempt.
+const REQUIRES = new Set(["ecc-plugin"]);
+const eccOnly = new Set();
+const componentFiles = [
+  ...agentFiles.map((f) => join(A, "agents", f)),
+  ...skillDirs.map((d) => join(A, "skills", d, "SKILL.md")).filter((p) => existsSync(p)),
+];
+for (const p of componentFiles) {
+  const fm = frontmatter(readFileSync(p, "utf8")) ?? {};
+  if (fm.requires === undefined) continue;
+  if (!REQUIRES.has(fm.requires)) err(p, `requires must be one of ${[...REQUIRES].join(", ")}, got "${fm.requires}"`);
+  else eccOnly.add(p.endsWith("SKILL.md") ? dirname(p) + sep : p);
+}
+const isEccOnly = (p) => [...eccOnly].some((x) => p === x || p.startsWith(x));
+for (const p of walk(A)) {
+  if (isEccOnly(p)) continue;
+  const text = readFileSync(p, "utf8").replace(/```[\s\S]*?```/g, "");
+  for (const [, span] of text.matchAll(/`([^`\n]+)`/g)) {
+    const m = span.match(/^\/([a-z][a-z0-9-]*)(?::[a-z0-9-]+)?(?:\s.*)?$/);
+    if (!m || commands.has(m[1]) || HOST_COMMANDS.has(m[1]) || URL_PATHS.has(m[1])) continue;
+    err(p, `unknown command \`${span.split(/\s/)[0]}\` (no matching workflow or skill; mark ECC-only components \`requires: ecc-plugin\`)`);
   }
 }
 

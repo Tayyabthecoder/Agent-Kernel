@@ -9,7 +9,7 @@ source: ecc-universal@2.2.3
 ---
 # React Native / Expo Hooks
 
-> This file extends the host hook configuration (`.agents/hooks.json`, or `.claude/settings.json` under Claude Code) with React Native / Expo-specific automation guidance.
+> This file extends the host hook configuration (for example `.claude/settings.json` under Claude Code) with React Native / Expo-specific automation guidance.
 
 These are recommended PostToolUse automations to keep RN/Expo code healthy. Wire them in your hook runtime (or run manually); adapt commands to your package manager.
 

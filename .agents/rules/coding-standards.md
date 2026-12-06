@@ -118,4 +118,4 @@ These thresholds are review signals, not hard limits (see Section 3): crossing o
 | In-place mutation of shared data | Return new values; mutate only where the language or performance profile requires it |
 | Folders organized only by file type | Organization by feature or domain when the project structure allows |
 
-*Adapted from ECC `common/coding-style` (MIT); see THIRD_PARTY_NOTICES.md.*
+*Adapted from ECC `common/coding-style` (MIT); see .agents/THIRD_PARTY_NOTICES.md.*

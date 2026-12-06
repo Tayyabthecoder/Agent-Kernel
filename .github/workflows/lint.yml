@@ -13,6 +13,13 @@ jobs:
       - run: node scripts/lint.mjs
       - name: Check manifest.json is up to date
         run: node scripts/manifest.mjs --check
+      - name: Check every agent maps to Claude Code
+        run: node .agents/scripts/claude-code-sync.mjs --dry-run
+      - name: Smoke-test the installer
+        run: |
+          mkdir -p "$RUNNER_TEMP/project"
+          node scripts/install.mjs "$RUNNER_TEMP/project" --claude-code
+          node scripts/install.mjs "$RUNNER_TEMP/project" | grep -q "0 added, 0 updated, 0 removed"
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
