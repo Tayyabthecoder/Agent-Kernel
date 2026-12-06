@@ -301,7 +301,7 @@ How the team will verify adherence to this architectural decision in code review
 - **Detection Signals**: Explicit phrasing ("let's go with X", "record this as an ADR") or an implicit conclusion after comparing alternatives. For implicit signals, suggest an ADR; never create one without the user's confirmation.
 - **Writing Quality**: Be specific ("Use Prisma ORM", not "use an ORM"), record the why and the rejected alternatives, state consequences honestly, keep Context under about 10 lines, write in the present tense, and mark backfilled ADRs with the original decision date.
 
-*ADR practice adapted from ECC `architecture-decision-records` (MIT); see THIRD_PARTY_NOTICES.md.*
+*ADR practice adapted from ECC `architecture-decision-records` (MIT); see .agents/THIRD_PARTY_NOTICES.md.*
 
 ## 6. Architecture Diagramming Guidelines
 

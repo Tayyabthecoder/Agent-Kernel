@@ -176,4 +176,4 @@ When designing and executing tests:
 - **Behavior-Describing Names**: Name tests after the behavior under test (e.g., `returns empty array when no markets match query`, `throws when API key is missing`).
 - **Default Coverage Target**: Follow the project's configured threshold. When the user asks for a default, use 80% line coverage across unit and integration tests, with end-to-end tests for critical user flows, still read as a diagnostic (Section 15), not a goal in itself.
 
-*Adapted from ECC `common/testing` (MIT); see THIRD_PARTY_NOTICES.md.*
+*Adapted from ECC `common/testing` (MIT); see .agents/THIRD_PARTY_NOTICES.md.*

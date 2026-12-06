@@ -44,7 +44,7 @@ If any scenario fails, treat it as a regression: identify the change that caused
 
 ## Phase 4 — DRIFT AND STRUCTURE
 
-- ECC: list stamps that differ from `THIRD_PARTY_NOTICES.md` and rules whose bodies differ from upstream; say whether the difference looks deliberate (adaptation) or accidental.
+- ECC: list stamps that differ from `.agents/THIRD_PARTY_NOTICES.md` and rules whose bodies differ from upstream; say whether the difference looks deliberate (adaptation) or accidental.
 - Skills: report the audit's top items (descriptions without "Use when", very large skills). These are structure findings, not proof that advice is wrong.
 
 ## Phase 5 — PROPOSALS

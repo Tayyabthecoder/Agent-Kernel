@@ -1,7 +1,7 @@
 ---
 name: ui-ux-pro-max
 description: "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 130 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks. For user flows, information architecture, and UX specifications, use ui-ux-design."
-license: MIT (Copyright (c) 2024 Next Level Builder). See THIRD_PARTY_NOTICES.md
+license: MIT (Copyright (c) 2024 Next Level Builder). See .agents/THIRD_PARTY_NOTICES.md
 metadata:
   origin: ui-ux-pro-max-skill@2.6.0 (ed766d3)
 ---

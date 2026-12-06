@@ -153,4 +153,4 @@ When a vulnerability or exposed secret is discovered during any task:
 4. **Rotate Exposed Secrets**: Recommend revoking and rotating any credential that may have been exposed (Section 10); removing it from code is not enough.
 5. **Search for Siblings**: Search the codebase for the same pattern elsewhere and fix or report every instance.
 
-*Adapted from ECC `common/security` (MIT); see THIRD_PARTY_NOTICES.md.*
+*Adapted from ECC `common/security` (MIT); see .agents/THIRD_PARTY_NOTICES.md.*

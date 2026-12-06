@@ -57,4 +57,4 @@ When a vulnerability or exposed secret is discovered during any task:
 5. **Search for siblings**: search the codebase for the same pattern elsewhere
    and fix or report every instance.
 
-*Condensed from [`security.md`](security.md), adapted from ECC `common/security` (MIT); see THIRD_PARTY_NOTICES.md.*
+*Condensed from [`security.md`](security.md), adapted from ECC `common/security` (MIT); see .agents/THIRD_PARTY_NOTICES.md.*

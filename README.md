@@ -182,6 +182,8 @@ Agent-Kernel/
 │   ├── templates/    # 9 Template categories (11 planning and architecture templates)
 │   ├── workflows/    # 15 Engineering playbooks
 │   ├── scripts/claude-code-sync.mjs  # Optional: registers agents and skills with Claude Code
+│   ├── LICENSE              # Agent Kernel's MIT License, installed with the framework
+│   ├── THIRD_PARTY_NOTICES.md  # Third-party attributions and license texts
 │   ├── model-tiers.md       # Maps fast/reasoning tiers to platform models
 │   └── tool-names.md        # Maps neutral tool names to platform tools
 ├── .github/workflows/lint.yml  # Continuous integration checks
@@ -194,12 +196,11 @@ Agent-Kernel/
 ├── CLAUDE.md                # Entry point for Claude Code
 ├── CODE_OF_CONDUCT.md       # Community standards
 ├── CONTRIBUTING.md          # Contribution guidelines
-├── LICENSE                  # MIT License
+├── LICENSE                  # MIT License (also shipped as .agents/LICENSE)
 ├── manifest.json            # Generated index of every agent, rule, skill, workflow and template
 ├── PROMPT_GUIDE.md          # Ready-to-use prompts
 ├── README.md                # Project overview
 ├── SETUP_GUIDE.md           # Installation and usage guide
-└── THIRD_PARTY_NOTICES.md   # Third-party attributions
 ```
 
 ## Platform Compatibility
@@ -248,4 +249,5 @@ pass `node scripts/lint.mjs`, which also runs in CI.
 
 Agent Kernel is released under the [MIT License](LICENSE). It includes material
 adapted from third-party projects; see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attributions.
+[.agents/THIRD_PARTY_NOTICES.md](.agents/THIRD_PARTY_NOTICES.md) for attributions.
+Both notices live inside `.agents/` so they are installed with the framework.

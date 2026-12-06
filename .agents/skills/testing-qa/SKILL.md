@@ -375,4 +375,4 @@ Build: PASS/FAIL | Types: PASS/FAIL (n) | Lint: PASS/FAIL (n) | Tests: x/y, z% |
 Overall: READY / NOT READY
 ```
 
-*Evidence report and verification loop adapted from ECC `tdd-workflow` and `verification-loop` (MIT); see THIRD_PARTY_NOTICES.md.*
+*Evidence report and verification loop adapted from ECC `tdd-workflow` and `verification-loop` (MIT); see .agents/THIRD_PARTY_NOTICES.md.*

@@ -307,7 +307,9 @@ Draft an ADR for moving to PostgreSQL using the ADR template in .agents/template
 
 - **Remove what you do not need.** Unused language rules, skills, or extended
   agents can be deleted. Keep `AGENTS.md`, `CLAUDE.md`, the three always-on
-  rules, and any files they reference.
+  rules, and any files they reference, as well as `.agents/LICENSE` and
+  `.agents/THIRD_PARTY_NOTICES.md`: the MIT licenses of Agent Kernel and the
+  material it adapts require these notices in every copy.
 - **Add project-specific guidance** to your `AGENTS.md` or to new files in
   `.agents/rules/`. Keep reusable framework content separate from
   project-specific documentation (for example, in `docs/`).

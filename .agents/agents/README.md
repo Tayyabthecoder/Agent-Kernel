@@ -45,7 +45,7 @@ As codified in Section 12 of [`.agents/rules/core-workflow.md`](../rules/core-wo
 This folder holds two sets of agents:
 
 - **Core (10):** the agents in the table above. They follow the broker protocol, use the core tool names, and are the **default choice**.
-- **Extended (67):** agents adapted from the upstream ECC project (see [`THIRD_PARTY_NOTICES.md`](https://github.com/Tayyabthecoder/Agent-Kernel/blob/main/THIRD_PARTY_NOTICES.md)). They are specialists for specific languages, stacks, or domains. Use one only when no core agent covers the task, or when you need its language- or stack-specific depth.
+- **Extended (67):** agents adapted from the upstream ECC project (see [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)). They are specialists for specific languages, stacks, or domains. Use one only when no core agent covers the task, or when you need its language- or stack-specific depth.
 
 ### Overlapping Roles
 

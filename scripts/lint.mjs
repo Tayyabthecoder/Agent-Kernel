@@ -75,6 +75,12 @@ for (const p of walk(root)) {
     if (isShipped(p) && !isShipped(abs)) err(p, `links to ${relative(root, abs).replaceAll("\\", "/")}, which is not installed into projects; use a GitHub URL instead -> ${target}`);
   }
 }
+// 4b. License notices ship inside .agents/ (MIT requires them in every copy).
+const eol = (s) => s.replace(/\r\n/g, "\n");
+if (!existsSync(join(A, "THIRD_PARTY_NOTICES.md"))) err(join(A, "THIRD_PARTY_NOTICES.md"), "missing; third-party notices must ship inside .agents/");
+if (!existsSync(join(A, "LICENSE"))) err(join(A, "LICENSE"), "missing; copy the root LICENSE so it ships inside .agents/");
+else if (eol(readFileSync(join(A, "LICENSE"), "utf8")) !== eol(readFileSync(join(root, "LICENSE"), "utf8"))) err(join(A, "LICENSE"), "differs from the root LICENSE; keep the two identical");
+
 function isShipped(p) {
   const r = relative(root, p).replaceAll("\\", "/");
   return r === "AGENTS.md" || r === "CLAUDE.md" || r === ".agents" || r.startsWith(".agents/");

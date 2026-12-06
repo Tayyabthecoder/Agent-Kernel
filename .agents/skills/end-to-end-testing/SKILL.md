@@ -185,7 +185,7 @@ Eliminate sources of non-deterministic test behavior:
 - **Evidence on Failure**: Configure `trace: 'on-first-retry'`, `screenshot: 'only-on-failure'`, and `video: 'retain-on-failure'`, and keep HTML/JUnit reports as CI artifacts.
 - **CI Settings**: `forbidOnly` in CI, a dev server through `webServer` with `reuseExistingServer` off in CI, and at most a small CI-only retry count whose retried tests are still reported as flaky.
 
-*Flakiness detection, quarantine, and Playwright conventions adapted from ECC `e2e-testing` (MIT); see THIRD_PARTY_NOTICES.md.*
+*Flakiness detection, quarantine, and Playwright conventions adapted from ECC `e2e-testing` (MIT); see .agents/THIRD_PARTY_NOTICES.md.*
 
 ## 16. Regression Testing Strategy & Blast Radius Analysis
 

@@ -112,7 +112,7 @@ Refer to [README.md](README.md) for a complete overview and to
 - **Secrets**: never include real keys, tokens, passwords, or credentials,
   including in examples. Use clearly marked placeholders.
 - **Attribution**: when adapting third-party material, preserve its license
-  terms and record the attribution in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+  terms and record the attribution in [.agents/THIRD_PARTY_NOTICES.md](.agents/THIRD_PARTY_NOTICES.md).
 
 ### Agents
 
@@ -250,7 +250,7 @@ A pull request is ready to merge when CI passes and a maintainer has approved it
 - [ ] `manifest.json` is regenerated (`node scripts/manifest.mjs`) if anything in `.agents/` changed
 - [ ] README counts and listings are updated, if components were added or removed
 - [ ] New or changed content is platform-neutral and contains no secrets
-- [ ] Third-party material is attributed in `THIRD_PARTY_NOTICES.md`
+- [ ] Third-party material is attributed in `.agents/THIRD_PARTY_NOTICES.md`
 - [ ] Commit messages follow Conventional Commits
 
 ## Licensing
