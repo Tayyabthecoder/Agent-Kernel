@@ -6,6 +6,8 @@ All notable changes to Agent Kernel are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Added
 
 - **Installer** (`scripts/install.mjs`): installs Agent Kernel into a project
@@ -75,5 +77,6 @@ First tagged release.
 - Entry points: `AGENTS.md` and `CLAUDE.md`.
 - `manifest.json`: a generated index of every component, checked in CI.
 
-[Unreleased]: https://github.com/Tayyabthecoder/Agent-Kernel/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Tayyabthecoder/Agent-Kernel/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Tayyabthecoder/Agent-Kernel/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Tayyabthecoder/Agent-Kernel/releases/tag/v1.0.0
