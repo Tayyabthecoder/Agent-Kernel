@@ -6,6 +6,23 @@ All notable changes to Agent Kernel are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+### Removed
+
+- Removed off-topic non-software-engineering agents (`chief-of-staff` and
+  `marketing-agent`), bringing extended agents from 67 to 65 (75 agents total).
+
+### Changed
+
+- Clarified in `README.md`, `AGENTS.md`, and `.agents/agents/README.md` that
+  Markdown tool declarations are instructions to the assistant (enforced only
+  where the host platform maps tool allowlists) and that 27 extended specialists
+  also declare write tools.
+- Clarified upstream **ECC** attribution (`Everything Claude Code` /
+  `ecc-universal`) and distinguished optional helper scripts and `*-hooks.md`
+  suggestions from required runtime overhead.
+
 ## [1.1.1] - 2026-12-06
 
 ### Fixed
@@ -86,7 +103,8 @@ First tagged release.
 - Entry points: `AGENTS.md` and `CLAUDE.md`.
 - `manifest.json`: a generated index of every component, checked in CI.
 
-[Unreleased]: https://github.com/Tayyabthecoder/Agent-Kernel/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/Tayyabthecoder/Agent-Kernel/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Tayyabthecoder/Agent-Kernel/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/Tayyabthecoder/Agent-Kernel/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Tayyabthecoder/Agent-Kernel/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Tayyabthecoder/Agent-Kernel/releases/tag/v1.0.0

@@ -76,7 +76,7 @@ existing files, platform configuration, verification, and usage examples.
 
 | Component | Count | Description |
 |---|---:|---|
-| [Agents](.agents/agents/) | 77 | 10 core framework agents and 67 extended specialist agents |
+| [Agents](.agents/agents/) | 75 | 10 core framework agents and 65 extended specialist agents |
 | [Rules](.agents/rules/) | 127 | 16 core workflow and domain standards and 111 language and stack rules |
 | [Skills](.agents/skills/) | 129 | On-demand engineering, review, process, and design skills |
 | [Workflows](.agents/workflows/) | 15 | Step-by-step engineering playbooks |
@@ -99,8 +99,12 @@ The **10 core agents** form the primary architecture and are the default choice:
 | `release-manager` | Issues go/no-go decisions on release readiness |
 | `agent-evaluator` | Scores the quality of agent output |
 
-The **67 extended agents**, adapted from the upstream ECC project, provide
-language-, stack-, and domain-specific expertise. See the
+The **65 extended agents**, adapted from the upstream
+[ECC (Everything Claude Code)](https://github.com/affaan-m/ECC) project
+(`ecc-universal`, MIT; see [third-party notices](.agents/THIRD_PARTY_NOTICES.md)),
+provide language-, stack-, and domain-specific expertise. Twenty-seven of those
+extended specialists (such as `*-build-resolver`, `tdd-guide`, `refactor-cleaner`,
+and `doc-updater`) also declare write tools. See the
 [agents guide](.agents/agents/README.md) for when to use them.
 
 ### Rules
@@ -168,10 +172,14 @@ to each other directly.
    (read-only)        (read/write)    (read-only)     (read-only)
 ```
 
-This design enforces **least privilege**: only `code-implementer` among the core
-agents can modify files, while planning, review, and audit agents are strictly
-read-only. Agents declare platform-neutral model tiers and tool names, which you
-map to your platform once using [model-tiers.md](.agents/model-tiers.md) and
+This design models **least privilege**: only `code-implementer` among the core
+agents declares file-write tools, while core planning, review, and audit agents
+are read-only. In plain Markdown, tool lists and policies are **instructions to
+the assistant** rather than OS-enforced locks; real enforcement depends on your
+platform's tool allowlists (for example, [`claude-code-sync.mjs`](.agents/scripts/claude-code-sync.mjs)
+maps them to Claude Code subagent tool restrictions). Agents declare
+platform-neutral model tiers and tool names, which you map to your platform once
+using [model-tiers.md](.agents/model-tiers.md) and
 [tool-names.md](.agents/tool-names.md).
 
 ## Repository Structure
@@ -179,7 +187,7 @@ map to your platform once using [model-tiers.md](.agents/model-tiers.md) and
 ```text
 Agent-Kernel/
 ├── .agents/
-│   ├── agents/       # 77 Agent role definitions (core and extended)
+│   ├── agents/       # 75 Agent role definitions (core and extended)
 │   ├── rules/        # 127 Engineering rules (core standards and language rules)
 │   ├── skills/       # 129 Engineering and task skills
 │   ├── templates/    # 9 Template categories (11 planning and architecture templates)
@@ -226,9 +234,11 @@ to also register the agents and skills); other assistants discover the framework
   `.gemini/`, `.codex/`, or `.cursor/` are shipped. For Claude Code, an
   optional script generates `.claude/agents/` and `.claude/skills/` from
   `.agents/`; see [Claude Code Agents and Skills](SETUP_GUIDE.md#claude-code-agents-and-skills).
-- **No runtime overhead**: no lifecycle hooks, test gates, or background
-  runners required. The language `*-hooks.md` rules only suggest optional
-  formatter and linter hooks you can configure in your own assistant.
+- **No required runtime**: no background daemon, package install, or hook
+  runner is required. Optional Node.js helper scripts (`scripts/install.mjs`,
+  `.agents/scripts/claude-code-sync.mjs`), 10 skills with helper scripts, and
+  language `*-hooks.md` rules (suggested formatter/linter hooks for your own
+  assistant) are included if you choose to use them.
 - **Least privilege**: agents receive only the tools their role requires.
 - **Safe by default**: always-on rules protect user work and enforce secure,
   verified changes.
