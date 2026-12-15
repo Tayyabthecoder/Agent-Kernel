@@ -1,4 +1,4 @@
-# Agent Kernel
+# <img src="https://agent-kernel-site.vercel.app/icon.svg" alt="" width="32" height="32" valign="middle" /> Agent Kernel
 
 [![lint](https://github.com/Tayyabthecoder/Agent-Kernel/actions/workflows/lint.yml/badge.svg)](https://github.com/Tayyabthecoder/Agent-Kernel/actions/workflows/lint.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -7,14 +7,21 @@
 
 Agent Kernel is a portable framework of agents, engineering rules, skills,
 workflows, and templates that equips AI coding assistants with consistent,
-high-quality engineering standards. It is written entirely in plain Markdown,
-works with any assistant that reads project instruction files, and requires no
-runtime, package, or build step.
+high-quality engineering standards. It is written in plain Markdown, works with
+any assistant that reads project instruction files, and requires no background
+daemon or package install (Node.js 18+ optional for the installer and Claude
+Code sync).
+
+Browse the interactive catalog and custom stack installer at
+**[agent-kernel-site.vercel.app](https://agent-kernel-site.vercel.app/)**.
+
+[![Agent Kernel overview](https://agent-kernel-site.vercel.app/opengraph-image.png)](https://agent-kernel-site.vercel.app/)
 
 ## Table of Contents
 
 - [Why Agent Kernel](#why-agent-kernel)
 - [Quick Start](#quick-start)
+- [Example Run](#example-run)
 - [What Is Included](#what-is-included)
 - [Architecture](#architecture)
 - [Repository Structure](#repository-structure)
@@ -47,7 +54,21 @@ git clone --depth 1 https://github.com/Tayyabthecoder/Agent-Kernel.git /tmp/agen
 node /tmp/agent-kernel/scripts/install.mjs /path/to/your-project
 ```
 
-Re-run the same command to update; files you edited are kept. Without Node.js,
+The installer tracks file checksums in `.agents/.agent-kernel-install.json` and
+merges into existing entry files without overwriting your text (preview first
+with `--dry-run`):
+
+```text
+Dry run, nothing written. Agent Kernel -> /path/to/your-project
+Entry points (2):
+  AGENTS.md: added Agent Kernel block
+  CLAUDE.md: added Agent Kernel block
+.agents/: 471 added, 0 updated, 0 removed
+```
+
+Re-run the same command to update; files you edited are kept. Only need rules for
+specific languages? Generate a filtered install command with the
+[Install Builder](https://agent-kernel-site.vercel.app/install). Without Node.js,
 extract `agent-kernel-<version>.zip` from a
 [GitHub release](https://github.com/Tayyabthecoder/Agent-Kernel/releases) into
 your project root (releases after 1.0.0), or copy three items from this
@@ -71,6 +92,20 @@ merge rather than overwrite them.
 
 See the **[Setup Guide](SETUP_GUIDE.md)** for Windows instructions, merging
 existing files, platform configuration, verification, and usage examples.
+
+## Example Run
+
+> **Prompt:** `Follow .agents/workflows/feature-dev.md to add HMAC verification to the billing webhook.`
+
+```text
+1. [always-on]          change-safety.md & security-baseline.md loaded automatically
+2. [architect-planner]  (read-only)  -> Scopes Work Package 1: verifySignature() + tests (2 files)
+3. [code-implementer]   (read/write) -> Applies minimal diff to lib/webhook.ts & webhook.test.ts
+4. [Primary Agent]                   -> Runs tests (10/10 pass) and passes diff to audit
+5. [security-auditor]   (read-only)  -> Flags non-constant-time === check -> sends fix back
+6. [code-implementer]   (read/write) -> Switches to crypto.timingSafeEqual
+7. [qa-reviewer]        (read-only)  -> Verifies updated diff + 12/12 passing tests -> Done
+```
 
 ## What Is Included
 
