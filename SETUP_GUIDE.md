@@ -297,7 +297,7 @@ Request one by name:
 Use the security-auditor agent to review the authentication changes.
 ```
 
-Prefer the core agents. The 67 extended agents are specialists for specific
+Prefer the core agents. The 65 extended agents are specialists for specific
 languages and stacks; see [`.agents/agents/README.md`](.agents/agents/README.md)
 for when to use them.
 

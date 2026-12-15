@@ -6,6 +6,21 @@ All notable changes to Agent Kernel are recorded here. The format follows
 
 ## [Unreleased]
 
+### Removed
+
+- Removed off-topic non-software-engineering agents (`chief-of-staff` and
+  `marketing-agent`), bringing extended agents from 67 to 65 (75 agents total).
+
+### Changed
+
+- Clarified in `README.md`, `AGENTS.md`, and `.agents/agents/README.md` that
+  Markdown tool declarations are instructions to the assistant (enforced only
+  where the host platform maps tool allowlists) and that 27 extended specialists
+  also declare write tools.
+- Clarified upstream **ECC** attribution (`Everything Claude Code` /
+  `ecc-universal`) and distinguished optional helper scripts and `*-hooks.md`
+  suggestions from required runtime overhead.
+
 ## [1.1.1] - 2026-12-06
 
 ### Fixed

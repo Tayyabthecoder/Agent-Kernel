@@ -12,6 +12,7 @@ To enforce defense-in-depth and avoid unauthorized mutations:
 - **Core marker**: the ten core agents declare `core: true` in their frontmatter; extended agents omit it. `scripts/lint.mjs` checks that this set matches the table in [`../../AGENTS.md`](../../AGENTS.md).
 - **Tool names are neutral**: map them to your platform with [`../tool-names.md`](../tool-names.md), and map `tier:` with [`../model-tiers.md`](../model-tiers.md).
 - **Environment & MCP Isolation**: All subagents declare `subagent: true`, `inheritMcp: false` (to isolate ambient tool catalogs), and `inheritCustomizations: true` (to inherit project rules and skills). A subagent receives an MCP tool only through an explicit `mcpPolicy.agentGrants` entry in `framework.config.json`; read-only agents may only be granted tools the project attested as read-only. No grants are configured by default.
+- **Instructions vs. Platform Enforcement**: The `tools` and `commandExecutionPolicy` fields in each agent file are **instructions to the assistant**, not OS-level sandboxes. Actual tool enforcement depends on your host platform mapping and restricting tools per subagent—for example, running [`.agents/scripts/claude-code-sync.mjs`](../scripts/claude-code-sync.mjs) generates `.claude/agents/` definitions with mapped Claude Code tool allowlists.
 
 ---
 
@@ -44,8 +45,8 @@ As codified in Section 12 of [`.agents/rules/core-workflow.md`](../rules/core-wo
 
 This folder holds two sets of agents:
 
-- **Core (10):** the agents in the table above. They follow the broker protocol, use the core tool names, and are the **default choice**.
-- **Extended (67):** agents adapted from the upstream ECC project (see [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)). They are specialists for specific languages, stacks, or domains. Use one only when no core agent covers the task, or when you need its language- or stack-specific depth.
+- **Core (10):** the agents in the table above. They follow the broker protocol, use the core tool names, and are the **default choice** (only `code-implementer` declares write tools).
+- **Extended (65):** agents adapted from the upstream **ECC** ([Everything Claude Code](https://github.com/affaan-m/ECC) / `ecc-universal`, see [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)). They are specialists for specific languages, stacks, or domains. Unlike the read-only core reviewers and planners, 27 of these extended specialists (such as `*-build-resolver`, `doc-updater`, `refactor-cleaner`, `tdd-guide`, and `e2e-runner`) declare write tools. Use an extended agent only when no core agent covers the task, or when you need its language- or stack-specific depth.
 
 ### Overlapping Roles
 
